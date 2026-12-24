@@ -1,0 +1,27 @@
+{% extends "base.njk" %}
+{% import "macros.njk" as ui %}
+{% block main %}
+{% set occasion = book.occasions[0] %}
+{% if occasion %}
+<section class="next">
+  <div class="cloths" aria-hidden="true">{% for recipe in occasion.recipes %}{{ ui.cloth(recipe) }}{% endfor %}</div>
+  <h1><a href="{{ occasion.url }}">{{ occasion.title }}</a></h1>
+  <p class="lead">{{ occasion.summary }}</p>
+  <p class="buttons">
+    <a class="button" href="{{ occasion.url }}plan/">Timetable</a>
+    <a class="button quiet" href="{{ occasion.url }}shopping/">Shopping list</a>
+  </p>
+  {% for day in occasion.plan %}
+  <section data-today="{{ day.date }}" data-day="{{ occasion.slug }}:{{ day.date }}" data-ticks="{{ occasion.slug }}:plan" hidden>
+    <h2>Today: {{ day.name }}</h2>
+    {{ ui.checklist(day.tasks) }}
+  </section>
+  {% endfor %}
+  <script>{% include "first-paint/today.js" %}</script>
+</section>
+{% endif %}
+<section>
+  <h2><a href="/recipes/">Recipes</a></h2>
+  {{ ui.recipeCards(book.recipes) }}
+</section>
+{% endblock %}

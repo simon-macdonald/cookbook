@@ -1,0 +1,48 @@
+---
+pagination: { data: book.recipes, size: 1, alias: recipe }
+permalink: "{{ recipe.url }}cook/"
+bodyClass: cooking
+eleventyComputed:
+  title: "Cook {{ recipe.title }}"
+---
+{% extends "base.njk" %}
+{% import "macros.njk" as ui %}
+{% block head %}<script type="module" src="/assets/js/cook.js"></script>{% endblock %}
+{% block main %}
+{{ ui.dayBars(recipe, true) }}
+<div id="cook" data-recipe="{{ recipe.slug }}" data-base="{{ recipe.yield.n or 1 }}">
+  <div class="cook-head">
+    <h1><a href="{{ recipe.url }}">{{ recipe.title }}</a></h1>
+    <label class="awake"><input type="checkbox" id="awake"> Keep screen on</label>
+  </div>
+  <p id="awake-note" class="note" hidden></p>
+  {% for warning in recipe.warnings %}<p class="warn">{{ warning }}</p>{% endfor %}
+  <details>
+    <summary>Ingredients{% if recipe.yield %} for <span data-servings>{{ recipe.yield.n }}</span> {{ recipe.yield.unit }}{% endif %}</summary>
+    <ul>
+      {% for line in recipe.ingredients %}
+      {% if line.group %}<li class="group"><h3>{{ line.group }}</h3></li>{% endif %}
+      <li>{{ ui.ingredient(line) }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% if recipe.method.length > 1 %}
+  <nav class="phases" aria-label="Parts">{% for phase in recipe.method %}<a href="#{{ phase.id }}-1">{{ phase.name }}</a>{% endfor %}</nav>
+  {% endif %}
+  <ol class="steps">
+    {% for phase in recipe.method %}
+    {% for step in phase.steps %}
+    <li class="step" id="{{ phase.id }}-{{ loop.index }}" data-phase="{{ phase.id }}">
+      <p class="step-count">{{ phase.name }}, step {{ loop.index }} of {{ phase.steps.length }}</p>
+      <p class="step-text" tabindex="-1">{{ step.text | withAmounts | safe }}</p>
+      {% if step.timer %}
+      <div class="step-timers">{% for minutes in step.timer %}<button type="button" data-timer="{{ minutes }}" data-label="{{ recipe.title }}">Start {{ minutes }} min</button>{% endfor %}</div>
+      {% endif %}
+    </li>
+    {% endfor %}
+    {% endfor %}
+  </ol>
+  <script>{% include "first-paint/step.js" %}</script>
+  <div class="cook-nav"><button type="button" id="prev">Back</button><button type="button" id="next">Next</button></div>
+</div>
+{% endblock %}

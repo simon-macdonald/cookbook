@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if title %}{{ title }} · {% endif %}{{ book.site.name }}</title>
+<meta name="description" content="{{ summary or book.site.description }}">
+{% if not book.site.search_engines %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#1f2a4d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+<link rel="preload" href="/assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+{% for name in ["days", "filter", "scale", "ticks", "timers", "timetable", "updates"] %}<link rel="modulepreload" href="/assets/js/{{ name }}.js">
+{% endfor %}<script type="module" src="/assets/js/main.js"></script>
+{% block head %}{% endblock %}
+</head>
+<body class="{{ bodyClass }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/">{{ book.site.name }}</a>
+  <nav aria-label="Main">
+    <a href="/recipes/"{% if page.url.startsWith("/recipes/") %} aria-current="true"{% endif %}>Recipes</a>
+    <a href="/occasions/"{% if page.url.startsWith("/occasions/") %} aria-current="true"{% endif %}>Occasions</a>
+  </nav>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer>
+  <span>Updated <time id="built" datetime="{{ builtAt }}"></time></span>
+  <button type="button" class="link" id="refresh">Refresh</button>
+  <span id="update-status" role="status"></span>
+</footer>
+<div class="timers" id="timers" role="region" aria-label="Timers" hidden></div>
+</body>
+</html>

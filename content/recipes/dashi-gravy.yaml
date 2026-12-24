@@ -1,0 +1,22 @@
+title: Dashi gravy
+short_title: Gravy
+summary: Roasting juices let down with kombu dashi and thickened until glossy.
+diet: [gf, df]
+yield: {n: 5, unit: servings}
+background: "#4f8a66"
+
+ingredients:
+  - {id: roasting-juices, as: "turkey roasting juices, to taste"}
+  - {id: kombu-dashi, qty: 500, unit: ml}
+  - {id: gf-tamari, qty: 1, unit: tbsp, note: only if needed}
+  - {id: mirin, qty: 1, unit: tbsp}
+  - {id: potato-starch, qty: 2, unit: tbsp, note: "or the same amount of gluten-free cornflour, arrowroot or tapioca starch"}
+
+method:
+  - id: serve
+    name: Make it on the day
+    steps:
+      - "Bring the dashi and mirin to a simmer."
+      - "Add the roasting juices a little at a time, tasting as you go. The miso makes them salty."
+      - "Taste again. Add tamari only if it needs it."
+      - "Stir the starch into {3 tbsp} cold water, then whisk it in until the gravy is glossy."

@@ -1,0 +1,83 @@
+{% macro cloth(recipe) %}<span class="cloth" style="background-image:url(/cloths/{{ recipe.slug }}.svg)"></span>{% endmacro %}
+
+{% macro picture(recipe) %}
+<span class="cloth" style="background-image:url(/cloths/{{ recipe.slug }}.svg)"><img src="{{ recipe.picture }}" alt="" width="200" height="200"></span>
+{% endmacro %}
+
+{% macro recipeCards(recipes) %}
+<div class="swatches">
+  {% for recipe in recipes %}
+  <a class="swatch" href="{{ recipe.url }}" data-diet="{{ (recipe.diet or []) | join(" ") }}">
+    {{ picture(recipe) }}
+    <span class="swatch-name">{{ recipe.title }}</span>
+    <span class="swatch-tags">
+      {%- if not recipe.diet %}Diet not checked{% endif %}
+      {%- if recipe.notGlutenFree %}<b>Not GF</b>{% endif %}
+      {%- for tag in recipe.dietTags %}{% if not loop.first or recipe.notGlutenFree %}, {% endif %}{{ tag.short or tag.name }}{% endfor -%}
+    </span>
+  </a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro ingredient(line) %}
+{%- if line.qty %}<b data-qty="{{ line.qty }}"{% if line.max %} data-max="{{ line.max }}"{% endif %}{% if line.unit %} data-unit="{{ line.unit }}"{% endif %}{% if line.whole %} data-whole{% endif %}>{{ line.qty }}{% if line.max %}-{{ line.max }}{% endif %}{% if line.unit %} {{ line.unit }}{% endif %}</b> {% endif %}{{ line.name }}
+{%- if line.ja %} <span lang="ja">{{ line.ja }}</span>{% endif %}
+{%- if line.note %}, <span class="note">{{ line.note }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro checklist(items) %}
+<ul class="ticks">
+  {% for item in items %}
+  <li class="tick{% if item.before is defined %} timed{% endif %}">
+    <label>
+      <input type="checkbox" data-id="{{ item.id }}">
+      <span class="tick-text">
+        {% if item.before is defined %}<time data-before="{{ item.before }}"></time>{% endif %}
+        {{ item.text }}
+        {% if item.note %}<small>{{ item.note | sentence }}</small>{% endif %}
+        {% if item.needed %}<small>Recipes use {{ item.needed }}</small>{% endif %}
+        {% for check in item.checks %}<small class="check">{{ check }}</small>{% endfor %}
+      </span>
+    </label>
+    {% if item.action %}<a class="tick-link" href="{{ item.action.url }}"{% if item.action.cook %} data-cook="{{ item.action.cook }}"{% endif %}>{{ item.action.label }}</a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# A menu of an occasion's days, each opening that day's jobs. The caller can add links below. #}
+{% macro dayMenu(occasion, label, current) %}
+<details class="day-menu">
+  <summary{% if current %} aria-current="page"{% endif %}>{{ label }}</summary>
+  <div>
+    {% for date in occasion.dates %}
+    <a href="{{ occasion.url }}plan/#day-{{ date }}" data-day="{{ occasion.slug }}:{{ date }}" data-menu-date="{{ date }}">{{ date | longDate }}</a>
+    {% endfor %}
+    {% if caller %}{{ caller() }}{% endif %}
+  </div>
+</details>
+{% endmacro %}
+
+{# One bar for each day that needs this recipe. first-paint/daybar.js shows one of them. #}
+{% macro dayBars(recipe, cooking) %}
+{% for day in recipe.days %}
+<nav class="daybar" data-day="{{ day.occasion.slug }}:{{ day.date }}" data-date="{{ day.date }}" data-ends="{{ day.ends }}" data-ticks-from="{{ day.occasion.slug }}:plan" data-plan="{{ day.occasion.url }}plan/#day-{{ day.date }}" data-jobs="{{ day.jobs | dump }}" aria-label="Dishes for {{ day.date | longDate }}" hidden>
+  {% call dayMenu(day.occasion, day.date | shortDate) %}<a href="{{ day.occasion.url }}">{{ day.occasion.title }}</a>{% endcall %}
+  <div class="daybar-dishes">
+    {% for dish in day.dishes %}
+    <a href="{{ dish.cookUrl if cooking else dish.recipe.url }}"{% if cooking %} data-cook="{{ dish.recipe.slug }}"{% endif %} data-tasks="{{ dish.tasks | join(" ") }}"{% if dish.recipe.slug == recipe.slug %} aria-current="page"{% endif %}><img src="{{ dish.recipe.picture }}" alt="" width="36" height="36">{{ dish.name }}</a>
+    {% endfor %}
+    <p class="daybar-done" hidden>All done</p>
+  </div>
+</nav>
+{% endfor %}
+{% if recipe.days.length %}<script>{% include "first-paint/daybar.js" %}</script>{% endif %}
+{% endmacro %}
+
+{% macro foodSafety(rules) %}
+<aside class="safety">
+  <h2>Food safety</h2>
+  <ul>{% for rule in rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+</aside>
+{% endmacro %}

@@ -1,0 +1,27 @@
+title: Umeboshi and shiso sprouts
+short_title: Sprouts
+summary: Charred sprouts with salted plum and dried red shiso.
+diet: [gf, df, vegetarian, vegan, bolder]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#f2a5b8"
+
+ingredients:
+  - {id: sprouts, qty: 1, unit: kg}
+  - {id: neutral-oil, qty: 2, unit: tbsp}
+  - {id: umeboshi, qty: 4, note: stoned and chopped}
+  - {id: mirin, qty: 1, unit: tbsp}
+  - {id: gf-tamari, qty: 1, unit: tsp}
+  - {id: yukari, as: "yukari (dried red shiso), to scatter"}
+
+method:
+  - id: ahead
+    name: Blanch ahead
+    steps:
+      - "Trim and halve the sprouts. You can do this a day before blanching, if you keep them dry in the fridge."
+      - {text: "Blanch for 2 minutes, chill in cold water and dry well. Refrigerate.", timer: [2]}
+  - id: serve
+    name: Sear
+    steps:
+      - {text: "If the umeboshi are dried, soak in just enough warm water to cover for 15-30 minutes. Stone and chop.", timer: [15, 30]}
+      - "Sear the sprouts cut-side down in batches in a hot oiled pan until charred."
+      - "Toss with the umeboshi, mirin and tamari. Scatter with yukari."

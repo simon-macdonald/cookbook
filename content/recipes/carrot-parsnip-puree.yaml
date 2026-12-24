@@ -1,0 +1,26 @@
+title: Carrot and parsnip miso purée
+short_title: Purée
+summary: Root veg blended silky with miso and dashi.
+diet: [gf, df, vegetarian, vegan]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#5f93d1"
+
+ingredients:
+  - {id: carrots, qty: 700, unit: g}
+  - {id: parsnips, qty: 700, unit: g}
+  - {id: shiro-miso, qty: 2, unit: tbsp}
+  - {id: neutral-oil, qty: 2, unit: tbsp}
+  - {id: kombu-dashi, qty: 200, unit: ml, note: about}
+
+method:
+  - id: ahead
+    name: Make ahead
+    steps:
+      - "Peel the veg and cut out any woody parsnip cores."
+      - "Simmer in water until very soft, then drain."
+      - "Blend with the miso, oil and dashi until silky. Cool and refrigerate within 2 hours."
+  - id: serve
+    name: Reheat on the day
+    steps:
+      - "Take out only what you will serve and keep the rest cold for soup."
+      - "Reheat with a splash of dashi until piping hot."

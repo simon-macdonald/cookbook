@@ -1,0 +1,9 @@
+// Build settings for Amplify Gen 3. Amplify Hosting reads amplify.yml instead.
+{
+  "name": "kitchen-book",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm test && npm run build",
+    "output_directory": "dist"
+  }
+}

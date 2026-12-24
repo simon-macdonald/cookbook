@@ -1,0 +1,26 @@
+title: Sesame oil roasties
+short_title: Roasties
+summary: Roughed-up roast potatoes finished with toasted sesame oil.
+diet: [gf, df, vegetarian, vegan, bolder]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#853a5f"
+
+ingredients:
+  - {id: potatoes, qty: 1.5, unit: kg}
+  - {id: neutral-oil, qty: 4, unit: tbsp}
+  - {id: sesame-oil, qty: 2, unit: tbsp}
+  - {id: salt, as: "salt, to taste"}
+  - {id: sesame-seeds, as: "sesame seeds, to scatter"}
+
+method:
+  - id: ahead
+    name: Parboil ahead
+    steps:
+      - {text: "Peel, chop and parboil the potatoes for 8 minutes.", timer: [8]}
+      - "Drain and shake to rough up the edges. Cool and refrigerate."
+  - id: serve
+    name: Roast
+    steps:
+      - "Heat the neutral oil in a roasting tin at 200°C fan."
+      - {text: "Roast the potatoes in the hot oil for 45-55 minutes, turning twice.", timer: [45, 55]}
+      - "Toss with the sesame oil, salt and seeds."

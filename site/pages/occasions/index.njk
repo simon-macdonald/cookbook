@@ -1,0 +1,16 @@
+---
+title: Occasions
+---
+{% extends "base.njk" %}
+{% import "macros.njk" as ui %}
+{% block main %}
+<h1>Occasions</h1>
+<ul class="occasions">
+  {% for occasion in book.occasions %}
+  <li><a href="{{ occasion.url }}">
+    <span class="cloths" aria-hidden="true">{% for recipe in occasion.recipes %}{{ ui.cloth(recipe) }}{% endfor %}</span>
+    <strong>{{ occasion.title }}</strong> <span>{{ occasion.date | longDate }}</span>
+  </a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

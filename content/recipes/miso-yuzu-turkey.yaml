@@ -1,0 +1,34 @@
+title: Miso-yuzu turkey breast
+short_title: Turkey
+summary: A boneless breast marinated overnight, roasted covered, then rested for an hour.
+diet: [gf, df]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#5fb3b8"
+
+ingredients:
+  - {id: turkey-breast, qty: 1.5, max: 2, unit: kg}
+  - {id: shiro-miso, qty: 4, unit: tbsp}
+  - {id: mirin, qty: 2, unit: tbsp}
+  - {id: gf-tamari, qty: 2, unit: tbsp}
+  - {id: neutral-oil, qty: 2, unit: tbsp}
+  - {id: sake, qty: 1, unit: tbsp}
+  - {id: yuzu-juice, qty: 1, unit: tbsp}
+  - {id: maple-syrup, qty: 1, unit: tbsp}
+
+method:
+  - id: ahead
+    name: Marinate
+    steps:
+      - "Mix the marinade, coat the turkey and refrigerate overnight or for up to 2 days."
+  - id: serve
+    name: Roast
+    steps:
+      - "Heat the oven to 170°C fan. Wipe off the excess marinade and cover the turkey with foil."
+      - {text: "Roast for about 1¼-1¾ hours, uncovering for the last 20 minutes. Start checking the temperature at 1¼ hours.", timer: [75, 105]}
+      - "It is done when the thickest part reaches 75°C. Save the roasting juices for the gravy."
+      - {text: "Wrap in foil and towels and rest for about an hour while the potatoes roast.", timer: [60]}
+      - "Slice and serve."
+
+notes:
+  - A small piece cooks much faster. Allow about 30-45 minutes, and still check for 75°C.
+  - If you change the amount, go by the thermometer, not the time.

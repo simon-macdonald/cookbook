@@ -1,0 +1,28 @@
+title: Ume braised red cabbage
+short_title: Red cabbage
+summary: Red cabbage cooked down with ginger, salted plum and rice vinegar.
+diet: [gf, df, vegetarian, vegan, bolder]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#f2cd55"
+
+ingredients:
+  - {id: red-cabbage, qty: 1}
+  - {id: neutral-oil, qty: 1, unit: tbsp}
+  - {id: ginger, qty: 1, unit: tbsp, note: grated}
+  - {id: umeboshi, qty: 3, note: "chopped; dried ones can go in unsoaked"}
+  - {id: rice-vinegar, qty: 3, unit: tbsp}
+  - {id: mirin, qty: 2, unit: tbsp}
+  - {id: gf-tamari, qty: 2, unit: tbsp}
+  - {id: water, qty: 150, unit: ml}
+
+method:
+  - id: ahead
+    name: Make ahead
+    steps:
+      - "Shred the cabbage and soften in the oil with the ginger."
+      - {text: "Add everything else, cover and simmer for 45-60 minutes, stirring now and then.", timer: [45, 60]}
+      - "Cool and refrigerate within 2 hours. Eat within 2 days, or freeze."
+  - id: serve
+    name: Reheat on the day
+    steps:
+      - "Reheat only what you will serve, until piping hot."

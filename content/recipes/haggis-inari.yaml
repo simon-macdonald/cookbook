@@ -1,0 +1,31 @@
+title: Haggis inari
+short_title: Inari
+summary: Sweet tofu pockets filled with sushi rice and hot haggis.
+diet: [df, bolder]
+yield: {n: 16, unit: pieces}
+background: "#b9a8e0"
+
+ingredients:
+  - {id: canned-inari, qty: 16, unit: pockets, note: "an estimated 2 cans of 270 g; count per can unconfirmed"}
+  - {id: sushi-rice, qty: 300, unit: g}
+  - {id: rice-vinegar, qty: 4, unit: tbsp}
+  - {id: sugar, qty: 2, unit: tbsp, note: "go easy, canned pockets are already sweet"}
+  - {id: salt, qty: 1, unit: tsp}
+  - {id: gf-haggis, qty: 454, unit: g}
+
+method:
+  - id: serve
+    name: Make it on the day
+    steps:
+      - "Cook the haggis as its label says."
+      - "Cook the rice in about {360 ml} water, then season with the vinegar, sugar and salt."
+      - "Mix half the hot haggis into the rice."
+      - "Drain the pockets lightly. Use a separate board, bowl and utensils from the gluten-free dishes."
+      - "Fill the pockets and top with the rest of the haggis."
+
+warnings:
+  - Not gluten free. The canned pockets contain regular soy sauce. Make and serve them away from gluten-free dishes, with their own utensils.
+  - Contains oats, from the haggis.
+
+notes:
+  - "To make the pockets yourself: halve 8 sheets of usuage, open them and pour boiling water over to remove oil. Simmer for 15 minutes in 300 ml dashi, 3 tbsp each gluten-free tamari and mirin, and 2 tbsp sugar. Chill in the liquid, then squeeze gently before filling."

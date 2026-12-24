@@ -1,0 +1,23 @@
+---
+pagination: { data: book.occasions, size: 1, alias: occasion }
+permalink: "{{ occasion.url }}shopping/"
+tab: shopping
+eleventyComputed:
+  title: "Shopping, {{ occasion.title }}"
+---
+{% extends "occasion.njk" %}
+{% import "macros.njk" as ui %}
+{% block tab %}
+<div data-ticks="{{ occasion.slug }}:shopping">
+  <p class="left" data-left aria-live="polite"></p>
+  <label class="hide-done"><input type="checkbox" data-hide-done> Hide what I've got</label>
+  {% for section in occasion.shopping %}
+  <section>
+    <h2>{{ section.section }}</h2>
+    {% if section.note %}<p class="note">{{ section.note }}</p>{% endif %}
+    {{ ui.checklist(section.items) }}
+  </section>
+  {% endfor %}
+</div>
+<p class="note">Amounts are for the recipes as written. Ticks are saved on this device only.</p>
+{% endblock %}

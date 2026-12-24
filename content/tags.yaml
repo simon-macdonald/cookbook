@@ -1,0 +1,6 @@
+# The filters on the recipes page, in order. A recipe lists the ids under "diet".
+- {id: gf, name: Gluten free, short: GF}
+- {id: df, name: Dairy free, short: DF}
+- {id: vegetarian, name: Vegetarian}
+- {id: vegan, name: Vegan}
+- {id: bolder, name: Bolder}

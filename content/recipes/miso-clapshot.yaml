@@ -1,0 +1,28 @@
+title: Miso clapshot
+short_title: Clapshot
+summary: Potato and swede mashed smooth with white miso.
+diet: [gf, df, vegetarian, vegan]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#7cc7a4"
+
+ingredients:
+  - {id: potatoes, qty: 1, unit: kg}
+  - {id: swede, qty: 1, note: about 800 g}
+  - {id: shiro-miso, qty: 2, unit: tbsp}
+  - {id: df-block, qty: 3, unit: tbsp}
+  - {id: soy-milk, qty: 100, unit: ml}
+
+method:
+  - id: ahead
+    name: Make ahead
+    steps:
+      - "Peel and chop the potatoes and swede."
+      - {text: "Boil the swede for 15 minutes.", timer: [15]}
+      - "Add the potatoes and cook until everything is very soft."
+      - "Drain, mash smooth and beat in the miso, dairy-free block and soy milk."
+      - "Spread what you will serve in a shallow ovenproof dish. Keep the rest separate and cold for korokke. Refrigerate within 2 hours."
+  - id: serve
+    name: Reheat on the day
+    steps:
+      - {text: "Reheat covered at 200°C fan for 30-40 minutes, until piping hot throughout.", timer: [30, 40]}
+      - "Serve sliced spring onion on the side, so people can choose."

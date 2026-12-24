@@ -1,0 +1,186 @@
+# Facts about each ingredient, shared by every recipe that uses it.
+#
+# gf, df, vegetarian, vegan   Leave out when it always qualifies.
+#                             check = only some brands qualify. never = no brand does.
+# check                       What to look for on the label.
+# whole: true                 Only ever use whole ones, like eggs.
+# not_bought: true            Made or on tap, so it is left off shopping lists.
+
+black-sesame:
+  name: black sesame seeds
+
+canned-inari:
+  name: canned seasoned inari pockets
+  gf: never
+  check: "Contains regular soy sauce, so not gluten free. Often seasoned with fish stock."
+  vegetarian: never
+  vegan: never
+
+carrots:
+  name: carrots
+
+coconut-cream:
+  name: coconut cream
+
+cornflour:
+  name: cornflour
+  gf: check
+  check: "Check it is labelled gluten free."
+
+df-block:
+  name: dairy-free block
+  gf: check
+  df: check
+  check: "Firm plant-based block, not a tub spread. Must be dairy free and gluten free."
+
+eggs:
+  name: eggs
+  vegan: never
+  whole: true
+
+gf-haggis:
+  name: gluten-free haggis
+  gf: check
+  df: check
+  check: "Must say gluten free. Contains oats."
+  vegetarian: never
+  vegan: never
+
+gf-oats:
+  name: gluten-free oats
+  gf: check
+  check: "Labelled gluten free. A few coeliacs cannot tolerate even these."
+
+gf-tamari:
+  name: "tamari, gluten free"
+  gf: check
+  check: "Labelled gluten free. Regular soy sauce is not a substitute."
+
+ginger:
+  name: fresh ginger
+
+kinako:
+  name: kinako
+  gf: check
+  check: "Check the label for gluten."
+
+kombu-dashi:
+  name: kombu dashi
+  gf: check
+  check: "Fine if homemade from plain kombu. Instant dashi often contains fish or wheat."
+
+maple-syrup:
+  name: maple syrup
+
+mirin:
+  name: mirin
+  gf: check
+  check: "Check the label for gluten."
+
+muscovado:
+  name: dark muscovado sugar
+
+neutral-oil:
+  name: neutral oil
+
+parsnips:
+  name: parsnips
+
+potato-starch:
+  name: potato starch
+  gf: check
+  check: "Check it is labelled gluten free."
+
+potatoes:
+  name: potatoes
+
+raspberries:
+  name: raspberries
+
+red-cabbage:
+  name: red cabbage
+
+rice-flour:
+  name: rice flour
+  gf: check
+  check: "Check it is labelled gluten free."
+
+rice-vinegar:
+  name: rice vinegar
+  gf: check
+  check: "Check the label for gluten."
+
+roasting-juices:
+  name: turkey roasting juices
+  vegetarian: never
+  vegan: never
+  not_bought: true
+
+sake:
+  name: sake
+  gf: check
+  check: "Check the label for gluten."
+
+salt:
+  name: salt
+
+sesame-oil:
+  name: sesame oil
+
+sesame-seeds:
+  name: sesame seeds
+
+shiro-miso:
+  name: "white rice miso, gluten free"
+  gf: check
+  check: "Labelled gluten free. No barley (mugi). For vegetarians, no added fish stock (dashi)."
+
+smoked-haddock:
+  name: smoked haddock
+  vegetarian: never
+  vegan: never
+
+soy-milk:
+  name: unsweetened soy milk
+  gf: check
+  check: "Check the label for barley malt."
+
+sprouts:
+  name: Brussels sprouts
+
+sugar:
+  name: caster sugar
+
+sushi-rice:
+  name: sushi rice
+
+swede:
+  name: swede
+
+turkey-breast:
+  name: boneless turkey breast
+  df: check
+  check: "Not basted or stuffed. Check there is no butter or wheat in any coating."
+  vegetarian: never
+  vegan: never
+
+umeboshi:
+  name: umeboshi
+  gf: check
+  check: "Check the label for gluten. For vegetarians and vegans, also check for bonito or honey."
+  whole: true
+
+water:
+  name: water
+  not_bought: true
+
+whisky:
+  name: whisky
+
+yukari:
+  name: yukari (dried red shiso)
+  gf: check
+  check: "Check the label for gluten."
+
+yuzu-juice:
+  name: yuzu juice
