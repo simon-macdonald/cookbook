@@ -2,6 +2,7 @@
 
 A recipe book with occasion planners: menus, shopping lists, timetables and leftovers.
 It is a static site built with [Eleventy](https://www.11ty.dev). There is no server or database.
+Every page is in English and in Japanese, which is under `/ja/`.
 
     npm install
     npm run dev      # live preview at http://localhost:8080
@@ -14,7 +15,7 @@ It is a static site built with [Eleventy](https://www.11ty.dev). There is no ser
 |---|---|
 | `content/` | **The data.** YAML and pictures only, no code |
 | `lib/` | Reads, checks and prepares the content |
-| `site/` | Page templates, styles and browser scripts |
+| `site/` | Page templates, styles, browser scripts, and the words on buttons and headings |
 | `test/` | Tests for the checks and the quantity maths |
 
 Content never refers to code, and code never names a recipe or an occasion. Adding either
@@ -60,6 +61,36 @@ contains a comma, colon or `#`. Every field is listed in `lib/schema.js`.
 For an ingredient nobody has checked for gluten and so on, use `text: wakame` in place of
 `id`. A recipe can't have those `diet` tags until every ingredient has an `id`.
 
+## Translate a recipe or occasion
+
+The Japanese is in the same file as the English, under `ja` at the end. It holds words only.
+Quantities, timers and ids come from the English, so they are never written twice.
+
+```yaml
+ja:
+  title: 味噌汁
+  summary: レシピカード用の一文。
+  yield: {unit: 人分}
+  ingredients:                      # only lines with words of their own
+    shiro-miso: {note: 火を止めてから加える}
+  method:                           # the same parts and steps, in the same order
+    - name: 作る
+      steps:
+        - "だし{800 ml}を温めます。"
+        - "弱火で5分煮ます。"
+        - "火を止め、味噌を溶き入れます。"
+```
+
+Names of ingredients are translated once, in `ingredients.yaml`. A line that uses `text` takes
+its Japanese name from `ja` on the line. In an occasion, checks, shopping items and tasks are
+translated by id.
+
+Without a `ja` part, the recipe appears in English on the Japanese site, with a note. Change the
+English and the Japanese together. The build catches a changed number or a missing step, but
+not a changed meaning.
+
+Buttons and headings are in `site/words/`, one file per language.
+
 ## Add an occasion
 
 Copy the latest file in `content/occasions/`. Ids in `checks`, `shopping` and `plan` are
@@ -80,6 +111,7 @@ would otherwise jump into place after the page has appeared, so keep them small.
 - A `gf`, `df`, `vegetarian` or `vegan` tag on a recipe with an ingredient that never
   qualifies, or that has not been checked.
 - A plant-based recipe that isn't tagged as one.
+- A Japanese translation that is incomplete, or lacks a number that is in the English.
 - A menu that needs something its shopping list lacks.
 - A task that points at a recipe step that doesn't exist.
 
@@ -99,7 +131,7 @@ It asks search engines not to list it. To change that, set `search_engines: true
 
 ## Good to know
 
-- Ticks, servings and timers are saved in each browser and never leave it.
+- Ticks, servings and timers are saved in each browser and never leave it. Both languages share them.
 - A service worker saves the whole site for offline use. Open copies check for a new
   version when reopened and every 5 minutes, but not during a timer or in cooking mode.
 - The font is Atkinson Hyperlegible Next. Its licence is beside it in `site/assets/fonts/`.

@@ -24,3 +24,21 @@ method:
     steps:
       - "Take out only what you will serve and keep the rest cold for soup."
       - "Reheat with a splash of dashi until piping hot."
+
+ja:
+  title: にんじんとパースニップの味噌ピュレ
+  short_title: ピュレ
+  summary: 根菜を味噌とだしでなめらかに仕上げたピュレ。
+  yield: {unit: 人分, note: 残る分も含む}
+  ingredients:
+    kombu-dashi: {note: 目安}
+  method:
+    - name: 作り置き
+      steps:
+        - "野菜の皮をむき、パースニップの芯がかたければ取り除きます。"
+        - "とてもやわらかくなるまで水からゆで、湯を切ります。"
+        - "味噌、油、だしを加え、なめらかになるまでミキサーにかけます。冷まして、2時間以内に冷蔵庫に入れます。"
+    - name: 当日の温め直し
+      steps:
+        - "出す分だけを取り分け、残りはスープ用に冷蔵庫に入れたままにします。"
+        - "だしを少し加え、中まで熱々になるまで温め直します。"

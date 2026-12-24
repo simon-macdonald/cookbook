@@ -26,6 +26,10 @@ body {
   font: 1.125rem/1.5 Atkinson, system-ui, sans-serif;
   overflow-wrap: break-word;
 }
+/* The font has no Japanese, so the device's own supplies it. Phrases stay whole where the browser can. */
+:lang(ja) { font-family: Atkinson, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, system-ui, sans-serif; line-break: strict; }
+html:lang(ja) :is(h1, h2, h3, .lead, .step-text, .swatch-name) { letter-spacing: 0; word-break: auto-phrase; }
+html:lang(ja) { --today: "今日 "; --today-mark: "今日"; }
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 3px solid var(--ume); outline-offset: 3px; }
 [tabindex="-1"]:focus { outline: none; }
@@ -46,6 +50,8 @@ small, .note { color: var(--soft); font-size: 0.95rem; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .top nav { display: flex; gap: 1.1rem; }
 .brand { font-weight: 750; }
+@media (max-width: 26rem) { .top { font-size: 0.95rem; column-gap: 0.6rem; } .top nav { gap: 0.6rem; } }
+[data-qty] { white-space: nowrap; }
 [aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ume); }
 main { max-width: 62rem; margin: 0 auto; padding: 0 1.1rem 3rem; }
 footer { max-width: 62rem; margin: 0 auto; padding: 0 1.1rem 7rem; color: var(--soft); font-size: 0.95rem; }
@@ -90,7 +96,7 @@ button:disabled { opacity: 0.35; cursor: default; }
 .ingredients li, details li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
 .ingredients h3, details h3 { font-size: 1.05rem; margin: 0.8rem 0 0; }
 .ja { display: block; font-size: 1.2rem; letter-spacing: 0; font-weight: 500; margin-top: 0.5rem; }
-[lang="ja"] { color: var(--soft); overflow-wrap: normal; }
+span[lang="ja"] { color: var(--soft); overflow-wrap: normal; }
 .method ol { padding-left: 1.6rem; margin: 0; }
 .method li { padding: 0 0 0.8rem 0.3rem; max-width: 60ch; }
 .method li::marker { font-weight: 700; }
@@ -123,7 +129,7 @@ button.link { background: none; border: 0; padding: 0 0.6rem; min-height: 44px; 
 time { font-weight: 750; font-variant-numeric: tabular-nums; }
 .timed time { display: block; }
 .day h2 span { color: var(--soft); font-weight: 500; }
-.is-today h2::before { content: "Today, "; color: var(--ume); }
+.is-today h2::before { content: var(--today, "Today, "); color: var(--ume); }
 .serve-at { display: inline-flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
 .safety { background: var(--ume-wash); border-radius: 4px; padding: 1rem 1.1rem; }
 .safety h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
@@ -178,4 +184,4 @@ summary { min-height: 44px; display: list-item; padding: 0.5rem 0; cursor: point
 .tabs .day-menu summary { min-height: 46px; }
 .tabs .day-menu > div { left: auto; right: 0; }
 .day-menu .is-today { font-weight: 700; }
-.day-menu .is-today::after { content: "Today"; margin-left: auto; padding-left: 1.2rem; color: var(--ume); }
+.day-menu .is-today::after { content: var(--today-mark, "Today"); margin-left: auto; padding-left: 1.2rem; color: var(--ume); }

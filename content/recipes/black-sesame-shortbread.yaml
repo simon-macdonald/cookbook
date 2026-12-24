@@ -24,3 +24,21 @@ method:
 
 notes:
   - If you change the amount, use a tin that keeps the dough 1 cm thick.
+
+ja:
+  title: 黒ごまショートブレッド
+  short_title: ショートブレッド
+  summary: すり黒ごまを散らした、米粉のさくほろビスケット。
+  yield: {unit: 個, note: 20 cm角の型1台分}
+  ingredients:
+    black-sesame: {note: すったもの}
+    salt: {as: 塩 ひとつまみ}
+  method:
+    - name: 作り置き
+      steps:
+        - "材料をすべてすり混ぜて生地にまとめ、冷蔵庫で30分冷やします。"
+        - "オーブンを150°C（ファン使用）に予熱します。オーブンシートを敷いた20 cm角の型に、生地を1 cmの厚さに押し広げ、フォークで穴をあけます。"
+        - "25〜30分焼きます。"
+        - "温かいうちに切り分け、完全に冷まします。密閉できる缶で保存します。"
+  notes:
+    - 分量を変えるときは、生地の厚さが1 cmになる型を使ってください。

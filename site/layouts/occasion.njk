@@ -1,13 +1,15 @@
 {# The heading and tabs shared by an occasion's four pages. Needs `occasion` and `tab`. #}
 {% extends "base.njk" %}
-{% import "macros.njk" as ui %}
+{% block title %}{{ t.occasion[tab] }}{{ t.comma }}{{ occasion.title }} · {{ book.site.name }}{% endblock %}
 {% block main %}
+{% import "macros.njk" as ui with context %}
+{{ ui.untranslated(occasion) }}
 <h1>{{ occasion.title }}</h1>
 <nav class="tabs" aria-label="{{ occasion.title }}">
-  <a href="{{ occasion.url }}"{% if tab == "menu" %} aria-current="page"{% endif %}>Menu</a>
-  <a href="{{ occasion.url }}shopping/"{% if tab == "shopping" %} aria-current="page"{% endif %}>Shopping</a>
-  {{ ui.dayMenu(occasion, "Timetable", tab == "plan") }}
-  {% if occasion.leftovers %}<a href="{{ occasion.url }}leftovers/"{% if tab == "leftovers" %} aria-current="page"{% endif %}>Leftovers</a>{% endif %}
+  <a href="{{ occasion.url }}"{% if tab == "menu" %} aria-current="page"{% endif %}>{{ t.occasion.menu }}</a>
+  <a href="{{ occasion.url }}shopping/"{% if tab == "shopping" %} aria-current="page"{% endif %}>{{ t.occasion.shopping }}</a>
+  {{ ui.dayMenu(occasion, t.occasion.plan, tab == "plan") }}
+  {% if occasion.leftovers %}<a href="{{ occasion.url }}leftovers/"{% if tab == "leftovers" %} aria-current="page"{% endif %}>{{ t.occasion.leftovers }}</a>{% endif %}
 </nav>
 {% block tab %}{% endblock %}
 {% endblock %}

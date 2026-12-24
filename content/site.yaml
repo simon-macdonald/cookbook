@@ -4,3 +4,8 @@ description: Recipes and occasion plans
 
 # false asks search engines to leave the site out of their results.
 search_engines: false
+
+ja:
+  name: キッチンブック
+  short_name: キッチン
+  description: レシピと行事の献立

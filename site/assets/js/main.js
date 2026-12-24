@@ -14,3 +14,8 @@ document.querySelectorAll("[data-ticks]").forEach(setUpTicks);
 setUpTimetable();
 setUpDays();
 setUpFilter();
+
+// The other language opens at the same place, such as the current step in cooking mode.
+document.querySelectorAll(".language").forEach((link) =>
+  link.addEventListener("click", () => (link.hash = location.hash)),
+);

@@ -25,3 +25,22 @@ method:
       - {text: "If the umeboshi are dried, soak in just enough warm water to cover for 15-30 minutes. Stone and chop.", timer: [15, 30]}
       - "Sear the sprouts cut-side down in batches in a hot oiled pan until charred."
       - "Toss with the umeboshi, mirin and tamari. Scatter with yukari."
+
+ja:
+  title: 芽キャベツの梅しそ和え
+  short_title: 芽キャベツ
+  summary: 香ばしく焼いた芽キャベツを、梅干しとゆかりで和えます。
+  yield: {unit: 人分, note: 残る分も含む}
+  ingredients:
+    umeboshi: {note: 種を取って刻む}
+    yukari: {as: 仕上げ用のゆかり（赤しそふりかけ） 適量}
+  method:
+    - name: 下ゆで
+      steps:
+        - "芽キャベツの根元を切り落とし、半分に切ります。乾いた状態で冷蔵庫に入れておけば、ゆでる前日に済ませられます。"
+        - "2分ゆで、冷水で冷やして水気をよくふき取ります。冷蔵庫に入れます。"
+    - name: 焼く
+      steps:
+        - "乾燥タイプの梅干しは、かぶるくらいのぬるま湯に15〜30分つけて戻します。種を取って刻みます。"
+        - "油を熱したフライパンに、芽キャベツの切り口を下にして入れ、焦げ目がつくまで数回に分けて焼きます。"
+        - "梅干し、みりん、たまり醤油をからめ、ゆかりを散らします。"

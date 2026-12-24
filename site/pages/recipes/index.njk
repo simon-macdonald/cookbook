@@ -1,15 +1,17 @@
 ---
-title: Recipes
+pagination: { data: library.languages, size: 1, alias: lang }
+permalink: "{{ lang | home }}recipes/"
 ---
 {% extends "base.njk" %}
-{% import "macros.njk" as ui %}
+{% block title %}{{ t.recipes }} · {{ book.site.name }}{% endblock %}
 {% block main %}
-<h1>Recipes</h1>
+{% import "macros.njk" as ui with context %}
+<h1>{{ t.recipes }}</h1>
 <fieldset class="filter">
-  <legend>Show only</legend>
+  <legend>{{ t.recipe.show_only }}</legend>
   {% for tag in book.tags %}<label><input type="checkbox" value="{{ tag.id }}"> <span>{{ tag.name }}</span></label>{% endfor %}
 </fieldset>
-<p class="note" id="count" aria-live="polite">{{ book.recipes.length }} recipes</p>
+<p class="note" id="count" aria-live="polite">{{ t.recipe.count | count(book.recipes.length) }}</p>
 {{ ui.recipeCards(book.recipes) }}
-<p class="note">GF recipes rely on buying labelled gluten-free versions of some ingredients. Each recipe flags which labels to check.</p>
+<p class="note">{{ t.recipe.gf_note }}</p>
 {% endblock %}

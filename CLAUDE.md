@@ -10,4 +10,6 @@ Start with `README.md`.
   `diet` out of the recipe.
 - Don't invent quantities, timings, prices or facts about products.
 - Write plain British English, metric, fan-oven temperatures, short steps and no emoji.
+- When you add or change a recipe or occasion, do the same to its Japanese, under `ja` in the same
+  file. Use polite, short sentences (です・ます) and the names already used in `ingredients.yaml`.
 - Run `npm test` and `npm run build` before finishing.

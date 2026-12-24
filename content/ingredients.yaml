@@ -5,9 +5,11 @@
 # check                       What to look for on the label.
 # whole: true                 Only ever use whole ones, like eggs.
 # not_bought: true            Made or on tap, so it is left off shopping lists.
+# ja                          The Japanese name, and the check if there is one.
 
 black-sesame:
   name: black sesame seeds
+  ja: {name: 黒ごま}
 
 canned-inari:
   name: canned seasoned inari pockets
@@ -15,28 +17,34 @@ canned-inari:
   check: "Contains regular soy sauce, so not gluten free. Often seasoned with fish stock."
   vegetarian: never
   vegan: never
+  ja: {name: 味付けいなり揚げ（缶詰）, check: 普通の醤油が入っているため、グルテンフリーではありません。魚のだしで味付けされていることも多いです。}
 
 carrots:
   name: carrots
+  ja: {name: にんじん}
 
 coconut-cream:
   name: coconut cream
+  ja: {name: ココナッツクリーム}
 
 cornflour:
   name: cornflour
   gf: check
   check: "Check it is labelled gluten free."
+  ja: {name: コーンスターチ, check: グルテンフリーの表示があるか確認してください。}
 
 df-block:
   name: dairy-free block
   gf: check
   df: check
   check: "Firm plant-based block, not a tub spread. Must be dairy free and gluten free."
+  ja: {name: 植物性ブロック（バターの代用、乳製品不使用）, check: 容器入りのやわらかいスプレッドではなく、固い植物性ブロック。乳製品不使用でグルテンフリーのもの。}
 
 eggs:
   name: eggs
   vegan: never
   whole: true
+  ja: {name: 卵}
 
 gf-haggis:
   name: gluten-free haggis
@@ -45,117 +53,146 @@ gf-haggis:
   check: "Must say gluten free. Contains oats."
   vegetarian: never
   vegan: never
+  ja: {name: グルテンフリーのハギス, check: グルテンフリーの表示があるもの。オーツ麦が入っています。}
 
 gf-oats:
   name: gluten-free oats
   gf: check
   check: "Labelled gluten free. A few coeliacs cannot tolerate even these."
+  ja: {name: グルテンフリーのオーツ麦, check: グルテンフリーの表示があるもの。それでも食べられないセリアック病の方が少数います。}
 
 gf-tamari:
   name: "tamari, gluten free"
   gf: check
   check: "Labelled gluten free. Regular soy sauce is not a substitute."
+  ja: {name: たまり醤油（グルテンフリー）, check: グルテンフリーの表示があるもの。普通の醤油では代用できません。}
 
 ginger:
   name: fresh ginger
+  ja: {name: 生のしょうが}
 
 kinako:
   name: kinako
   gf: check
   check: "Check the label for gluten."
+  ja: {name: きなこ, check: グルテンが入っていないか、ラベルを確認してください。}
 
 kombu-dashi:
   name: kombu dashi
   gf: check
   check: "Fine if homemade from plain kombu. Instant dashi often contains fish or wheat."
+  ja: {name: 昆布だし, check: 昆布だけで手作りしたものなら大丈夫です。インスタントのだしには、魚や小麦が入っていることが多いです。}
 
 maple-syrup:
   name: maple syrup
+  ja: {name: メープルシロップ}
 
 mirin:
   name: mirin
   gf: check
   check: "Check the label for gluten."
+  ja: {name: みりん, check: グルテンが入っていないか、ラベルを確認してください。}
 
 muscovado:
   name: dark muscovado sugar
+  ja: {name: 黒砂糖（ダークマスコバド糖）}
 
 neutral-oil:
   name: neutral oil
+  ja: {name: クセのない植物油}
 
 parsnips:
   name: parsnips
+  ja: {name: パースニップ}
 
 potato-starch:
   name: potato starch
   gf: check
   check: "Check it is labelled gluten free."
+  ja: {name: 片栗粉, check: グルテンフリーの表示があるか確認してください。}
 
 potatoes:
   name: potatoes
+  ja: {name: じゃがいも}
 
 raspberries:
   name: raspberries
+  ja: {name: ラズベリー}
 
 red-cabbage:
   name: red cabbage
+  ja: {name: 紫キャベツ}
 
 rice-flour:
   name: rice flour
   gf: check
   check: "Check it is labelled gluten free."
+  ja: {name: 米粉, check: グルテンフリーの表示があるか確認してください。}
 
 rice-vinegar:
   name: rice vinegar
   gf: check
   check: "Check the label for gluten."
+  ja: {name: 米酢, check: グルテンが入っていないか、ラベルを確認してください。}
 
 roasting-juices:
   name: turkey roasting juices
   vegetarian: never
   vegan: never
   not_bought: true
+  ja: {name: 七面鳥の焼き汁}
 
 sake:
   name: sake
   gf: check
   check: "Check the label for gluten."
+  ja: {name: 日本酒, check: グルテンが入っていないか、ラベルを確認してください。}
 
 salt:
   name: salt
+  ja: {name: 塩}
 
 sesame-oil:
   name: sesame oil
+  ja: {name: ごま油}
 
 sesame-seeds:
   name: sesame seeds
+  ja: {name: ごま}
 
 shiro-miso:
   name: "white rice miso, gluten free"
   gf: check
   check: "Labelled gluten free. No barley (mugi). For vegetarians, no added fish stock (dashi)."
+  ja: {name: 白味噌（米味噌、グルテンフリー）, check: グルテンフリーの表示があるもの。大麦（麦味噌）は不可。ベジタリアンの方には、魚のだしが入っていないもの。}
 
 smoked-haddock:
   name: smoked haddock
   vegetarian: never
   vegan: never
+  ja: {name: 燻製ハドック（タラの仲間）}
 
 soy-milk:
   name: unsweetened soy milk
   gf: check
   check: "Check the label for barley malt."
+  ja: {name: 無糖の豆乳, check: 大麦麦芽が入っていないか、ラベルを確認してください。}
 
 sprouts:
   name: Brussels sprouts
+  ja: {name: 芽キャベツ}
 
 sugar:
   name: caster sugar
+  ja: {name: 細粒グラニュー糖}
 
 sushi-rice:
   name: sushi rice
+  ja: {name: 寿司用の米}
 
 swede:
   name: swede
+  ja: {name: ルタバガ（スウェーデンかぶ）}
 
 turkey-breast:
   name: boneless turkey breast
@@ -163,24 +200,30 @@ turkey-breast:
   check: "Not basted or stuffed. Check there is no butter or wheat in any coating."
   vegetarian: never
   vegan: never
+  ja: {name: 骨なし七面鳥むね肉, check: 調味液の注入や詰め物のないもの。衣などにバターや小麦が使われていないか確認してください。}
 
 umeboshi:
   name: umeboshi
   gf: check
   check: "Check the label for gluten. For vegetarians and vegans, also check for bonito or honey."
   whole: true
+  ja: {name: 梅干し, check: グルテンが入っていないか、ラベルを確認してください。ベジタリアンやヴィーガンの方には、かつお節やはちみつの有無も確認してください。}
 
 water:
   name: water
   not_bought: true
+  ja: {name: 水}
 
 whisky:
   name: whisky
+  ja: {name: ウイスキー}
 
 yukari:
   name: yukari (dried red shiso)
   gf: check
   check: "Check the label for gluten."
+  ja: {name: ゆかり（赤しそふりかけ）, check: グルテンが入っていないか、ラベルを確認してください。}
 
 yuzu-juice:
   name: yuzu juice
+  ja: {name: ゆず果汁}

@@ -1,14 +1,13 @@
 ---
-pagination: { data: book.occasions, size: 1, alias: occasion }
+pagination: { data: library.occasions, size: 1, alias: occasion }
 permalink: "{{ occasion.url }}"
 tab: menu
-eleventyComputed:
-  title: "{{ occasion.title }}"
-  summary: "{{ occasion.summary }}"
 ---
 {% extends "occasion.njk" %}
-{% import "macros.njk" as ui %}
+{% block title %}{{ occasion.title }} · {{ book.site.name }}{% endblock %}
+{% block description %}{{ occasion.summary }}{% endblock %}
 {% block tab %}
+{% import "macros.njk" as ui with context %}
 <p class="lead">{{ occasion.summary }}</p>
 {% for course in occasion.menu %}
 <section>
@@ -19,7 +18,7 @@ eleventyComputed:
 {% endfor %}
 {% if occasion.checks.length %}
 <section data-ticks="{{ occasion.slug }}:checks">
-  <h2>Check before you cook</h2>
+  <h2>{{ t.occasion.checks }}</h2>
   {{ ui.checklist(occasion.checks) }}
 </section>
 {% endif %}

@@ -1,36 +1,44 @@
+{# Every page needs `lang`, or a recipe or occasion that has one. This sets, for all templates:
+   `book`, the content in that language, and `t`, the site's own words from site/words/. #}
+{% set lang = lang or (recipe or occasion).lang %}
+{% set book = library.books[lang] %}
+{% set t = library.words[lang] %}
+{% set root = lang | home %}
 <!doctype html>
-<html lang="en-GB">
+<html lang="{{ t.locale }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{% if title %}{{ title }} · {% endif %}{{ book.site.name }}</title>
-<meta name="description" content="{{ summary or book.site.description }}">
+<title>{% block title %}{{ book.site.name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ book.site.description }}{% endblock %}">
 {% if not book.site.search_engines %}<meta name="robots" content="noindex">{% endif %}
 <meta name="theme-color" content="#1f2a4d">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="{{ root }}manifest.webmanifest">
 <link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/icon-180.png">
 <link rel="preload" href="/assets/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
-{% for name in ["days", "filter", "scale", "ticks", "timers", "timetable", "updates"] %}<link rel="modulepreload" href="/assets/js/{{ name }}.js">
-{% endfor %}<script type="module" src="/assets/js/main.js"></script>
+{% for name in ["days", "filter", "phrases", "scale", "ticks", "timers", "timetable", "updates", "words"] %}<link rel="modulepreload" href="/assets/js/{{ name }}.js">
+{% endfor %}<script type="application/json" id="words">{{ t | browserWords | dump | safe }}</script>
+<script type="module" src="/assets/js/main.js"></script>
 {% block head %}{% endblock %}
 </head>
 <body class="{{ bodyClass }}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{ t.skip }}</a>
 <header class="top">
-  <a class="brand" href="/">{{ book.site.name }}</a>
-  <nav aria-label="Main">
-    <a href="/recipes/"{% if page.url.startsWith("/recipes/") %} aria-current="true"{% endif %}>Recipes</a>
-    <a href="/occasions/"{% if page.url.startsWith("/occasions/") %} aria-current="true"{% endif %}>Occasions</a>
+  <a class="brand" href="{{ root }}">{{ book.site.name }}</a>
+  <nav aria-label="{{ t.main_menu }}">
+    <a href="{{ root }}recipes/"{% if page.url.startsWith(root + "recipes/") %} aria-current="true"{% endif %}>{{ t.recipes }}</a>
+    <a href="{{ root }}occasions/"{% if page.url.startsWith(root + "occasions/") %} aria-current="true"{% endif %}>{{ t.occasions }}</a>
+    {% for other in library.languages %}{% if other != lang %}<a class="language" href="{{ page.url | inLanguage(other) }}" lang="{{ other }}" hreflang="{{ other }}">{{ library.words[other].language }}</a>{% endif %}{% endfor %}
   </nav>
 </header>
 <main id="main">{% block main %}{% endblock %}</main>
 <footer>
-  <span>Updated <time id="built" datetime="{{ builtAt }}"></time></span>
-  <button type="button" class="link" id="refresh">Refresh</button>
+  <span>{{ t.updated }} <time id="built" datetime="{{ builtAt }}"></time></span>
+  <button type="button" class="link" id="refresh">{{ t.refresh }}</button>
   <span id="update-status" role="status"></span>
 </footer>
-<div class="timers" id="timers" role="region" aria-label="Timers" hidden></div>
+<div class="timers" id="timers" role="region" aria-label="{{ t.timers }}" hidden></div>
 </body>
 </html>

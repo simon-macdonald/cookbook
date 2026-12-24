@@ -1,6 +1,6 @@
 # The filters on the recipes page, in order. A recipe lists the ids under "diet".
-- {id: gf, name: Gluten free, short: GF}
-- {id: df, name: Dairy free, short: DF}
-- {id: vegetarian, name: Vegetarian}
-- {id: vegan, name: Vegan}
-- {id: bolder, name: Bolder}
+- {id: gf, name: Gluten free, short: GF, ja: {name: グルテンフリー}}
+- {id: df, name: Dairy free, short: DF, ja: {name: 乳製品不使用}}
+- {id: vegetarian, name: Vegetarian, ja: {name: ベジタリアン}}
+- {id: vegan, name: Vegan, ja: {name: ヴィーガン}}
+- {id: bolder, name: Bolder, ja: {name: しっかり味}}

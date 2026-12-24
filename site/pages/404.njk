@@ -1,9 +1,11 @@
 ---
-title: Page not found
+lang: en
 permalink: /404.html
 ---
 {% extends "base.njk" %}
+{% block title %}Page not found · {{ book.site.name }}{% endblock %}
 {% block main %}
 <h1>Page not found</h1>
 <p>Try the <a href="/recipes/">recipes</a> or <a href="/occasions/">occasions</a>.</p>
+<p lang="ja">ページが見つかりません。<a href="/ja/recipes/">レシピ</a>か<a href="/ja/occasions/">行事</a>をご覧ください。</p>
 {% endblock %}

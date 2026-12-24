@@ -1,0 +1,102 @@
+# The site's own words, such as buttons and headings. Words about food are in content/.
+# Every language file has the same entries, and the build checks that. {braces} are filled in.
+locale: en-GB
+language: English
+comma: ", "
+
+skip: Skip to content
+main_menu: Main
+recipes: Recipes
+occasions: Occasions
+updated: Updated
+refresh: Refresh
+timers: Timers
+untranslated: This has not been translated yet.
+
+home:
+  today: "Today: {name}"
+  shopping: Shopping list
+
+recipe:
+  show_only: Show only
+  count: {one: "{n} recipe", many: "{n} recipes"}
+  gf_note: GF recipes rely on buying labelled gluten-free versions of some ingredients. Each recipe flags which labels to check.
+  diet_unknown: Diet not checked
+  diet_unknown_long: Not checked for gluten or dairy
+  not_gf: Not GF
+  not_gf_long: Not gluten free
+  start: Start cooking
+  ingredients: Ingredients and shopping list
+  fewer: "Fewer {unit}"
+  more: "More {unit}"
+  line: "{amount} {name}"
+  range: "{from}-{to}"
+  clear: Clear ticks
+  rounded: Amounts are rounded to easy measures. Cooking times and tin sizes are not scaled, so check for doneness.
+  notes: Notes
+  on_menu: "On the menu for {occasions}."
+
+cook:
+  title: "Cook {title}"
+  awake: Keep screen on
+  ingredients: Ingredients
+  ingredients_for: "Ingredients for {amount}"
+  parts: Parts
+  step: "{part}, step {n} of {total}"
+  timer: "Start {n} min"
+  back: Back
+
+occasion:
+  menu: Menu
+  shopping: Shopping
+  plan: Timetable
+  leftovers: Leftovers
+  checks: Check before you cook
+  hide_done: Hide what I've got
+  shopping_note: Amounts are for the recipes as written. Ticks are saved on this device only.
+  recipes_use: "Recipes use {amount}"
+  serve_at: Serve at
+  timed_note: Times are worked back from the recipe timings, so treat them as a guide and trust the thermometer.
+  ticks_note: Ticks are saved on this device only.
+  food_safety: Food safety
+  eat_by: Eat by
+  reheated: Anything already reheated can't be reheated again. Freeze what you won't eat in time.
+  ideas: Ideas
+  dishes_for: "Dishes for {day}"
+  all_done: All done
+  open: Open
+  recipe: Recipe
+  cook: Cook
+
+# How an amount is written. The names are the units a recipe can use.
+units:
+  none: "{n}"
+  g: "{n} g"
+  kg: "{n} kg"
+  ml: "{n} ml"
+  litre: {one: "{n} litre", many: "{n} litres"}
+  tsp: "{n} tsp"
+  tbsp: "{n} tbsp"
+  small: "{n} small"
+  pocket: {one: "{n} pocket", many: "{n} pockets"}
+  can: {one: "{n} can", many: "{n} cans"}
+  pack: {one: "{n} pack", many: "{n} packs"}
+  bag: {one: "{n} bag", many: "{n} bags"}
+  bunch: {one: "{n} bunch", many: "{n} bunches"}
+
+# Used by the scripts in site/assets/js/, which read them from the page.
+browser:
+  next: Next
+  finish: Finish
+  awake_refused: Your phone refused to keep the screen on. Low power mode can cause this.
+  awake_unsupported: Keeping the screen on needs the https:// address and an up-to-date browser.
+  range: "{from} to {to}"
+  no_matches: No recipes have all of those. Untick one.
+  left: "{n} of {total} still to get"
+  all_ticked: Everything is ticked
+  timer: "{label}, {n} min"
+  time_up: Time's up
+  dismiss: Dismiss
+  cancel: Cancel
+  checking: Checking…
+  offline: Can't reach the site. Check your connection.

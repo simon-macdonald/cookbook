@@ -20,3 +20,20 @@ method:
       - "Add the roasting juices a little at a time, tasting as you go. The miso makes them salty."
       - "Taste again. Add tamari only if it needs it."
       - "Stir the starch into {3 tbsp} cold water, then whisk it in until the gravy is glossy."
+
+ja:
+  title: だしグレービー
+  short_title: グレービー
+  summary: 七面鳥の焼き汁を昆布だしでのばし、つやよくとろみをつけたソース。
+  yield: {unit: 人分}
+  ingredients:
+    roasting-juices: {as: 七面鳥の焼き汁 適量}
+    gf-tamari: {note: 必要な場合のみ}
+    potato-starch: {note: または同量のグルテンフリーのコーンスターチ、くずうこん粉（アロールート）、タピオカ粉}
+  method:
+    - name: 当日に作る
+      steps:
+        - "だしとみりんを弱く煮立てます。"
+        - "味を見ながら、焼き汁を少しずつ加えます。味噌が入っているので塩気があります。"
+        - "もう一度味を見ます。足りないときだけ、たまり醤油を加えます。"
+        - "片栗粉を冷水{3 tbsp}で溶き、つやが出るまで混ぜながら加えます。"

@@ -1,6 +1,10 @@
+---
+pagination: { data: library.languages, size: 1, alias: lang }
+permalink: "{{ lang | home }}"
+---
 {% extends "base.njk" %}
-{% import "macros.njk" as ui %}
 {% block main %}
+{% import "macros.njk" as ui with context %}
 {% set occasion = book.occasions[0] %}
 {% if occasion %}
 <section class="next">
@@ -8,12 +12,12 @@
   <h1><a href="{{ occasion.url }}">{{ occasion.title }}</a></h1>
   <p class="lead">{{ occasion.summary }}</p>
   <p class="buttons">
-    <a class="button" href="{{ occasion.url }}plan/">Timetable</a>
-    <a class="button quiet" href="{{ occasion.url }}shopping/">Shopping list</a>
+    <a class="button" href="{{ occasion.url }}plan/">{{ t.occasion.plan }}</a>
+    <a class="button quiet" href="{{ occasion.url }}shopping/">{{ t.home.shopping }}</a>
   </p>
   {% for day in occasion.plan %}
   <section data-today="{{ day.date }}" data-day="{{ occasion.slug }}:{{ day.date }}" data-ticks="{{ occasion.slug }}:plan" hidden>
-    <h2>Today: {{ day.name }}</h2>
+    <h2>{{ t.home.today | fill({name: day.name}) }}</h2>
     {{ ui.checklist(day.tasks) }}
   </section>
   {% endfor %}
@@ -21,7 +25,7 @@
 </section>
 {% endif %}
 <section>
-  <h2><a href="/recipes/">Recipes</a></h2>
+  <h2><a href="{{ root }}recipes/">{{ t.recipes }}</a></h2>
   {{ ui.recipeCards(book.recipes) }}
 </section>
 {% endblock %}

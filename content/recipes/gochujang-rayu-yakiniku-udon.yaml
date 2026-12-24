@@ -52,3 +52,46 @@ notes:
   - If you only have plain liquid rayu, use about 1 tsp in total instead of the crunchy kind.
   - Optional extras are onsen eggs, shredded nori and chopped spring onion.
   - At a potluck, keep it warm on a hot plate on the table.
+
+# The names of the ingredients are the "ja" on each line above.
+ja:
+  short_title: 焼肉うどん
+  summary: 薄切りの牛肉か豚バラをコチュジャンと食べるラー油に漬け、うどん、もやし、ニラと炒め合わせます。
+  yield: {unit: 人分, note: 持ち寄りパーティー向きの量}
+  ingredients:
+    gochujang: {group: 漬けだれ, check: 小麦や大麦が入っていないか、ラベルを確認してください。}
+    soy-sauce: {check: 通常は小麦が入っています。}
+    mirin: {check: 小麦や大麦が入っていないか、ラベルを確認してください。}
+    grated-garlic: {note: チューブでも可}
+    crunchy-chilli-oil: {check: 小麦や大麦が入っていないか、ラベルを確認してください。}
+    thin-sliced-beef-offcuts-or-pork-belly: {group: 肉}
+    frozen-udon: {group: 麺と野菜, note: 1パック200 g, check: 小麦でできています。}
+    bean-sprouts: {note: 袋の大きさは不明}
+    garlic-chives: {note: 5 cmの長さに切る。束の大きさは不明}
+    mentsuyu-3x-concentrate: {check: 通常は小麦が入っています。}
+    sesame-oil-for-the-noodles: {text: ごま油（麺用）}
+    crunchy-chilli-oil-2: {group: 仕上げ, check: 小麦や大麦が入っていないか、ラベルを確認してください。}
+  method:
+    - name: 漬ける
+      steps:
+        - "ジッパー付き保存袋に、コチュジャン、醤油、みりん、砂糖、にんにく、漬けだれ用のごま油と食べるラー油を入れて混ぜます。"
+        - "肉を加え、全体にからむようによくもみ込みます。"
+        - "袋を閉じ、冷蔵庫で20分、または一晩置きます。"
+    - name: 焼く
+      steps:
+        - "冷凍うどんを袋の表示どおりに電子レンジで加熱します（約4分）。"
+        - "麺をほぐし、くっつかないようにごま油{1 tbsp}をからめます。"
+        - "ホットプレートか大きめのフライパンを、中火から強めの中火で熱します。"
+        - "肉を広げ、赤いところがなくなるまで約5分焼きます。必要なら数回に分けます。"
+        - "もやしとニラを加え、熱々でシャキッとした状態になるまで約1½分炒めます。"
+        - "うどんとめんつゆを加え、全体にからんで温まるまで約2分炒め合わせます。フライパンが小さい場合は2回に分けます。"
+        - "仕上げ用の食べるラー油といりごまをかけます。ホットプレートのまま、または大皿に盛って出します。"
+  warnings:
+    - グルテンフリーではありません。うどんは小麦製で、醤油とめんつゆにも通常は小麦が入っています。
+    - 大豆とごまが入っています。乳製品についてはラベルを確認していません。
+  notes:
+    - 計量スプーンは日本のものです。大さじ1は15 ml、小さじ1は5 mlです。
+    - 辛いものが苦手な人には、仕上げの食べるラー油を別添えにします。
+    - 具のない普通のラー油しかない場合は、食べるラー油の代わりに全部で小さじ1ほど使います。
+    - お好みで、温泉卵、刻みのり、刻みねぎを添えます。
+    - 持ち寄りパーティーでは、テーブルのホットプレートで保温します。

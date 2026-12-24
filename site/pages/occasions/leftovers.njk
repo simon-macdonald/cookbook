@@ -1,21 +1,19 @@
 ---
-pagination: { data: book.occasions, size: 1, alias: occasion }
+pagination: { data: library.occasions, size: 1, alias: occasion }
 tab: leftovers
-eleventyComputed:
-  title: "Leftovers, {{ occasion.title }}"
 permalink: "{% if occasion.leftovers %}{{ occasion.url }}leftovers/{% endif %}"
 ---
 {% extends "occasion.njk" %}
-{% import "macros.njk" as ui %}
 {% block tab %}
+{% import "macros.njk" as ui with context %}
 {{ ui.foodSafety(book.foodSafety) }}
 <section>
-  <h2>Eat by</h2>
+  <h2>{{ t.occasion.eat_by }}</h2>
   <dl>{% for entry in occasion.leftovers.use_by %}<dt>{{ entry.what }}</dt><dd>{{ entry.when }}</dd>{% endfor %}</dl>
-  <p>Anything already reheated can't be reheated again. Freeze what you won't eat in time.</p>
+  <p>{{ t.occasion.reheated }}</p>
 </section>
 <section>
-  <h2>Ideas</h2>
+  <h2>{{ t.occasion.ideas }}</h2>
   <dl>{% for idea in occasion.leftovers.ideas %}<dt>{{ idea.name }}</dt><dd>{{ idea.text }}</dd>{% endfor %}</dl>
   {% if occasion.leftovers.note %}<p class="note">{{ occasion.leftovers.note }}</p>{% endif %}
 </section>

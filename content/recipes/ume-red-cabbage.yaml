@@ -26,3 +26,21 @@ method:
     name: Reheat on the day
     steps:
       - "Reheat only what you will serve, until piping hot."
+
+ja:
+  title: 紫キャベツの梅煮込み
+  short_title: 紫キャベツ
+  summary: 紫キャベツを、しょうが、梅干し、米酢でじっくり煮込みます。
+  yield: {unit: 人分, note: 残る分も含む}
+  ingredients:
+    ginger: {note: すりおろす}
+    umeboshi: {note: 刻む。乾燥タイプは戻さずに入れてよい}
+  method:
+    - name: 作り置き
+      steps:
+        - "キャベツをせん切りにし、しょうがと一緒に油でしんなりするまで炒めます。"
+        - "残りの材料をすべて加え、ふたをして、ときどき混ぜながら弱火で45〜60分煮ます。"
+        - "冷まして、2時間以内に冷蔵庫に入れます。2日以内に食べるか、冷凍します。"
+    - name: 当日の温め直し
+      steps:
+        - "出す分だけを、中まで熱々になるまで温め直します。"

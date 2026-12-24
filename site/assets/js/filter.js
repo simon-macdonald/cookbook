@@ -1,9 +1,12 @@
 // The recipes page filter. A recipe has to have every ticked tag.
+import { count } from "./phrases.js";
+import { counts, words } from "./words.js";
+
 export function setUpFilter() {
   const filter = document.querySelector(".filter");
   if (!filter) return;
   const cards = [...document.querySelectorAll(".swatch")];
-  const count = document.getElementById("count");
+  const status = document.getElementById("count");
 
   const render = () => {
     const wanted = [...filter.querySelectorAll(":checked")].map((box) => box.value);
@@ -12,9 +15,7 @@ export function setUpFilter() {
       card.hidden = !wanted.every((tag) => has.includes(tag));
     }
     const shown = cards.filter((card) => !card.hidden).length;
-    count.textContent = shown
-      ? `${shown} ${shown === 1 ? "recipe" : "recipes"}`
-      : "No recipes have all of those. Untick one.";
+    status.textContent = shown ? count(counts, shown) : words.no_matches;
   };
   filter.addEventListener("change", render);
   addEventListener("pageshow", render);

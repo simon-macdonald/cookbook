@@ -30,13 +30,14 @@ method:
 `;
 
 test("the real content loads", () => {
-  const { recipes, occasions } = loadContent();
-  assert.ok(recipes.length > 0);
-  assert.ok(occasions.length > 0);
+  for (const { recipes, occasions } of Object.values(loadContent())) {
+    assert.ok(recipes.length > 0);
+    assert.ok(occasions.length > 0);
+  }
 });
 
 test("a recipe needs only a title, summary, ingredients and method", () => {
-  const { recipes } = loadWith("recipes/gochujang-rayu-yakiniku-udon.yaml", () => stew);
+  const { recipes } = loadWith("recipes/gochujang-rayu-yakiniku-udon.yaml", () => stew).en;
   const recipe = recipes.find((r) => r.title === "Bean stew");
   assert.equal(recipe.diet, undefined);
   assert.equal(recipe.notGlutenFree, false);
@@ -64,7 +65,7 @@ test("a plant-based recipe has to say so", () => {
 });
 
 test("a recipe knows its cooking days and the other dishes on them", () => {
-  const { recipes } = loadContent();
+  const { recipes } = loadContent().en;
   const clapshot = recipes.find((r) => r.slug === "miso-clapshot");
   assert.deepEqual(clapshot.days.map((day) => day.date), ["2026-12-24", "2026-12-25"]);
   const puree = clapshot.days[0].dishes.find((dish) => dish.recipe.slug === "carrot-parsnip-puree");
@@ -73,7 +74,7 @@ test("a recipe knows its cooking days and the other dishes on them", () => {
 });
 
 test("a job ends where another day picks the recipe up", () => {
-  const sprouts = loadContent().recipes.find((r) => r.slug === "umeboshi-shiso-sprouts");
+  const sprouts = loadContent().en.recipes.find((r) => r.slug === "umeboshi-shiso-sprouts");
   assert.deepEqual(sprouts.days.map((day) => day.jobs), [
     [{ id: "trim-sprouts", last: "ahead-1" }],
     [{ id: "blanch", last: "ahead-2" }],

@@ -1,39 +1,39 @@
 ---
-pagination: { data: book.recipes, size: 1, alias: recipe }
+pagination: { data: library.recipes, size: 1, alias: recipe }
 permalink: "{{ recipe.url }}"
-eleventyComputed:
-  title: "{{ recipe.title }}"
-  summary: "{{ recipe.summary }}"
 ---
 {% extends "base.njk" %}
-{% import "macros.njk" as ui %}
+{% block title %}{{ recipe.title }} · {{ book.site.name }}{% endblock %}
+{% block description %}{{ recipe.summary }}{% endblock %}
 {% block main %}
+{% import "macros.njk" as ui with context %}
 {{ ui.dayBars(recipe, false) }}
 <article class="recipe" data-recipe="{{ recipe.slug }}" data-base="{{ recipe.yield.n or 1 }}">
+  {{ ui.untranslated(recipe) }}
   <div class="band">{{ ui.picture(recipe) }}</div>
-  <h1>{{ recipe.title }}{% if recipe.title_ja %} <span class="ja" lang="ja">{{ recipe.title_ja }}</span>{% endif %}</h1>
-  <p class="lead">{{ recipe.summary }}</p>
+  <h1{{ ui.textLang(recipe) }}>{{ recipe.title }}{% if recipe.title_ja %} <span class="ja" lang="ja">{{ recipe.title_ja }}</span>{% endif %}</h1>
+  <p class="lead"{{ ui.textLang(recipe) }}>{{ recipe.summary }}</p>
   <ul class="diet">
-    {% if not recipe.diet %}<li class="no">Not checked for gluten or dairy</li>{% endif %}
-    {% if recipe.notGlutenFree %}<li class="no">Not gluten free</li>{% endif %}
+    {% if not recipe.diet %}<li class="no">{{ t.recipe.diet_unknown_long }}</li>{% endif %}
+    {% if recipe.notGlutenFree %}<li class="no">{{ t.recipe.not_gf_long }}</li>{% endif %}
     {% for tag in recipe.dietTags %}<li>{{ tag.name }}</li>{% endfor %}
   </ul>
   {% for warning in recipe.warnings %}<p class="warn">{{ warning }}</p>{% endfor %}
-  <p><a class="button" href="{{ recipe.url }}cook/">Start cooking</a></p>
+  <p><a class="button" href="{{ recipe.url }}cook/">{{ t.recipe.start }}</a></p>
 
   <div class="two">
     <section class="ingredients">
-      <h2>Ingredients and shopping list</h2>
+      <h2>{{ t.recipe.ingredients }}</h2>
       {% if recipe.yield %}
       <div class="servings">
-        <button type="button" data-step="-1" aria-label="Fewer {{ recipe.yield.unit }}">−</button>
+        <button type="button" data-step="-1" aria-label="{{ t.recipe.fewer | fill({unit: recipe.yield.unit}) }}">−</button>
         <output><span data-servings>{{ recipe.yield.n }}</span> {{ recipe.yield.unit }}</output>
-        <button type="button" data-step="1" aria-label="More {{ recipe.yield.unit }}">+</button>
+        <button type="button" data-step="1" aria-label="{{ t.recipe.more | fill({unit: recipe.yield.unit}) }}">+</button>
       </div>
       {% if recipe.yield.note %}<p class="note">{{ recipe.yield.note }}</p>{% endif %}
       {% endif %}
       <div data-ticks="recipe:{{ recipe.slug }}">
-        <p class="shop-status"><span data-left aria-live="polite"></span> <button type="button" class="link" data-clear>Clear ticks</button></p>
+        <p class="shop-status"><span data-left aria-live="polite"></span> <button type="button" class="link" data-clear>{{ t.recipe.clear }}</button></p>
         <ul class="ticks">
           {% for line in recipe.ingredients %}
           {% if line.group %}<li class="group"><h3>{{ line.group }}</h3></li>{% endif %}
@@ -42,7 +42,7 @@ eleventyComputed:
             <span class="no-box">{{ ui.ingredient(line) }}</span>
             {% else %}
             <label>
-              <input type="checkbox" data-id="{{ line.tickId }}">
+              <input type="checkbox" data-id="{{ line.key }}">
               <span>
                 <span class="tick-text">{{ ui.ingredient(line) }}</span>
                 {% if line.check %}<small class="check">{{ line.check }}</small>{% endif %}
@@ -53,20 +53,20 @@ eleventyComputed:
           {% endfor %}
         </ul>
       </div>
-      <p class="note" data-scaled hidden>Amounts are rounded to easy measures. Cooking times and tin sizes are not scaled, so check for doneness.</p>
+      <p class="note" data-scaled hidden>{{ t.recipe.rounded }}</p>
     </section>
 
-    <section class="method">
+    <section class="method"{{ ui.textLang(recipe) }}>
       {% for phase in recipe.method %}
       <h2>{{ phase.name }}</h2>
-      <ol>{% for step in phase.steps %}<li>{{ step.text | withAmounts | safe }}</li>{% endfor %}</ol>
+      <ol>{% for step in phase.steps %}<li>{{ step.text | withAmounts(t.units) | safe }}</li>{% endfor %}</ol>
       {% endfor %}
       {% if recipe.notes.length %}
-      <h2>Notes</h2>
+      <h2>{{ t.recipe.notes }}</h2>
       {% for note in recipe.notes %}<p>{{ note }}</p>{% endfor %}
       {% endif %}
       {% if recipe.occasions.length %}
-      <p class="note">On the menu for {% for occasion in recipe.occasions %}<a href="{{ occasion.url }}">{{ occasion.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+      <p class="note">{% set links %}{% for occasion in recipe.occasions %}<a href="{{ occasion.url }}">{{ occasion.title }}</a>{% if not loop.last %}{{ t.comma }}{% endif %}{% endfor %}{% endset %}{{ t.recipe.on_menu | fill({occasions: links}) | safe }}</p>
       {% endif %}
     </section>
   </div>
