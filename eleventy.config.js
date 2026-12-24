@@ -7,32 +7,32 @@ import { tartan } from "./lib/tartan.js";
 import { count, fill, withUnit } from "./site/assets/js/phrases.js";
 
 export default function (config) {
-  let recipes;
+  let dishes;
   config.addGlobalData("library", () => {
     const books = loadContent("content");
     const all = Object.values(books);
-    recipes = books[LANGUAGES[0]].recipes;
+    dishes = books[LANGUAGES[0]].dishes;
     return {
       books,
       words: loadWords(),
       languages: LANGUAGES,
       // One page is made for each of these.
-      recipes: all.flatMap((book) => book.recipes),
-      occasions: all.flatMap((book) => book.occasions),
+      dishes: all.flatMap((book) => book.dishes),
+      meals: all.flatMap((book) => book.meals),
     };
   });
   config.addGlobalData("builtAt", () => new Date().toISOString());
   config.addWatchTarget("content");
   config.addWatchTarget("site/words");
 
-  config.addPassthroughCopy({ "site/assets": "assets", "content/recipes/*.svg": "pictures" });
+  config.addPassthroughCopy({ "site/assets": "assets", "content/dishes/*.svg": "pictures" });
 
   config.addFilter("home", home);
   config.addFilter("inLanguage", inLanguage);
   config.addFilter("fill", fill);
   config.addFilter("count", count);
   // What site/assets/js/words.js reads.
-  config.addFilter("browserWords", ({ browser, units, recipe }) => ({ ...browser, units, count: recipe.count }));
+  config.addFilter("browserWords", ({ browser, units, dish }) => ({ ...browser, units, count: dish.count }));
   config.addFilter("withUnit", withUnit);
   config.addFilter("amounts", (parts, units) => parts.map(({ n, unit }) => withUnit(n, unit, units)).join(" + "));
 
@@ -59,7 +59,7 @@ export default function (config) {
   config.on("eleventy.after", async ({ directories }) => {
     const cloths = path.join(directories.output, "cloths");
     await mkdir(cloths, { recursive: true });
-    for (const { slug, background } of recipes) {
+    for (const { slug, background } of dishes) {
       await writeFile(path.join(cloths, `${slug}.svg`), tartan(background));
     }
     await writeServiceWorker(directories.output);

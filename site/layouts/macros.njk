@@ -5,33 +5,31 @@
 
 {% macro untranslated(item) %}{% if item.textLang != lang %}<p class="note">{{ t.untranslated }}</p>{% endif %}{% endmacro %}
 
-{% macro cloth(recipe) %}<span class="cloth" style="background-image:url(/cloths/{{ recipe.slug }}.svg)"></span>{% endmacro %}
+{% macro cloth(dish) %}<span class="cloth" style="background-image:url(/cloths/{{ dish.slug }}.svg)"></span>{% endmacro %}
 
-{% macro picture(recipe) %}
-<span class="cloth" style="background-image:url(/cloths/{{ recipe.slug }}.svg)"><img src="{{ recipe.picture }}" alt="" width="200" height="200"></span>
+{% macro picture(dish) %}
+<span class="cloth" style="background-image:url(/cloths/{{ dish.slug }}.svg)"><img src="{{ dish.picture }}" alt="" width="200" height="200"></span>
 {% endmacro %}
 
-{% macro recipeCards(recipes) %}
+{% macro dishCards(dishes) %}
 <div class="swatches">
-  {% for recipe in recipes %}
-  <a class="swatch" href="{{ recipe.url }}" data-diet="{{ (recipe.diet or []) | join(" ") }}">
-    {{ picture(recipe) }}
-    <span class="swatch-name"{{ textLang(recipe) }}>{{ recipe.title }}</span>
-    <span class="swatch-tags">
-      {%- if not recipe.diet %}{{ t.recipe.diet_unknown }}{% endif %}
-      {%- if recipe.notGlutenFree %}<b>{{ t.recipe.not_gf }}</b>{% endif %}
-      {%- for tag in recipe.dietTags %}{% if not loop.first or recipe.notGlutenFree %}{{ t.comma }}{% endif %}{{ tag.short or tag.name }}{% endfor -%}
+  {% for dish in dishes %}
+  <a class="swatch" href="{{ dish.url }}" data-traits="{{ dish.traits | join(" ", "id") }}">
+    {{ picture(dish) }}
+    <span class="swatch-name"{{ textLang(dish) }}>{{ dish.title }}</span>
+    <span class="swatch-traits">
+      {%- for trait in dish.traits %}{% if not loop.first %}{{ t.comma }}{% endif %}{{ trait.short or trait.name }}{% endfor -%}
     </span>
   </a>
   {% endfor %}
 </div>
 {% endmacro %}
 
-{% macro amount(line) %}<b data-qty="{{ line.qty }}"{% if line.max %} data-max="{{ line.max }}"{% endif %}{% if line.unit %} data-unit="{{ line.unit }}"{% endif %}{% if line.whole %} data-whole{% endif %}>{{ (t.recipe.range | fill({from: line.qty, to: line.max}) if line.max else line.qty) | withUnit(line.unit, t.units) }}</b>{% endmacro %}
+{% macro amount(line) %}<b data-qty="{{ line.qty }}"{% if line.max %} data-max="{{ line.max }}"{% endif %}{% if line.unit %} data-unit="{{ line.unit }}"{% endif %}{% if line.whole %} data-whole{% endif %}>{{ (t.dish.range | fill({from: line.qty, to: line.max}) if line.max else line.qty) | withUnit(line.unit, t.units) }}</b>{% endmacro %}
 
 {% macro ingredient(line) %}
 {%- set name %}{{ line.name }}{% endset %}
-{%- if line.qty %}{{ t.recipe.line | fill({amount: amount(line), name: name}) | safe }}{% else %}{{ name }}{% endif %}
+{%- if line.qty %}{{ t.dish.line | fill({amount: amount(line), name: name}) | safe }}{% else %}{{ name }}{% endif %}
 {%- if line.ja %} <span lang="ja">{{ line.ja }}</span>{% endif %}
 {%- if line.note %}{{ t.comma }}<span class="note">{{ line.note }}</span>{% endif %}
 {%- endmacro %}
@@ -46,48 +44,48 @@
         {% if item.before is defined %}<time data-before="{{ item.before }}"></time>{% endif %}
         {{ item.text }}
         {% if item.note %}<small>{{ item.note | sentence }}</small>{% endif %}
-        {% if item.needed.length %}<small>{{ t.occasion.recipes_use | fill({amount: item.needed | amounts(t.units)}) }}</small>{% endif %}
-        {% for check in item.checks %}<small class="check">{{ check }}</small>{% endfor %}
+        {% if item.needed.length %}<small>{{ t.meal.dishes_use | fill({amount: item.needed | amounts(t.units)}) }}</small>{% endif %}
+        {% for tip in item.buying %}<small>{{ tip }}</small>{% endfor %}
       </span>
     </label>
-    {% if item.action %}<a class="tick-link" href="{{ item.action.url }}"{% if item.action.cook %} data-cook="{{ item.action.cook }}"{% endif %}>{{ t.occasion[item.action.kind] }}</a>{% endif %}
+    {% if item.action %}<a class="tick-link" href="{{ item.action.url }}"{% if item.action.cook %} data-cook="{{ item.action.cook }}"{% endif %}>{{ t.meal[item.action.kind] }}</a>{% endif %}
   </li>
   {% endfor %}
 </ul>
 {% endmacro %}
 
-{# A menu of an occasion's days, each opening that day's jobs. The caller can add links below. #}
-{% macro dayMenu(occasion, label, current) %}
+{# A menu of a meal's days, each opening that day's jobs. The caller can add links below. #}
+{% macro dayMenu(meal, label, current) %}
 <details class="day-menu">
   <summary{% if current %} aria-current="page"{% endif %}>{{ label }}</summary>
   <div>
-    {% for date in occasion.dates %}
-    <a href="{{ occasion.url }}plan/#day-{{ date }}" data-day="{{ occasion.slug }}:{{ date }}" data-menu-date="{{ date }}">{{ date | longDate(t.locale) }}</a>
+    {% for date in meal.dates %}
+    <a href="{{ meal.url }}plan/#day-{{ date }}" data-day="{{ meal.slug }}:{{ date }}" data-menu-date="{{ date }}">{{ date | longDate(t.locale) }}</a>
     {% endfor %}
     {% if caller %}{{ caller() }}{% endif %}
   </div>
 </details>
 {% endmacro %}
 
-{# One bar for each day that needs this recipe. first-paint/daybar.js shows one of them. #}
-{% macro dayBars(recipe, cooking) %}
-{% for day in recipe.days %}
-<nav class="daybar" data-day="{{ day.occasion.slug }}:{{ day.date }}" data-date="{{ day.date }}" data-ends="{{ day.ends }}" data-ticks-from="{{ day.occasion.slug }}:plan" data-plan="{{ day.occasion.url }}plan/#day-{{ day.date }}" data-jobs="{{ day.jobs | dump }}" aria-label="{{ t.occasion.dishes_for | fill({day: day.date | longDate(t.locale)}) }}" hidden>
-  {% call dayMenu(day.occasion, day.date | shortDate(t.locale)) %}<a href="{{ day.occasion.url }}">{{ day.occasion.title }}</a>{% endcall %}
+{# One bar for each day that needs this dish. first-paint/daybar.js shows one of them. #}
+{% macro dayBars(dish, cooking) %}
+{% for day in dish.days %}
+<nav class="daybar" data-day="{{ day.meal.slug }}:{{ day.date }}" data-date="{{ day.date }}" data-ends="{{ day.ends }}" data-ticks-from="{{ day.meal.slug }}:plan" data-plan="{{ day.meal.url }}plan/#day-{{ day.date }}" data-jobs="{{ day.jobs | dump }}" aria-label="{{ t.meal.dishes_for | fill({day: day.date | longDate(t.locale)}) }}" hidden>
+  {% call dayMenu(day.meal, day.date | shortDate(t.locale)) %}<a href="{{ day.meal.url }}">{{ day.meal.title }}</a>{% endcall %}
   <div class="daybar-dishes">
-    {% for dish in day.dishes %}
-    <a href="{{ dish.cookUrl if cooking else dish.recipe.url }}"{% if cooking %} data-cook="{{ dish.recipe.slug }}"{% endif %} data-tasks="{{ dish.tasks | join(" ") }}"{% if dish.recipe.slug == recipe.slug %} aria-current="page"{% endif %}><img src="{{ dish.recipe.picture }}" alt="" width="36" height="36">{{ dish.name }}</a>
+    {% for entry in day.dishes %}
+    <a href="{{ entry.cookUrl if cooking else entry.dish.url }}"{% if cooking %} data-cook="{{ entry.dish.slug }}"{% endif %} data-tasks="{{ entry.tasks | join(" ") }}"{% if entry.dish.slug == dish.slug %} aria-current="page"{% endif %}><img src="{{ entry.dish.picture }}" alt="" width="36" height="36">{{ entry.name }}</a>
     {% endfor %}
-    <p class="daybar-done" hidden>{{ t.occasion.all_done }}</p>
+    <p class="daybar-done" hidden>{{ t.meal.all_done }}</p>
   </div>
 </nav>
 {% endfor %}
-{% if recipe.days.length %}<script>{% include "first-paint/daybar.js" %}</script>{% endif %}
+{% if dish.days.length %}<script>{% include "first-paint/daybar.js" %}</script>{% endif %}
 {% endmacro %}
 
 {% macro foodSafety(rules) %}
 <aside class="safety">
-  <h2>{{ t.occasion.food_safety }}</h2>
+  <h2>{{ t.meal.food_safety }}</h2>
   <ul>{% for rule in rules %}<li>{{ rule }}</li>{% endfor %}</ul>
 </aside>
 {% endmacro %}

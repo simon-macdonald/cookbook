@@ -1,9 +1,9 @@
 {
-  "name": "kitchen-book",
+  "name": "simons-cookbook",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A recipe book and occasion planner, built as a static site.",
+  "description": "A cookbook and meal planner, built as a static site.",
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",

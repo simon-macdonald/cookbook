@@ -14,7 +14,7 @@ let at = 0;
 let finishing = false;
 function show(index, focus) {
   at = index;
-  saveStep(root.dataset.recipe, steps[at].id);
+  saveStep(root.dataset.dish, steps[at].id);
   steps.forEach((s, i) => (s.hidden = i !== at));
   root.querySelectorAll(".phases a").forEach((a) => {
     a.toggleAttribute("aria-current", a.hash.slice(1, a.hash.lastIndexOf("-")) === steps[at].dataset.phase);
@@ -39,7 +39,7 @@ prev.addEventListener("click", () => go(at - 1));
 next.addEventListener("click", () => {
   // Each part is cooked on its own day, so finishing one leaves cooking mode.
   if (finishing) {
-    saveStep(root.dataset.recipe, undefined);
+    saveStep(root.dataset.dish, undefined);
     location.href = finishJob(steps[at].id) ?? root.querySelector("h1 a").href;
   }
   else go(at + 1);

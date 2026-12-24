@@ -5,8 +5,8 @@ comma: 、
 
 skip: 本文へ移動
 main_menu: メインメニュー
-recipes: レシピ
-occasions: 行事
+dishes: 料理
+meals: 食事
 updated: 更新：
 refresh: 再読み込み
 timers: タイマー
@@ -16,14 +16,9 @@ home:
   today: "今日：{name}"
   shopping: 買い物リスト
 
-recipe:
+dish:
   show_only: 絞り込み
-  count: "レシピ {n}件"
-  gf_note: グルテンフリーのレシピは、一部の材料にグルテンフリー表示のある商品を使うことが前提です。確認が必要なラベルは、各レシピに書いてあります。
-  diet_unknown: 食事制限は未確認
-  diet_unknown_long: グルテンと乳製品は未確認
-  not_gf: グルテンあり
-  not_gf_long: グルテンフリーではありません
+  count: "料理 {n}品"
   start: 作り始める
   ingredients: 材料・買い物リスト
   fewer: 分量を減らす
@@ -33,7 +28,7 @@ recipe:
   clear: チェックを消す
   rounded: 分量は量りやすい数字に丸めています。加熱時間と型の大きさは変わらないので、火の通りを確認してください。
   notes: メモ
-  on_menu: "登場する献立：{occasions}"
+  on_menu: "登場する献立：{meals}"
 
 cook:
   title: "{title}を作る"
@@ -45,17 +40,17 @@ cook:
   timer: "{n}分タイマーを開始"
   back: 戻る
 
-occasion:
+meal:
   menu: 献立
   shopping: 買い物
   plan: 予定表
   leftovers: 残り物
   checks: 作る前に確認すること
   hide_done: チェック済みを隠す
-  shopping_note: 分量はレシピどおりに作る場合のものです。チェックはこの端末だけに保存されます。
-  recipes_use: "レシピでの使用量：{amount}"
+  shopping_note: 分量は書いてあるとおりに作る場合のものです。チェックはこの端末だけに保存されます。
+  dishes_use: "料理での使用量：{amount}"
   serve_at: 食事の開始
-  timed_note: 時刻はレシピの所要時間から逆算した目安です。焼き加減は温度計で確かめてください。
+  timed_note: 時刻は調理の所要時間から逆算した目安です。焼き加減は温度計で確かめてください。
   ticks_note: チェックはこの端末だけに保存されます。
   food_safety: 食品の安全
   eat_by: 食べきる期限
@@ -64,7 +59,7 @@ occasion:
   dishes_for: "{day}の料理"
   all_done: すべて完了
   open: 開く
-  recipe: レシピ
+  dish: 料理
   cook: 作る
 
 units:
@@ -88,7 +83,7 @@ browser:
   awake_refused: 画面をつけたままにできませんでした。低電力モードが原因の場合があります。
   awake_unsupported: 画面をつけたままにするには、https:// のアドレスと新しいブラウザーが必要です。
   range: "{from}〜{to}"
-  no_matches: すべてに当てはまるレシピはありません。条件を1つ外してください。
+  no_matches: すべてに当てはまる料理はありません。条件を1つ外してください。
   left: "残り{n}点（全{total}点）"
   all_ticked: すべてチェック済みです
   timer: "{label} {n}分"

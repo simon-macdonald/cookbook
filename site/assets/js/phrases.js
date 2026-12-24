@@ -7,7 +7,7 @@ export function fill(phrase, values) {
   return phrase.replace(/\{(\w+)\}/g, (_, name) => values[name]);
 }
 
-/** A phrase that may differ for one and many, such as "1 recipe" and "2 recipes". */
+/** A phrase that may differ for one and many, such as "1 dish" and "2 dishes". */
 export function count(phrase, n, many = Number(n) !== 1) {
   return fill(typeof phrase === "string" ? phrase : many ? phrase.many : phrase.one, { n });
 }

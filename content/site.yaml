@@ -1,11 +1,11 @@
-name: The Kitchen Book
-short_name: Kitchen
-description: Recipes and occasion plans
+name: Simon’s Cookbook
+short_name: Cookbook
+description: Dishes and the meals they make
 
 # false asks search engines to leave the site out of their results.
 search_engines: false
 
 ja:
-  name: キッチンブック
-  short_name: キッチン
-  description: レシピと行事の献立
+  name: サイモンの料理帖
+  short_name: 料理帖
+  description: 料理と、それを組み合わせた食事

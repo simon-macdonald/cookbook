@@ -1,7 +1,7 @@
 title: Dashi gravy
 short_title: Gravy
 summary: Roasting juices let down with kombu dashi and thickened until glossy.
-diet: [gf, df]
+traits: [gf, df]
 yield: {n: 5, unit: servings}
 background: "#4f8a66"
 
@@ -10,7 +10,7 @@ ingredients:
   - {id: kombu-dashi, qty: 500, unit: ml}
   - {id: gf-tamari, qty: 1, unit: tbsp, note: only if needed}
   - {id: mirin, qty: 1, unit: tbsp}
-  - {id: potato-starch, qty: 2, unit: tbsp, note: "or the same amount of gluten-free cornflour, arrowroot or tapioca starch"}
+  - {id: potato-starch, qty: 2, unit: tbsp, note: "or the same amount of cornflour, arrowroot or tapioca starch"}
 
 method:
   - id: serve
@@ -29,7 +29,7 @@ ja:
   ingredients:
     roasting-juices: {as: 七面鳥の焼き汁 適量}
     gf-tamari: {note: 必要な場合のみ}
-    potato-starch: {note: または同量のグルテンフリーのコーンスターチ、くずうこん粉（アロールート）、タピオカ粉}
+    potato-starch: {note: または同量のコーンスターチ、くずうこん粉（アロールート）、タピオカ粉}
   method:
     - name: 当日に作る
       steps:

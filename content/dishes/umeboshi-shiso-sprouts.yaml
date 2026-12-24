@@ -1,7 +1,7 @@
 title: Umeboshi and shiso sprouts
 short_title: Sprouts
 summary: Charred sprouts with salted plum and dried red shiso.
-diet: [gf, df, vegetarian, vegan, bolder]
+traits: [gf, df, vegetarian, vegan]
 yield: {n: 5, unit: servings, note: with leftovers}
 background: "#f2a5b8"
 

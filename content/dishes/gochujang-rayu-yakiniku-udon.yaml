@@ -2,26 +2,24 @@ title: Gochujang rayu yakiniku udon
 short_title: Yakiniku udon
 title_ja: コチュジャン焼肉うどん
 summary: Thin-sliced beef or pork belly in gochujang and crunchy chilli oil, tossed with udon, bean sprouts and garlic chives.
-# Checked and qualifies for neither: it contains wheat, and dairy labels were not checked.
-diet: []
 yield: {n: 6, unit: servings, note: a potluck-sized batch}
 background: "#4fa3c4"
 
 ingredients:
-  - {group: Marinade, text: gochujang, ja: コチュジャン, qty: 2, unit: tbsp, check: Check the label for wheat or barley.}
-  - {text: soy sauce, ja: しょうゆ, qty: 2, unit: tbsp, check: Normally contains wheat.}
-  - {text: mirin, ja: みりん, qty: 2, unit: tbsp, check: Check the label for wheat or barley.}
+  - {group: Marinade, text: gochujang, ja: コチュジャン, qty: 2, unit: tbsp}
+  - {text: soy sauce, ja: しょうゆ, qty: 2, unit: tbsp}
+  - {text: mirin, ja: みりん, qty: 2, unit: tbsp}
   - {text: sugar, ja: 砂糖, qty: 2, unit: tsp}
   - {text: sesame oil, ja: ごま油, qty: 1, unit: tbsp}
   - {text: grated garlic, ja: おろしにんにく, qty: 2, unit: tsp, note: from a tube is fine}
-  - {text: crunchy chilli oil, ja: 食べるラー油, qty: 1, unit: tbsp, check: Check the label for wheat or barley.}
+  - {text: crunchy chilli oil, ja: 食べるラー油, qty: 1, unit: tbsp}
   - {group: Meat, text: thin-sliced beef offcuts or pork belly, ja: 牛切り落とし / 豚バラ, qty: 500, unit: g}
-  - {group: Noodles and vegetables, text: frozen udon, ja: 冷凍うどん, qty: 4, unit: packs, note: 200 g each, check: Made from wheat.}
+  - {group: Noodles and vegetables, text: frozen udon, ja: 冷凍うどん, qty: 4, unit: packs, note: 200 g each}
   - {text: bean sprouts, ja: もやし, qty: 1, unit: bag, note: size not specified}
   - {text: garlic chives, ja: ニラ, qty: 1, unit: bunch, note: "cut into 5 cm lengths; size not specified"}
-  - {text: "mentsuyu, 3x concentrate", ja: めんつゆ 3倍濃縮, qty: 2, unit: tbsp, check: Normally contains wheat.}
+  - {text: "mentsuyu, 3x concentrate", ja: めんつゆ 3倍濃縮, qty: 2, unit: tbsp}
   - {text: "sesame oil, for the noodles", ja: ごま油, qty: 1, unit: tbsp}
-  - {group: To finish, text: crunchy chilli oil, ja: 食べるラー油, qty: 2, unit: tbsp, check: Check the label for wheat or barley.}
+  - {group: To finish, text: crunchy chilli oil, ja: 食べるラー油, qty: 2, unit: tbsp}
   - {text: toasted sesame seeds, ja: いりごま, qty: 1, unit: tbsp}
 
 method:
@@ -42,10 +40,6 @@ method:
       - {text: "Add the udon and mentsuyu and toss for about 2 minutes, until coated and heated through. If your pan is small, do this in two batches.", timer: [2]}
       - "Top with the finishing chilli oil and sesame seeds. Serve straight from the hot plate or on a big platter."
 
-warnings:
-  - Not gluten free. The udon is wheat, and soy sauce and mentsuyu normally contain it too.
-  - Contains soy and sesame. Labels have not been checked for dairy.
-
 notes:
   - Spoon measures are Japanese. 1 tbsp is 15 ml and 1 tsp is 5 ml.
   - For guests who don't like spice, serve the finishing chilli oil on the side.
@@ -59,18 +53,14 @@ ja:
   summary: 薄切りの牛肉か豚バラをコチュジャンと食べるラー油に漬け、うどん、もやし、ニラと炒め合わせます。
   yield: {unit: 人分, note: 持ち寄りパーティー向きの量}
   ingredients:
-    gochujang: {group: 漬けだれ, check: 小麦や大麦が入っていないか、ラベルを確認してください。}
-    soy-sauce: {check: 通常は小麦が入っています。}
-    mirin: {check: 小麦や大麦が入っていないか、ラベルを確認してください。}
+    gochujang: {group: 漬けだれ}
     grated-garlic: {note: チューブでも可}
-    crunchy-chilli-oil: {check: 小麦や大麦が入っていないか、ラベルを確認してください。}
     thin-sliced-beef-offcuts-or-pork-belly: {group: 肉}
-    frozen-udon: {group: 麺と野菜, note: 1パック200 g, check: 小麦でできています。}
+    frozen-udon: {group: 麺と野菜, note: 1パック200 g}
     bean-sprouts: {note: 袋の大きさは不明}
     garlic-chives: {note: 5 cmの長さに切る。束の大きさは不明}
-    mentsuyu-3x-concentrate: {check: 通常は小麦が入っています。}
     sesame-oil-for-the-noodles: {text: ごま油（麺用）}
-    crunchy-chilli-oil-2: {group: 仕上げ, check: 小麦や大麦が入っていないか、ラベルを確認してください。}
+    crunchy-chilli-oil-2: {group: 仕上げ}
   method:
     - name: 漬ける
       steps:
@@ -86,9 +76,6 @@ ja:
         - "もやしとニラを加え、熱々でシャキッとした状態になるまで約1½分炒めます。"
         - "うどんとめんつゆを加え、全体にからんで温まるまで約2分炒め合わせます。フライパンが小さい場合は2回に分けます。"
         - "仕上げ用の食べるラー油といりごまをかけます。ホットプレートのまま、または大皿に盛って出します。"
-  warnings:
-    - グルテンフリーではありません。うどんは小麦製で、醤油とめんつゆにも通常は小麦が入っています。
-    - 大豆とごまが入っています。乳製品についてはラベルを確認していません。
   notes:
     - 計量スプーンは日本のものです。大さじ1は15 ml、小さじ1は5 mlです。
     - 辛いものが苦手な人には、仕上げの食べるラー油を別添えにします。

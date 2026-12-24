@@ -1,7 +1,7 @@
 title: Kinako cranachan
 short_title: Cranachan
 summary: Coconut cream with roasted soybean flour, seedless raspberry sauce and kuromitsu.
-diet: [gf, df, vegetarian, vegan]
+traits: [gf, df, vegetarian, vegan]
 yield: {n: 6, unit: glasses}
 background: "#93c5ea"
 
@@ -12,7 +12,7 @@ ingredients:
   - {id: sugar, qty: 2, unit: tbsp}
   - {id: muscovado, qty: 100, unit: g}
   - {id: water, qty: 80, unit: ml}
-  - {id: gf-oats, qty: 80, unit: g, note: "optional, only for people who can have them"}
+  - {id: gf-oats, qty: 80, unit: g, note: optional}
   - {id: whisky, as: "whisky, a splash per glass", note: optional}
 
 method:
@@ -28,10 +28,7 @@ method:
     steps:
       - "Whip the solid coconut cream with the kinako."
       - "Layer raspberry sauce, cream and kuromitsu in the glasses."
-      - "Add oats and a splash of whisky only to glasses for people who can have them."
-
-warnings:
-  - Oats. A small number of coeliacs cannot tolerate even gluten-free oats. Ask first, and leave them off if unsure.
+      - "Top with the oats and a splash of whisky, if using."
 
 ja:
   title: きなこクラナカン
@@ -40,7 +37,7 @@ ja:
   yield: {unit: 杯}
   ingredients:
     coconut-cream: {note: 一晩冷やしたもの}
-    gf-oats: {note: お好みで。食べられる人の分だけ}
+    gf-oats: {note: お好みで}
     whisky: {as: ウイスキー 1杯につき少々, note: お好みで}
   method:
     - name: 作り置き
@@ -53,6 +50,4 @@ ja:
       steps:
         - "ココナッツクリームの固まった部分を、きなこと一緒に泡立てます。"
         - "グラスにラズベリーソース、クリーム、黒蜜を重ねます。"
-        - "オーツ麦とウイスキー少々は、口にできる人のグラスにだけ加えます。"
-  warnings:
-    - オーツ麦について。セリアック病の方の中には、グルテンフリーのオーツ麦でも食べられない方が少数います。先に確認し、わからない場合は入れないでください。
+        - "お好みで、オーツ麦とウイスキー少々を加えます。"

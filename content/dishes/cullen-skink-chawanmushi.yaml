@@ -1,7 +1,7 @@
 title: Cullen skink chawanmushi
 short_title: Chawanmushi
 summary: Smoked haddock and potato under a barely set savoury custard.
-diet: [gf, df]
+traits: [gf, df]
 yield: {n: 6, unit: cups, note: heatproof cups of about 250 ml}
 background: "#ef9f86"
 

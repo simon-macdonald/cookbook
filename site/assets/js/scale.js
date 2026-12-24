@@ -1,10 +1,10 @@
-// Servings are remembered per recipe, so cooking mode matches the recipe page.
+// Servings are remembered per dish, so cooking mode matches the dish page.
 import { amount, fill } from "./phrases.js";
 import { units, words } from "./words.js";
 
 export function scalePage(root) {
   const base = Number(root.dataset.base);
-  const key = `servings:${root.dataset.recipe}`;
+  const key = `servings:${root.dataset.dish}`;
   let servings = Number(localStorage.getItem(key)) || base;
   // Big batches of small things change by the handful.
   const jump = base >= 12 ? 4 : 1;
