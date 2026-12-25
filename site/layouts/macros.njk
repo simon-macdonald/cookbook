@@ -11,15 +11,23 @@
 <span class="cloth" style="background-image:url(/cloths/{{ dish.slug }}.svg)"><img src="{{ dish.picture }}" alt="" width="200" height="200"></span>
 {% endmacro %}
 
-{# Decoration only. Put the word next to it, or in a label. #}
-{% macro star() %}<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.6 6.8-.8z"/></svg>{% endmacro %}
+{# Decoration only. Put the word next to it, or in a label. `edge` adds a white edge, for use on a picture. #}
+{% macro star(edge) %}
+{%- set shape = "M12 4.5L14.7 8.8 19.6 10 16.4 13.9 16.7 19 12 17.1 7.3 19 7.6 13.9 4.4 10 9.3 8.8z" -%}
+<svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+  {%- if edge %}<path d="{{ shape }}" fill="#fff" stroke="#fff" stroke-width="6.5" stroke-linejoin="round"/>{% endif -%}
+  <path d="{{ shape }}" fill="#ffc94d" stroke="#ffc94d" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M8.3 11.6q.9 1 1.8 0M13.9 11.6q.9 1 1.8 0M11.2 13.7q.8.8 1.6 0" fill="none" stroke="#5a3a12" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="7.6" cy="13.6" r="1" fill="#ff8fa8"/><circle cx="16.4" cy="13.6" r="1" fill="#ff8fa8"/>
+</svg>
+{%- endmacro %}
 
 {% macro dishCards(dishes) %}
 <div class="swatches">
   {% for dish in dishes %}
   <a class="swatch" href="{{ dish.url }}" data-traits="{% if dish.starred %}starred {% endif %}{{ dish.traits | join(" ", "id") }}">
     {{ picture(dish) }}
-    {% if dish.starred %}<span class="badge" role="img" aria-label="{{ t.dish.starred }}">{{ star() }}</span>{% endif %}
+    {% if dish.starred %}<span class="badge" role="img" aria-label="{{ t.dish.starred }}">{{ star(true) }}</span>{% endif %}
     <span class="swatch-name"{{ textLang(dish) }}>{{ dish.title }}</span>
     <span class="swatch-traits">
       {%- for trait in dish.traits %}{% if not loop.first %}{{ t.comma }}{% endif %}{{ trait.short or trait.name }}{% endfor -%}
