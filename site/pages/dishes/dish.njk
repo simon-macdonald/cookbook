@@ -13,7 +13,7 @@ permalink: "{{ dish.url }}"
   <div class="band">{{ ui.picture(dish) }}</div>
   <h1{{ ui.textLang(dish) }}>{{ dish.title }}{% if dish.title_ja %} <span class="ja" lang="ja">{{ dish.title_ja }}</span>{% endif %}</h1>
   <p class="lead"{{ ui.textLang(dish) }}>{{ dish.summary }}</p>
-  {% if dish.traits.length %}<ul class="traits">{% for trait in dish.traits %}<li>{{ trait.name }}</li>{% endfor %}</ul>{% endif %}
+  {% if dish.starred or dish.traits.length %}<ul class="traits">{% if dish.starred %}<li class="starred">{{ ui.star() }}{{ t.dish.starred }}</li>{% endif %}{% for trait in dish.traits %}<li>{{ trait.name }}</li>{% endfor %}</ul>{% endif %}
   <p><a class="button" href="{{ dish.url }}cook/">{{ t.dish.start }}</a></p>
 
   <div class="two">

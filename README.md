@@ -35,6 +35,9 @@ one means adding files to `content/` and nothing else.
 A **dish** is how to cook one thing. Its `traits` are always true of it, whoever is eating:
 gluten free, dairy free, vegetarian, vegan. Traits are positive. A dish without one says nothing.
 
+`starred: true` marks a favourite. It puts a badge on the dish and has its own filter. It is a
+matter of taste, so it is separate from `traits`, which are checked against the ingredients.
+
 A **meal** picks dishes for a date. It sorts them under labels of its own, such as Gentle and
 Bold. A label belongs to that meal, so the same dish can sit under another one elsewhere, and
 nothing about it is written in the dish.
@@ -46,6 +49,7 @@ Create `content/dishes/<name>.yaml`. The file name becomes the address.
 ```yaml
 title: Miso soup
 summary: One sentence for the dish card.
+starred: true                     # only for a favourite. Leave it out otherwise
 traits: [gf, df, vegetarian, vegan] # leave out if you are not sure
 yield: {n: 4, unit: servings}
 background: "#7cc7a4"             # contrast it with the food

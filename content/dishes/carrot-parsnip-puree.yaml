@@ -1,6 +1,7 @@
 title: Carrot and parsnip miso purée
 short_title: Purée
 summary: Root veg blended silky with miso and dashi.
+starred: true
 traits: [gf, df, vegetarian, vegan]
 yield: {n: 5, unit: servings, note: with leftovers}
 background: "#5f93d1"

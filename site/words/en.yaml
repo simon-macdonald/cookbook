@@ -19,6 +19,7 @@ home:
 
 dish:
   show_only: Show only
+  starred: Starred
   count: {one: "{n} dish", many: "{n} dishes"}
   start: Start cooking
   ingredients: Ingredients and shopping list

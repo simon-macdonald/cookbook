@@ -42,6 +42,15 @@ test("a dish needs only a title, summary, ingredients and method", () => {
   assert.deepEqual(dish.traits, []);
 });
 
+test("a dish can be starred without knowing its ingredients' traits", () => {
+  const books = loadWith("dishes/gochujang-rayu-yakiniku-udon.yaml", () => `starred: true\n${stew}`);
+  for (const { dishes } of Object.values(books)) {
+    const dish = dishes.find((d) => d.title === "Bean stew");
+    assert.equal(dish.starred, true);
+    assert.deepEqual(dish.traits, []);
+  }
+});
+
 test("a dish can't be gluten free with an ingredient that isn't", () => {
   assert.throws(
     () => loadWith("dishes/haggis-inari.yaml", (t) => t.replace("traits: [", "traits: [gf, ")),
