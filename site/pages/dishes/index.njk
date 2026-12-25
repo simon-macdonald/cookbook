@@ -1,0 +1,16 @@
+---
+pagination: { data: library.languages, size: 1, alias: lang }
+permalink: "{{ lang | home }}dishes/"
+---
+{% extends "base.njk" %}
+{% block title %}{{ t.dishes }} · {{ book.site.name }}{% endblock %}
+{% block main %}
+{% import "macros.njk" as ui with context %}
+<h1>{{ t.dishes }}</h1>
+<fieldset class="filter">
+  <legend>{{ t.dish.show_only }}</legend>
+  {% for trait in book.traits %}<label><input type="checkbox" value="{{ trait.id }}"> <span>{{ trait.name }}</span></label>{% endfor %}
+</fieldset>
+<p class="note" id="count" aria-live="polite">{{ t.dish.count | count(book.dishes.length) }}</p>
+{{ ui.dishCards(book.dishes) }}
+{% endblock %}

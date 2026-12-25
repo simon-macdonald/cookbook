@@ -7,10 +7,15 @@ import { setUpTimetable } from "./timetable.js";
 import "./timers.js";
 import "./updates.js";
 
-const recipe = document.querySelector("article[data-recipe]");
-if (recipe) scalePage(recipe);
+const dish = document.querySelector("article[data-dish]");
+if (dish) scalePage(dish);
 
 document.querySelectorAll("[data-ticks]").forEach(setUpTicks);
 setUpTimetable();
 setUpDays();
 setUpFilter();
+
+// The other language opens at the same place, such as the current step in cooking mode.
+document.querySelectorAll(".language").forEach((link) =>
+  link.addEventListener("click", () => (link.hash = location.hash)),
+);

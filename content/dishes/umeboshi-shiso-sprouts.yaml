@@ -1,0 +1,46 @@
+title: Umeboshi and shiso sprouts
+short_title: Sprouts
+summary: Charred sprouts with salted plum and dried red shiso.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#f2a5b8"
+
+ingredients:
+  - {id: sprouts, qty: 1, unit: kg}
+  - {id: neutral-oil, qty: 2, unit: tbsp}
+  - {id: umeboshi, qty: 4, note: stoned and chopped}
+  - {id: mirin, qty: 1, unit: tbsp}
+  - {id: gf-tamari, qty: 1, unit: tsp}
+  - {id: yukari, as: "yukari (dried red shiso), to scatter"}
+
+method:
+  - id: ahead
+    name: Blanch ahead
+    steps:
+      - "Trim and halve the sprouts. You can do this a day before blanching, if you keep them dry in the fridge."
+      - {text: "Blanch for 2 minutes, chill in cold water and dry well. Refrigerate.", timer: [2]}
+  - id: serve
+    name: Sear
+    steps:
+      - {text: "If the umeboshi are dried, soak in just enough warm water to cover for 15-30 minutes. Stone and chop.", timer: [15, 30]}
+      - "Sear the sprouts cut-side down in batches in a hot oiled pan until charred."
+      - "Toss with the umeboshi, mirin and tamari. Scatter with yukari."
+
+ja:
+  title: 芽キャベツの梅しそ和え
+  short_title: 芽キャベツ
+  summary: 香ばしく焼いた芽キャベツを、梅干しとゆかりで和えます。
+  yield: {unit: 人分, note: 残る分も含む}
+  ingredients:
+    umeboshi: {note: 種を取って刻む}
+    yukari: {as: 仕上げ用のゆかり（赤しそふりかけ） 適量}
+  method:
+    - name: 下ゆで
+      steps:
+        - "芽キャベツの根元を切り落とし、半分に切ります。乾いた状態で冷蔵庫に入れておけば、ゆでる前日に済ませられます。"
+        - "2分ゆで、冷水で冷やして水気をよくふき取ります。冷蔵庫に入れます。"
+    - name: 焼く
+      steps:
+        - "乾燥タイプの梅干しは、かぶるくらいのぬるま湯に15〜30分つけて戻します。種を取って刻みます。"
+        - "油を熱したフライパンに、芽キャベツの切り口を下にして入れ、焦げ目がつくまで数回に分けて焼きます。"
+        - "梅干し、みりん、たまり醤油をからめ、ゆかりを散らします。"

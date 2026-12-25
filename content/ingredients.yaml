@@ -1,186 +1,227 @@
-# Facts about each ingredient, shared by every recipe that uses it.
+# Facts about each ingredient, shared by every dish that uses it.
 #
-# gf, df, vegetarian, vegan   Leave out when it always qualifies.
-#                             check = only some brands qualify. never = no brand does.
-# check                       What to look for on the label.
-# whole: true                 Only ever use whole ones, like eggs.
-# not_bought: true            Made or on tap, so it is left off shopping lists.
+# traits            What it is, or is when you buy a suitable brand. Ids are in traits.yaml.
+# buying            Something worth knowing in the shop that a cook would not guess.
+# whole: true       Only ever use whole ones, like eggs.
+# not_bought: true  Made or on tap, so it is left off shopping lists.
+# ja                The Japanese name, and the buying advice if there is some.
 
 black-sesame:
   name: black sesame seeds
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 黒ごま}
 
 canned-inari:
   name: canned seasoned inari pockets
-  gf: never
-  check: "Contains regular soy sauce, so not gluten free. Often seasoned with fish stock."
-  vegetarian: never
-  vegan: never
+  traits: [df]
+  buying: "Seasoned with regular soy sauce, and often fish stock."
+  ja: {name: 味付けいなり揚げ（缶詰）, buying: 普通の醤油で味付けされていて、魚のだし入りのものも多いです。}
 
 carrots:
   name: carrots
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: にんじん}
 
 coconut-cream:
   name: coconut cream
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ココナッツクリーム}
 
 cornflour:
   name: cornflour
-  gf: check
-  check: "Check it is labelled gluten free."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: コーンスターチ}
 
 df-block:
   name: dairy-free block
-  gf: check
-  df: check
-  check: "Firm plant-based block, not a tub spread. Must be dairy free and gluten free."
+  traits: [gf, df, vegetarian, vegan]
+  buying: "Firm plant-based block, not a tub spread."
+  ja: {name: 植物性ブロック（バターの代用、乳製品不使用）, buying: 容器入りのやわらかいスプレッドではなく、固い植物性ブロック。}
 
 eggs:
   name: eggs
-  vegan: never
+  traits: [gf, df, vegetarian]
   whole: true
+  ja: {name: 卵}
 
 gf-haggis:
   name: gluten-free haggis
-  gf: check
-  df: check
-  check: "Must say gluten free. Contains oats."
-  vegetarian: never
-  vegan: never
+  traits: [gf, df]
+  ja: {name: グルテンフリーのハギス}
 
 gf-oats:
   name: gluten-free oats
-  gf: check
-  check: "Labelled gluten free. A few coeliacs cannot tolerate even these."
+  traits: [gf, df, vegetarian, vegan]
+  buying: "A few coeliacs cannot tolerate even these."
+  ja: {name: グルテンフリーのオーツ麦, buying: グルテンフリーのオーツ麦でも食べられないセリアック病の方が少数います。}
 
 gf-tamari:
   name: "tamari, gluten free"
-  gf: check
-  check: "Labelled gluten free. Regular soy sauce is not a substitute."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: たまり醤油（グルテンフリー）}
 
 ginger:
   name: fresh ginger
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 生のしょうが}
 
 kinako:
   name: kinako
-  gf: check
-  check: "Check the label for gluten."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: きなこ}
 
 kombu-dashi:
   name: kombu dashi
-  gf: check
-  check: "Fine if homemade from plain kombu. Instant dashi often contains fish or wheat."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 昆布だし}
 
 maple-syrup:
   name: maple syrup
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: メープルシロップ}
 
 mirin:
   name: mirin
-  gf: check
-  check: "Check the label for gluten."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: みりん}
 
 muscovado:
   name: dark muscovado sugar
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 黒砂糖（ダークマスコバド糖）}
 
 neutral-oil:
   name: neutral oil
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: クセのない植物油}
 
 parsnips:
   name: parsnips
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: パースニップ}
 
 potato-starch:
   name: potato starch
-  gf: check
-  check: "Check it is labelled gluten free."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 片栗粉}
 
 potatoes:
   name: potatoes
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: じゃがいも}
 
 raspberries:
   name: raspberries
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ラズベリー}
 
 red-cabbage:
   name: red cabbage
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 紫キャベツ}
 
 rice-flour:
   name: rice flour
-  gf: check
-  check: "Check it is labelled gluten free."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 米粉}
 
 rice-vinegar:
   name: rice vinegar
-  gf: check
-  check: "Check the label for gluten."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 米酢}
 
 roasting-juices:
   name: turkey roasting juices
-  vegetarian: never
-  vegan: never
+  traits: [gf, df]
   not_bought: true
+  ja: {name: 七面鳥の焼き汁}
 
 sake:
   name: sake
-  gf: check
-  check: "Check the label for gluten."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 日本酒}
 
 salt:
   name: salt
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 塩}
 
 sesame-oil:
   name: sesame oil
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ごま油}
 
 sesame-seeds:
   name: sesame seeds
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ごま}
 
 shiro-miso:
   name: "white rice miso, gluten free"
-  gf: check
-  check: "Labelled gluten free. No barley (mugi). For vegetarians, no added fish stock (dashi)."
+  traits: [gf, df, vegetarian, vegan]
+  buying: "Some brands add fish stock."
+  ja: {name: 白味噌（米味噌、グルテンフリー）, buying: 魚のだしが入っている商品もあります。}
 
 smoked-haddock:
   name: smoked haddock
-  vegetarian: never
-  vegan: never
+  traits: [gf, df]
+  ja: {name: 燻製ハドック（タラの仲間）}
 
 soy-milk:
   name: unsweetened soy milk
-  gf: check
-  check: "Check the label for barley malt."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 無糖の豆乳}
 
 sprouts:
   name: Brussels sprouts
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 芽キャベツ}
 
 sugar:
   name: caster sugar
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 細粒グラニュー糖}
 
 sushi-rice:
   name: sushi rice
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 寿司用の米}
 
 swede:
   name: swede
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ルタバガ（スウェーデンかぶ）}
 
 turkey-breast:
   name: boneless turkey breast
-  df: check
-  check: "Not basted or stuffed. Check there is no butter or wheat in any coating."
-  vegetarian: never
-  vegan: never
+  traits: [gf, df]
+  buying: "Not basted or stuffed."
+  ja: {name: 骨なし七面鳥むね肉, buying: 調味液の注入や詰め物のないもの。}
 
 umeboshi:
   name: umeboshi
-  gf: check
-  check: "Check the label for gluten. For vegetarians and vegans, also check for bonito or honey."
+  traits: [gf, df, vegetarian, vegan]
+  buying: "Some brands add bonito or honey."
   whole: true
+  ja: {name: 梅干し, buying: かつお節やはちみつが入っている商品もあります。}
 
 water:
   name: water
+  traits: [gf, df, vegetarian, vegan]
   not_bought: true
+  ja: {name: 水}
 
 whisky:
   name: whisky
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ウイスキー}
 
 yukari:
   name: yukari (dried red shiso)
-  gf: check
-  check: "Check the label for gluten."
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ゆかり（赤しそふりかけ）}
 
 yuzu-juice:
   name: yuzu juice
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ゆず果汁}

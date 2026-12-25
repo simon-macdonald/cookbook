@@ -1,0 +1,48 @@
+title: Miso clapshot
+short_title: Clapshot
+summary: Potato and swede mashed smooth with white miso.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#7cc7a4"
+
+ingredients:
+  - {id: potatoes, qty: 1, unit: kg}
+  - {id: swede, qty: 1, note: about 800 g}
+  - {id: shiro-miso, qty: 2, unit: tbsp}
+  - {id: df-block, qty: 3, unit: tbsp}
+  - {id: soy-milk, qty: 100, unit: ml}
+
+method:
+  - id: ahead
+    name: Make ahead
+    steps:
+      - "Peel and chop the potatoes and swede."
+      - {text: "Boil the swede for 15 minutes.", timer: [15]}
+      - "Add the potatoes and cook until everything is very soft."
+      - "Drain, mash smooth and beat in the miso, dairy-free block and soy milk."
+      - "Spread what you will serve in a shallow ovenproof dish. Keep the rest separate and cold for korokke. Refrigerate within 2 hours."
+  - id: serve
+    name: Reheat on the day
+    steps:
+      - {text: "Reheat covered at 200°C fan for 30-40 minutes, until piping hot throughout.", timer: [30, 40]}
+      - "Serve sliced spring onion on the side, so people can choose."
+
+ja:
+  title: 味噌クラップショット
+  short_title: クラップショット
+  summary: じゃがいもとルタバガを白味噌でなめらかにマッシュ。
+  yield: {unit: 人分, note: 残る分も含む}
+  ingredients:
+    swede: {note: 約800 g}
+  method:
+    - name: 作り置き
+      steps:
+        - "じゃがいもとルタバガの皮をむいて切ります。"
+        - "ルタバガを15分ゆでます。"
+        - "じゃがいもを加え、全部がとてもやわらかくなるまでゆでます。"
+        - "湯を切ってなめらかにつぶし、味噌、植物性ブロック、豆乳をよく混ぜ込みます。"
+        - "出す分を浅い耐熱皿に広げます。残りはコロッケ用に分け、冷たいまま保存します。2時間以内に冷蔵庫に入れます。"
+    - name: 当日の温め直し
+      steps:
+        - "ふたかホイルをして、200°C（ファン使用）のオーブンで30〜40分、中まで熱々になるまで温め直します。"
+        - "小口切りの青ねぎを別に添え、好みでかけてもらいます。"

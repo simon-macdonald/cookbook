@@ -1,0 +1,44 @@
+title: Carrot and parsnip miso purée
+short_title: Purée
+summary: Root veg blended silky with miso and dashi.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#5f93d1"
+
+ingredients:
+  - {id: carrots, qty: 700, unit: g}
+  - {id: parsnips, qty: 700, unit: g}
+  - {id: shiro-miso, qty: 2, unit: tbsp}
+  - {id: neutral-oil, qty: 2, unit: tbsp}
+  - {id: kombu-dashi, qty: 200, unit: ml, note: about}
+
+method:
+  - id: ahead
+    name: Make ahead
+    steps:
+      - "Peel the veg and cut out any woody parsnip cores."
+      - "Simmer in water until very soft, then drain."
+      - "Blend with the miso, oil and dashi until silky. Cool and refrigerate within 2 hours."
+  - id: serve
+    name: Reheat on the day
+    steps:
+      - "Take out only what you will serve and keep the rest cold for soup."
+      - "Reheat with a splash of dashi until piping hot."
+
+ja:
+  title: にんじんとパースニップの味噌ピュレ
+  short_title: ピュレ
+  summary: 根菜を味噌とだしでなめらかに仕上げたピュレ。
+  yield: {unit: 人分, note: 残る分も含む}
+  ingredients:
+    kombu-dashi: {note: 目安}
+  method:
+    - name: 作り置き
+      steps:
+        - "野菜の皮をむき、パースニップの芯がかたければ取り除きます。"
+        - "とてもやわらかくなるまで水からゆで、湯を切ります。"
+        - "味噌、油、だしを加え、なめらかになるまでミキサーにかけます。冷まして、2時間以内に冷蔵庫に入れます。"
+    - name: 当日の温め直し
+      steps:
+        - "出す分だけを取り分け、残りはスープ用に冷蔵庫に入れたままにします。"
+        - "だしを少し加え、中まで熱々になるまで温め直します。"

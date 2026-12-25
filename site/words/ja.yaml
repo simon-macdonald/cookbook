@@ -1,0 +1,94 @@
+# The site's own words in Japanese. See en.yaml.
+locale: ja
+language: 日本語
+comma: 、
+
+skip: 本文へ移動
+main_menu: メインメニュー
+dishes: 料理
+meals: 食事
+updated: 更新：
+refresh: 再読み込み
+timers: タイマー
+untranslated: まだ日本語に訳されていないため、英語で表示しています。
+
+home:
+  today: "今日：{name}"
+  shopping: 買い物リスト
+
+dish:
+  show_only: 絞り込み
+  count: "料理 {n}品"
+  start: 作り始める
+  ingredients: 材料・買い物リスト
+  fewer: 分量を減らす
+  more: 分量を増やす
+  line: "{name} {amount}"
+  range: "{from}〜{to}"
+  clear: チェックを消す
+  rounded: 分量は量りやすい数字に丸めています。加熱時間と型の大きさは変わらないので、火の通りを確認してください。
+  notes: メモ
+  on_menu: "登場する献立：{meals}"
+
+cook:
+  title: "{title}を作る"
+  awake: 画面をつけたままにする
+  ingredients: 材料
+  ingredients_for: "材料（{amount}）"
+  parts: 工程
+  step: "{part}　手順 {n}/{total}"
+  timer: "{n}分タイマーを開始"
+  back: 戻る
+
+meal:
+  menu: 献立
+  shopping: 買い物
+  plan: 予定表
+  leftovers: 残り物
+  checks: 作る前に確認すること
+  hide_done: チェック済みを隠す
+  shopping_note: 分量は書いてあるとおりに作る場合のものです。チェックはこの端末だけに保存されます。
+  dishes_use: "料理での使用量：{amount}"
+  serve_at: 食事の開始
+  timed_note: 時刻は調理の所要時間から逆算した目安です。焼き加減は温度計で確かめてください。
+  ticks_note: チェックはこの端末だけに保存されます。
+  food_safety: 食品の安全
+  eat_by: 食べきる期限
+  reheated: 一度温め直したものは、もう温め直せません。期限までに食べきれない分は冷凍してください。
+  ideas: 使い道
+  dishes_for: "{day}の料理"
+  all_done: すべて完了
+  open: 開く
+  dish: 料理
+  cook: 作る
+
+units:
+  none: "{n}個"
+  g: "{n} g"
+  kg: "{n} kg"
+  ml: "{n} ml"
+  litre: "{n}リットル"
+  tsp: "小さじ{n}"
+  tbsp: "大さじ{n}"
+  small: "小{n}個"
+  pocket: "{n}枚"
+  can: "{n}缶"
+  pack: "{n}パック"
+  bag: "{n}袋"
+  bunch: "{n}束"
+
+browser:
+  next: 次へ
+  finish: 完了
+  awake_refused: 画面をつけたままにできませんでした。低電力モードが原因の場合があります。
+  awake_unsupported: 画面をつけたままにするには、https:// のアドレスと新しいブラウザーが必要です。
+  range: "{from}〜{to}"
+  no_matches: すべてに当てはまる料理はありません。条件を1つ外してください。
+  left: "残り{n}点（全{total}点）"
+  all_ticked: すべてチェック済みです
+  timer: "{label} {n}分"
+  time_up: 時間です
+  dismiss: 閉じる
+  cancel: 取り消す
+  checking: 確認中…
+  offline: サイトに接続できません。通信状況を確認してください。

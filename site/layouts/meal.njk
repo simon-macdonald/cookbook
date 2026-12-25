@@ -1,0 +1,15 @@
+{# The heading and tabs shared by a meal's four pages. Needs `meal` and `tab`. #}
+{% extends "base.njk" %}
+{% block title %}{{ t.meal[tab] }}{{ t.comma }}{{ meal.title }} · {{ book.site.name }}{% endblock %}
+{% block main %}
+{% import "macros.njk" as ui with context %}
+{{ ui.untranslated(meal) }}
+<h1>{{ meal.title }}</h1>
+<nav class="tabs" aria-label="{{ meal.title }}">
+  <a href="{{ meal.url }}"{% if tab == "menu" %} aria-current="page"{% endif %}>{{ t.meal.menu }}</a>
+  <a href="{{ meal.url }}shopping/"{% if tab == "shopping" %} aria-current="page"{% endif %}>{{ t.meal.shopping }}</a>
+  {{ ui.dayMenu(meal, t.meal.plan, tab == "plan") }}
+  {% if meal.leftovers %}<a href="{{ meal.url }}leftovers/"{% if tab == "leftovers" %} aria-current="page"{% endif %}>{{ t.meal.leftovers }}</a>{% endif %}
+</nav>
+{% block tab %}{% endblock %}
+{% endblock %}

@@ -1,7 +1,7 @@
 title: Miso-yuzu turkey breast
 short_title: Turkey
 summary: A boneless breast marinated overnight, roasted covered, then rested for an hour.
-diet: [gf, df]
+traits: [gf, df]
 yield: {n: 5, unit: servings, note: with leftovers}
 background: "#5fb3b8"
 
@@ -32,3 +32,23 @@ method:
 notes:
   - A small piece cooks much faster. Allow about 30-45 minutes, and still check for 75°C.
   - If you change the amount, go by the thermometer, not the time.
+
+ja:
+  title: 七面鳥むね肉の味噌ゆず焼き
+  short_title: 七面鳥
+  summary: 骨なしのむね肉を一晩漬け、覆いをして焼いたあと、1時間休ませます。
+  yield: {unit: 人分, note: 残る分も含む}
+  method:
+    - name: 漬ける
+      steps:
+        - "漬けだれの材料を混ぜて七面鳥にからめ、冷蔵庫で一晩、長くて2日間漬けます。"
+    - name: 焼く
+      steps:
+        - "オーブンを170°C（ファン使用）に予熱します。余分な漬けだれをふき取り、七面鳥にホイルをかぶせます。"
+        - "約1¼〜1¾時間焼き、最後の20分はホイルを外します。1¼時間たったら温度を測り始めます。"
+        - "いちばん厚い部分が75°Cになれば焼き上がりです。焼き汁はグレービー用に取っておきます。"
+        - "ホイルとタオルで包み、じゃがいもを焼いている間、約1時間休ませます。"
+        - "切り分けて出します。"
+  notes:
+    - 小さい肉はずっと早く焼けます。30〜45分を目安にし、その場合も75°Cになったか確認してください。
+    - 分量を変えるときは、時間ではなく温度計で判断してください。

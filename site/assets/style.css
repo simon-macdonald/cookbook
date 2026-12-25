@@ -26,6 +26,10 @@ body {
   font: 1.125rem/1.5 Atkinson, system-ui, sans-serif;
   overflow-wrap: break-word;
 }
+/* The font has no Japanese, so the device's own supplies it. Phrases stay whole where the browser can. */
+:lang(ja) { font-family: Atkinson, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, system-ui, sans-serif; line-break: strict; }
+html:lang(ja) :is(h1, h2, h3, .lead, .step-text, .swatch-name) { letter-spacing: 0; word-break: auto-phrase; }
+html:lang(ja) { --today: "今日 "; --today-mark: "今日"; }
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 3px solid var(--ume); outline-offset: 3px; }
 [tabindex="-1"]:focus { outline: none; }
@@ -46,13 +50,15 @@ small, .note { color: var(--soft); font-size: 0.95rem; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .top nav { display: flex; gap: 1.1rem; }
 .brand { font-weight: 750; }
+@media (max-width: 26rem) { .top { font-size: 0.95rem; column-gap: 0.6rem; } .top nav { gap: 0.6rem; } }
+[data-qty] { white-space: nowrap; }
 [aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ume); }
 main { max-width: 62rem; margin: 0 auto; padding: 0 1.1rem 3rem; }
 footer { max-width: 62rem; margin: 0 auto; padding: 0 1.1rem 7rem; color: var(--soft); font-size: 0.95rem; }
 footer time { font-weight: inherit; }
 .cooking footer { display: none; }
 
-/* Each recipe has its own tartan, drawn at build time from its background colour. */
+/* Each dish has its own tartan, drawn at build time from its background colour. */
 .cloth { display: block; background-size: 5.5rem; background-position: center; }
 .cloth:has(img) { display: grid; grid-template-rows: 100%; place-items: center; }
 .cloth img { height: 94%; width: auto; }
@@ -61,13 +67,11 @@ footer time { font-weight: inherit; }
 .cloths { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: clamp(5rem, 20vw, 9rem); }
 .next .cloths { margin: 0 -1.1rem; }
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.5rem 1rem; }
-.swatches + .note { margin-top: 1.75rem; }
 .swatch { text-decoration: none; display: block; }
 .swatch .cloth { height: 9rem; margin-bottom: 0.5rem; }
 .swatch-name { display: block; font-weight: 650; line-height: 1.25; }
 .swatch:hover .swatch-name { text-decoration: underline; }
-.swatch-tags { color: var(--soft); font-size: 0.95rem; }
-.swatch-tags b { color: var(--ume); }
+.swatch-traits { color: var(--soft); font-size: 0.95rem; }
 
 button, .button {
   font: inherit; font-weight: 650; min-height: 48px; padding: 0.5rem 1.2rem; border-radius: 4px; cursor: pointer;
@@ -78,10 +82,7 @@ button:disabled { opacity: 0.35; cursor: default; }
 .button.quiet, .servings button, #prev { background: transparent; color: var(--ink); }
 .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-.diet { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; padding: 0; margin: 0 0 1rem; font-weight: 650; }
-.diet .no { color: var(--ume); }
-.warn { background: var(--ume-wash); padding: 0.75rem 1rem; border-radius: 4px; }
-.check { display: block; color: var(--ume); }
+.traits { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; padding: 0; margin: 0 0 1rem; font-weight: 650; }
 
 @media (min-width: 48rem) { .two { display: grid; grid-template-columns: 2fr 3fr; gap: 3rem; } }
 .servings { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.5rem; }
@@ -90,7 +91,7 @@ button:disabled { opacity: 0.35; cursor: default; }
 .ingredients li, details li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
 .ingredients h3, details h3 { font-size: 1.05rem; margin: 0.8rem 0 0; }
 .ja { display: block; font-size: 1.2rem; letter-spacing: 0; font-weight: 500; margin-top: 0.5rem; }
-[lang="ja"] { color: var(--soft); overflow-wrap: normal; }
+span[lang="ja"] { color: var(--soft); overflow-wrap: normal; }
 .method ol { padding-left: 1.6rem; margin: 0; }
 .method li { padding: 0 0 0.8rem 0.3rem; max-width: 60ch; }
 .method li::marker { font-weight: 700; }
@@ -103,9 +104,9 @@ input[type="time"] { font: inherit; font-weight: 700; min-height: 44px; padding:
 
 .tabs { display: flex; flex-wrap: wrap; gap: 0 1.1rem; border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; }
 .tabs a { min-height: 46px; display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
-.occasions { list-style: none; padding: 0; }
-.occasions a { display: block; text-decoration: none; }
-.occasions strong { display: block; font-size: 1.45rem; margin-top: 0.6rem; }
+.meals { list-style: none; padding: 0; }
+.meals a { display: block; text-decoration: none; }
+.meals strong { display: block; font-size: 1.45rem; margin-top: 0.6rem; }
 
 .ticks { list-style: none; padding: 0; margin: 0; }
 .tick { display: flex; align-items: flex-start; border-bottom: 1px solid var(--line); }
@@ -123,7 +124,7 @@ button.link { background: none; border: 0; padding: 0 0.6rem; min-height: 44px; 
 time { font-weight: 750; font-variant-numeric: tabular-nums; }
 .timed time { display: block; }
 .day h2 span { color: var(--soft); font-weight: 500; }
-.is-today h2::before { content: "Today, "; color: var(--ume); }
+.is-today h2::before { content: var(--today, "Today, "); color: var(--ume); }
 .serve-at { display: inline-flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; }
 .safety { background: var(--ume-wash); border-radius: 4px; padding: 1rem 1.1rem; }
 .safety h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
@@ -155,7 +156,7 @@ summary { min-height: 44px; display: list-item; padding: 0.5rem 0; cursor: point
 .timer button { min-height: 44px; padding: 0 0.7rem; border-color: currentColor; background: transparent; color: inherit; }
 .timer.done { background: var(--ume); color: light-dark(#fff, #141826); }
 
-/* The day's dishes, at the top of recipe and cooking pages */
+/* The day's dishes, at the top of dish and cooking pages */
 .daybar { position: sticky; top: 0; z-index: 1; display: flex; margin: 0 -1.1rem; background: var(--page); border-bottom: 1px solid var(--line); }
 .daybar a { display: flex; align-items: center; gap: 0.35rem; min-height: 54px; padding: 0 0.7rem; text-decoration: none; white-space: nowrap; }
 .daybar .day-menu { border-right: 1px solid var(--line); }
@@ -165,7 +166,7 @@ summary { min-height: 44px; display: list-item; padding: 0.5rem 0; cursor: point
 .daybar-done { align-self: center; margin: 0; padding: 0 1rem; color: var(--soft); }
 .day { scroll-margin-top: 1rem; }
 
-/* The menu of an occasion's days, in the bar and on the Timetable tab */
+/* The menu of a meal's days, in the bar and on the Timetable tab */
 .day-menu { position: relative; flex: none; }
 .day-menu summary { display: flex; align-items: center; gap: 0.45rem; padding: 0; list-style: none; }
 .day-menu summary::-webkit-details-marker { display: none; }
@@ -178,4 +179,4 @@ summary { min-height: 44px; display: list-item; padding: 0.5rem 0; cursor: point
 .tabs .day-menu summary { min-height: 46px; }
 .tabs .day-menu > div { left: auto; right: 0; }
 .day-menu .is-today { font-weight: 700; }
-.day-menu .is-today::after { content: "Today"; margin-left: auto; padding-left: 1.2rem; color: var(--ume); }
+.day-menu .is-today::after { content: var(--today-mark, "Today"); margin-left: auto; padding-left: 1.2rem; color: var(--ume); }

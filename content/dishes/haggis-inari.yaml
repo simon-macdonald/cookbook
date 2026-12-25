@@ -1,0 +1,46 @@
+title: Haggis inari
+short_title: Inari
+summary: Sweet tofu pockets filled with sushi rice and hot haggis.
+traits: [df]
+yield: {n: 16, unit: pieces}
+background: "#b9a8e0"
+
+ingredients:
+  - {id: canned-inari, qty: 16, unit: pockets, note: "an estimated 2 cans of 270 g; count per can unconfirmed"}
+  - {id: sushi-rice, qty: 300, unit: g}
+  - {id: rice-vinegar, qty: 4, unit: tbsp}
+  - {id: sugar, qty: 2, unit: tbsp, note: "go easy, canned pockets are already sweet"}
+  - {id: salt, qty: 1, unit: tsp}
+  - {id: gf-haggis, qty: 454, unit: g}
+
+method:
+  - id: serve
+    name: Make it on the day
+    steps:
+      - "Cook the haggis as its label says."
+      - "Cook the rice in about {360 ml} water, then season with the vinegar, sugar and salt."
+      - "Mix half the hot haggis into the rice."
+      - "Drain the pockets lightly."
+      - "Fill the pockets and top with the rest of the haggis."
+
+notes:
+  - "To make the pockets yourself: halve 8 sheets of usuage, open them and pour boiling water over to remove oil. Simmer for 15 minutes in 300 ml dashi, 3 tbsp each tamari and mirin, and 2 tbsp sugar. Chill in the liquid, then squeeze gently before filling."
+
+ja:
+  title: ハギスいなり
+  short_title: いなり
+  summary: 甘いお揚げに、酢飯と熱々のハギスを詰めたいなり寿司。
+  yield: {unit: 個}
+  ingredients:
+    canned-inari: {note: 270 g缶で2缶の見込み。1缶の枚数は未確認}
+    sugar: {note: 缶詰のお揚げはすでに甘いので控えめに}
+  method:
+    - name: 当日に作る
+      steps:
+        - "ハギスをラベルの表示どおりに加熱します。"
+        - "米を約{360 ml}の水で炊き、酢、砂糖、塩で味をつけます。"
+        - "熱いハギスの半量をご飯に混ぜます。"
+        - "お揚げの汁気を軽く切ります。"
+        - "お揚げに詰め、残りのハギスをのせます。"
+  notes:
+    - "お揚げを手作りする場合：薄揚げ8枚を半分に切って開き、熱湯をかけて油抜きします。だし300 ml、たまり醤油とみりん各大さじ3、砂糖大さじ2で15分煮ます。煮汁に漬けたまま冷やし、詰める前に軽くしぼります。"

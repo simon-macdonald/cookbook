@@ -1,5 +1,9 @@
-# Shown on every occasion's timetable and leftovers pages.
-- Cool cooked food quickly and get it in the fridge within 2 hours.
-- Eat leftovers within 2 days of cooking, or 1 day for rice.
-- Reheat once only, until steaming hot all the way through.
-- Cook turkey to 75°C in the thickest part.
+# Shown on every meal's timetable and leftovers pages.
+- text: Cool cooked food quickly and get it in the fridge within 2 hours.
+  ja: 調理した食べ物は手早く冷まし、2時間以内に冷蔵庫に入れます。
+- text: Eat leftovers within 2 days of cooking, or 1 day for rice.
+  ja: 残り物は調理してから2日以内、ご飯は1日以内に食べます。
+- text: Reheat once only, until steaming hot all the way through.
+  ja: 温め直しは一度だけ。中まで湯気が立つほど熱くします。
+- text: Cook turkey to 75°C in the thickest part.
+  ja: 七面鳥は、いちばん厚い部分が75°Cになるまで焼きます。

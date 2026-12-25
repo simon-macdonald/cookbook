@@ -1,0 +1,242 @@
+title: Christmas 2026
+summary: A Scottish-Japanese Christmas dinner for about five, with leftovers.
+date: "2026-12-25"
+serve_at: "15:00"
+
+menu:
+  - label: Gentle
+    dishes: [cullen-skink-chawanmushi, miso-yuzu-turkey, dashi-gravy, miso-clapshot, carrot-parsnip-puree, kinako-cranachan]
+  - label: Bold
+    note: Stronger flavours to pile on.
+    dishes: [haggis-inari, sesame-roasties, umeboshi-shiso-sprouts, ume-red-cabbage, black-sesame-shortbread]
+
+checks:
+  - {id: inari-apart, text: "Make and serve the haggis inari apart from the gluten-free dishes. The canned pockets contain regular soy sauce."}
+  - {id: pockets, text: "Count the inari pockets per can. You need 16. Two cans is an estimate, so buy a third if short."}
+  - {id: haggis-label, text: "Read the haggis label for the cooking time and whether it can be reheated."}
+
+shopping:
+  - section: Veg
+    note: "Aldi 7p deal, 19-24 December, in store, no loyalty card. Reported limit of 3 of each pack."
+    items:
+      - {id: potatoes, text: "Potatoes, 2 × 2 kg", uses: [potatoes]}
+      - {id: swede, text: "Swede, 1", note: may not be 7p, uses: [swede]}
+      - {id: carrots, text: "Carrots, at least 700 g", note: "bag reported as 1 kg or 500 g, so check the weight", uses: [carrots]}
+      - {id: parsnips, text: "Parsnips, 2 × 500 g", uses: [parsnips]}
+      - {id: sprouts, text: "Brussels sprouts, 2 × 500 g", uses: [sprouts]}
+      - {id: red-cabbage, text: "Red cabbage, 1", note: may not be 7p, uses: [red-cabbage]}
+  - section: Fresh, chilled and frozen
+    items:
+      - {id: turkey, text: "Boneless turkey breast, 1.5-2 kg", note: use-by 25 December or later, uses: [turkey-breast]}
+      - {id: haddock, text: "Smoked haddock, 250 g", uses: [smoked-haddock]}
+      - {id: haggis, text: "Gluten-free haggis, 454 g", note: Simon Howie and Macsween make one, uses: [gf-haggis]}
+      - {id: eggs, text: "Eggs, 6", uses: [eggs]}
+      - {id: raspberries, text: "Raspberries, 500 g", note: frozen is fine, uses: [raspberries]}
+      - {id: spring-onions, text: Spring onions}
+      - {id: ginger, text: Fresh ginger, uses: [ginger]}
+      - {id: df-block, text: Dairy-free block, uses: [df-block]}
+  - section: Cupboard
+    items:
+      - {id: canned-inari, text: "Canned seasoned inari pockets, 2 cans", note: "J-Basket Inarizushi-no-moto, 270 g", uses: [canned-inari]}
+      - {id: tamari, text: Gluten-free tamari, uses: [gf-tamari]}
+      - {id: miso, text: Gluten-free white rice miso (shiro), note: such as Clearspring or Miso Master, uses: [shiro-miso]}
+      - {id: mirin, text: Mirin, uses: [mirin]}
+      - {id: rice-vinegar, text: Rice vinegar, uses: [rice-vinegar]}
+      - {id: sake, text: Sake, uses: [sake]}
+      - {id: sushi-rice, text: "Sushi rice, 500 g", uses: [sushi-rice]}
+      - {id: soy-milk, text: Unsweetened soy milk, uses: [soy-milk]}
+      - {id: coconut-cream, text: "Coconut cream, 2 cans", uses: [coconut-cream]}
+      - {id: neutral-oil, text: Neutral oil, uses: [neutral-oil]}
+      - {id: sesame-oil, text: Sesame oil, uses: [sesame-oil]}
+      - {id: sesame, text: Black sesame seeds, note: enough for the shortbread and the roasties, uses: [black-sesame, sesame-seeds]}
+      - {id: maple, text: Maple syrup, uses: [maple-syrup]}
+      - {id: whisky, text: Whisky, uses: [whisky]}
+      - {id: salt, text: Salt, uses: [salt]}
+      - {id: foil, text: Foil, note: for the custards and the turkey}
+  - section: Baking and gluten free
+    items:
+      - {id: rice-flour, text: Rice flour, uses: [rice-flour]}
+      - {id: cornflour, text: Cornflour, uses: [cornflour]}
+      - {id: potato-starch, text: Potato starch, note: "skip it if you like; the cornflour does the same job in the gravy", uses: [potato-starch]}
+      - {id: oats, text: Gluten-free oats, uses: [gf-oats]}
+      - {id: caster-sugar, text: Caster sugar, uses: [sugar]}
+      - {id: muscovado, text: Dark muscovado sugar, uses: [muscovado]}
+      - {id: panko, text: Gluten-free panko, note: for leftovers}
+      - {id: rice-udon, text: Gluten-free rice udon, note: for leftovers}
+  - section: Japanese ingredients
+    items:
+      - {id: kombu, text: "Kombu, 30 g", uses: [kombu-dashi]}
+      - {id: kinako, text: Kinako, uses: [kinako]}
+      - {id: yuzu, text: Yuzu juice, uses: [yuzu-juice]}
+      - {id: umeboshi, text: Umeboshi, uses: [umeboshi]}
+      - {id: yukari, text: Yukari (dried red shiso), uses: [yukari]}
+
+plan:
+  - date: "2026-12-23"
+    name: Shop and start cooking
+    tasks:
+      - {id: shop, text: Shop, link: shopping}
+      - {id: dashi, text: "Make kombu dashi. Soak 30 g kombu in 2 litres of water in the fridge overnight."}
+      - {id: chill-coconut, text: "Put both cans of coconut cream in the fridge overnight, or they won't whip.", dish: kinako-cranachan}
+      - {id: marinate, text: "Marinate the turkey.", dish: miso-yuzu-turkey, phase: ahead}
+      - {id: cabbage, text: "Braise the red cabbage, then cool and refrigerate it", dish: ume-red-cabbage, phase: ahead}
+      - {id: shortbread, text: "Bake the shortbread, cool it and store in an airtight tin", dish: black-sesame-shortbread, phase: ahead}
+      - {id: cranachan-parts, text: "Make the raspberry sauce and kuromitsu for the fridge, and toasted oats for a sealed jar", dish: kinako-cranachan, phase: ahead, step: 2}
+      - {id: trim-sprouts, text: "Trim and halve the sprouts. Keep them dry in the fridge.", dish: umeboshi-shiso-sprouts, phase: ahead}
+  - date: "2026-12-24"
+    name: Finish cooking ahead
+    tasks:
+      - {id: lift-kombu, text: "Lift the kombu out of the dashi. Keep 700 ml back for Christmas Day: 500 ml for gravy and 200 ml spare for loosening."}
+      - {id: puree, text: Make the purée, dish: carrot-parsnip-puree, phase: ahead}
+      - {id: clapshot, text: Make the clapshot, dish: miso-clapshot, phase: ahead}
+      - {id: chawanmushi, text: Make the chawanmushi, dish: cullen-skink-chawanmushi, phase: ahead}
+      - {id: parboil, text: Parboil the potatoes, dish: sesame-roasties, phase: ahead}
+      - {id: blanch, text: Blanch the sprouts, dish: umeboshi-shiso-sprouts, phase: ahead, step: 2}
+  - date: "2026-12-25"
+    name: Christmas Day
+    timed: true
+    tasks:
+      - {id: turkey-in, before: 180, text: "Turkey in at 170°C fan, covered", dish: miso-yuzu-turkey, phase: serve}
+      - {id: turkey-uncover, before: 125, text: "Uncover a 1.5 kg turkey for its last 20 minutes. Leave a 2 kg one covered for another 30."}
+      - {id: turkey-check, before: 105, text: "Start checking the turkey. It is done at 75°C in the thickest part."}
+      - {id: turkey-rest, before: 75, text: "Turkey out by now. Wrap in foil and towels. Save the juices. Oven up to 200°C fan, with the oil and roasting tin inside."}
+      - {id: roasties, before: 65, text: Potatoes in, dish: sesame-roasties, phase: serve}
+      - {id: haggis, before: 65, text: "Cook the haggis. Start earlier if its label needs longer than 35 minutes. Start the rice too.", dish: haggis-inari, phase: serve}
+      - {id: soak-ume, before: 50, text: "Soak the umeboshi for the sprouts, if dried"}
+      - {id: clapshot-in, before: 45, text: "Clapshot in alongside the potatoes, covered", dish: miso-clapshot, phase: serve}
+      - {id: gravy, before: 40, text: Make the gravy, dish: dashi-gravy, phase: serve}
+      - {id: fill-inari, before: 30, text: "Fill the inari on a separate board, away from the gluten-free food"}
+      - {id: resteam, before: 20, text: Resteam the chawanmushi, dish: cullen-skink-chawanmushi, phase: serve}
+      - {id: sear, before: 20, text: Sear the sprouts, dish: umeboshi-shiso-sprouts, phase: serve}
+      - {id: microwave, before: 12, text: "Microwave the purée and red cabbage until piping hot. Only what you'll serve."}
+      - {id: carve, before: 10, text: "Potatoes out and tossed in sesame oil. Slice the turkey."}
+      - {id: serve, before: 0, text: Serve}
+      - {id: cranachan, text: "Before pudding, whip the coconut cream and assemble the cranachan", dish: kinako-cranachan, phase: serve}
+      - {id: fridge, text: "Leftovers into the fridge within 2 hours"}
+
+leftovers:
+  use_by:
+    - {what: "Made on the 23rd: red cabbage and raspberry sauce", when: "Friday 25 December, or freeze"}
+    - {what: "Made on the 24th: clapshot, purée, chawanmushi", when: "Saturday 26 December"}
+    - {what: "Haggis inari and any cooked rice", when: "Saturday 26 December, within 24 hours"}
+    - {what: "Cooked on the 25th: turkey, gravy, roasties, sprouts", when: "Sunday 27 December"}
+  ideas:
+    - {name: Turkey udon, text: "Dashi, tamari, mirin and gluten-free rice udon, with sliced turkey."}
+    - {name: Clapshot korokke, text: "Use clapshot you kept cold. Shape with chopped turkey, coat in rice flour, egg and gluten-free panko, then fry in clean oil until hot through."}
+    - {name: Purée soup, text: "Use purée you kept cold. Thin with dashi and soy milk, and heat until piping hot."}
+    - {name: Turkey donburi, text: "Turkey slices and gravy over freshly cooked rice, with spring onion."}
+
+ja:
+  title: クリスマス 2026
+  summary: スコットランドと日本の味を合わせた、約5人分のクリスマスディナー。残り物の使い道もあります。
+  menu:
+    - {label: やさしい味}
+    - {label: しっかり味, note: 濃いめの味が好きな方は、お好みでどうぞ。}
+  checks:
+    inari-apart: "ハギスいなりは、グルテンフリーの料理から離して作り、別に出します。缶詰のお揚げに普通の醤油が入っています。"
+    pockets: "1缶に入っているお揚げの枚数を数えます。16枚必要です。2缶は見込みなので、足りなければもう1缶買います。"
+    haggis-label: "ハギスのラベルで、加熱時間と、温め直しができるかを確認します。"
+  shopping:
+    - section: 野菜
+      note: "Aldiの7ペンスセール、12月19〜24日、店頭のみ、会員カード不要。各3袋までとの情報です。"
+      items:
+        potatoes: {text: "じゃがいも 2 kg × 2袋"}
+        swede: {text: "ルタバガ（swede） 1個", note: 7ペンスではないかもしれません}
+        carrots: {text: "にんじん 700 g以上", note: "1袋1 kgまたは500 gとの情報なので、重さを確認"}
+        parsnips: {text: "パースニップ 500 g × 2袋"}
+        sprouts: {text: "芽キャベツ 500 g × 2袋"}
+        red-cabbage: {text: "紫キャベツ 1個", note: 7ペンスではないかもしれません}
+    - section: 生鮮・冷蔵・冷凍
+      items:
+        turkey: {text: "骨なし七面鳥むね肉 1.5〜2 kg", note: 消費期限が12月25日以降のもの}
+        haddock: {text: "燻製ハドック（smoked haddock） 250 g"}
+        haggis: {text: "グルテンフリーのハギス 454 g", note: Simon HowieとMacsweenに商品があります}
+        eggs: {text: "卵 6個"}
+        raspberries: {text: "ラズベリー 500 g", note: 冷凍でも可}
+        spring-onions: {text: 青ねぎ（spring onion）}
+        ginger: {text: 生のしょうが}
+        df-block: {text: 植物性ブロック（乳製品不使用）}
+    - section: 常温品
+      items:
+        canned-inari: {text: "味付けいなり揚げ 2缶", note: "J-Basket Inarizushi-no-moto、270 g"}
+        tamari: {text: グルテンフリーのたまり醤油}
+        miso: {text: グルテンフリーの米の白味噌, note: Clearspring、Miso Masterなど}
+        mirin: {text: みりん}
+        rice-vinegar: {text: 米酢}
+        sake: {text: 日本酒}
+        sushi-rice: {text: "寿司用の米 500 g"}
+        soy-milk: {text: 無糖の豆乳}
+        coconut-cream: {text: "ココナッツクリーム 2缶"}
+        neutral-oil: {text: クセのない植物油}
+        sesame-oil: {text: ごま油}
+        sesame: {text: 黒ごま, note: ショートブレッドとローストポテトに足りる量}
+        maple: {text: メープルシロップ}
+        whisky: {text: ウイスキー}
+        salt: {text: 塩}
+        foil: {text: アルミホイル, note: 茶碗蒸しと七面鳥用}
+    - section: 製菓・グルテンフリー
+      items:
+        rice-flour: {text: 米粉}
+        cornflour: {text: コーンスターチ（cornflour）}
+        potato-starch: {text: 片栗粉（potato starch）, note: なくても可。グレービーにはコーンスターチで代用できます}
+        oats: {text: グルテンフリーのオーツ麦}
+        caster-sugar: {text: 細粒グラニュー糖（caster sugar）}
+        muscovado: {text: 黒砂糖（dark muscovado sugar）}
+        panko: {text: グルテンフリーのパン粉, note: 残り物の料理用}
+        rice-udon: {text: グルテンフリーの米うどん, note: 残り物の料理用}
+    - section: 日本の食材
+      items:
+        kombu: {text: "昆布 30 g"}
+        kinako: {text: きなこ}
+        yuzu: {text: ゆず果汁}
+        umeboshi: {text: 梅干し}
+        yukari: {text: ゆかり（赤しそふりかけ）}
+  plan:
+    - name: 買い物と仕込み開始
+      tasks:
+        shop: 買い物
+        dashi: "昆布だしを仕込みます。昆布30 gを水2リットルにつけ、冷蔵庫で一晩置きます。"
+        chill-coconut: "ココナッツクリーム2缶を一晩冷蔵庫で冷やします。冷やさないと泡立ちません。"
+        marinate: "七面鳥を漬けます。"
+        cabbage: "紫キャベツを煮込み、冷まして冷蔵庫に入れます"
+        shortbread: "ショートブレッドを焼き、冷まして密閉できる缶に入れます"
+        cranachan-parts: "ラズベリーソースと黒蜜を作って冷蔵庫へ。オーツ麦は炒って密閉できる瓶へ"
+        trim-sprouts: "芽キャベツの根元を切り落とし、半分に切ります。乾いた状態で冷蔵庫に入れます。"
+    - name: 作り置きの仕上げ
+      tasks:
+        lift-kombu: "だしから昆布を引き上げます。クリスマス当日用に700 ml取っておきます。グレービーに500 ml、のばす用の予備に200 mlです。"
+        puree: ピュレを作ります
+        clapshot: クラップショットを作ります
+        chawanmushi: 茶碗蒸しを作ります
+        parboil: じゃがいもを下ゆでします
+        blanch: 芽キャベツを下ゆでします
+    - name: クリスマス当日
+      tasks:
+        turkey-in: "七面鳥にホイルをかぶせ、170°C（ファン使用）のオーブンへ"
+        turkey-uncover: "1.5 kgの七面鳥は、最後の20分だけホイルを外します。2 kgなら、かぶせたままさらに30分焼きます。"
+        turkey-check: "七面鳥の温度を測り始めます。いちばん厚い部分が75°Cになれば焼き上がりです。"
+        turkey-rest: "この時間までに七面鳥を取り出します。ホイルとタオルで包み、焼き汁は取っておきます。油を入れた天板をオーブンに入れ、200°C（ファン使用）に上げます。"
+        roasties: じゃがいもをオーブンへ
+        haggis: "ハギスを加熱します。ラベルの時間が35分より長ければ、早めに始めます。ご飯も炊き始めます。"
+        soak-ume: "芽キャベツ用の梅干しが乾燥タイプなら、水で戻します"
+        clapshot-in: "クラップショットに覆いをし、じゃがいもと一緒にオーブンへ"
+        gravy: グレービーを作ります
+        fill-inari: "グルテンフリーの料理から離れた別のまな板で、いなりを詰めます"
+        resteam: 茶碗蒸しを蒸し直します
+        sear: 芽キャベツを焼きます
+        microwave: "ピュレと紫キャベツを、中まで熱々になるまで電子レンジで温めます。出す分だけにします。"
+        carve: "じゃがいもを取り出し、ごま油をからめます。七面鳥を切り分けます。"
+        serve: 食卓へ
+        cranachan: "デザートの前に、ココナッツクリームを泡立ててクラナカンを仕上げます"
+        fridge: "残り物は2時間以内に冷蔵庫へ"
+  leftovers:
+    use_by:
+      - {what: "23日に作ったもの：紫キャベツ、ラズベリーソース", when: "12月25日（金）まで。または冷凍"}
+      - {what: "24日に作ったもの：クラップショット、ピュレ、茶碗蒸し", when: "12月26日（土）まで"}
+      - {what: "ハギスいなりと、炊いたご飯すべて", when: "12月26日（土）、24時間以内"}
+      - {what: "25日に調理したもの：七面鳥、グレービー、ローストポテト、芽キャベツ", when: "12月27日（日）まで"}
+    ideas:
+      - {name: 七面鳥うどん, text: "だし、たまり醤油、みりん、グルテンフリーの米うどんに、薄切りの七面鳥をのせます。"}
+      - {name: クラップショットコロッケ, text: "冷たいまま保存したクラップショットを使います。刻んだ七面鳥を混ぜて形を作り、米粉、卵、グルテンフリーのパン粉をつけ、清潔な油で中が熱くなるまで揚げます。"}
+      - {name: ピュレのスープ, text: "冷たいまま保存したピュレを使います。だしと豆乳でのばし、中まで熱々に温めます。"}
+      - {name: 七面鳥丼, text: "炊きたてのご飯に、七面鳥の薄切りとグレービーをのせ、青ねぎを散らします。"}

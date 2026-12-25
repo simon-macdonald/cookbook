@@ -1,0 +1,84 @@
+title: Gochujang rayu yakiniku udon
+short_title: Yakiniku udon
+title_ja: コチュジャン焼肉うどん
+summary: Thin-sliced beef or pork belly in gochujang and crunchy chilli oil, tossed with udon, bean sprouts and garlic chives.
+yield: {n: 6, unit: servings, note: a potluck-sized batch}
+background: "#4fa3c4"
+
+ingredients:
+  - {group: Marinade, text: gochujang, ja: コチュジャン, qty: 2, unit: tbsp}
+  - {text: soy sauce, ja: しょうゆ, qty: 2, unit: tbsp}
+  - {text: mirin, ja: みりん, qty: 2, unit: tbsp}
+  - {text: sugar, ja: 砂糖, qty: 2, unit: tsp}
+  - {text: sesame oil, ja: ごま油, qty: 1, unit: tbsp}
+  - {text: grated garlic, ja: おろしにんにく, qty: 2, unit: tsp, note: from a tube is fine}
+  - {text: crunchy chilli oil, ja: 食べるラー油, qty: 1, unit: tbsp}
+  - {group: Meat, text: thin-sliced beef offcuts or pork belly, ja: 牛切り落とし / 豚バラ, qty: 500, unit: g}
+  - {group: Noodles and vegetables, text: frozen udon, ja: 冷凍うどん, qty: 4, unit: packs, note: 200 g each}
+  - {text: bean sprouts, ja: もやし, qty: 1, unit: bag, note: size not specified}
+  - {text: garlic chives, ja: ニラ, qty: 1, unit: bunch, note: "cut into 5 cm lengths; size not specified"}
+  - {text: "mentsuyu, 3x concentrate", ja: めんつゆ 3倍濃縮, qty: 2, unit: tbsp}
+  - {text: "sesame oil, for the noodles", ja: ごま油, qty: 1, unit: tbsp}
+  - {group: To finish, text: crunchy chilli oil, ja: 食べるラー油, qty: 2, unit: tbsp}
+  - {text: toasted sesame seeds, ja: いりごま, qty: 1, unit: tbsp}
+
+method:
+  - id: ahead
+    name: Marinate
+    steps:
+      - "In a zip-lock bag, mix the gochujang, soy sauce, mirin, sugar, garlic, and the marinade's sesame oil and chilli oil."
+      - "Add the meat and massage well, so it is coated all over."
+      - {text: "Seal the bag and chill for 20 minutes, or overnight.", timer: [20]}
+  - id: serve
+    name: Cook
+    steps:
+      - {text: "Microwave the frozen udon following the packet instructions, about 4 minutes.", timer: [4]}
+      - "Loosen the noodles and toss with {1 tbsp} sesame oil so they don't stick."
+      - "Heat a hot plate or large frying pan over a medium-high heat."
+      - {text: "Spread out the meat and cook for about 5 minutes, in batches if needed, until no pink remains.", timer: [5]}
+      - {text: "Add the bean sprouts and garlic chives. Stir-fry for about 1½ minutes, until hot but still crisp.", timer: [1.5]}
+      - {text: "Add the udon and mentsuyu and toss for about 2 minutes, until coated and heated through. If your pan is small, do this in two batches.", timer: [2]}
+      - "Top with the finishing chilli oil and sesame seeds. Serve straight from the hot plate or on a big platter."
+
+notes:
+  - Spoon measures are Japanese. 1 tbsp is 15 ml and 1 tsp is 5 ml.
+  - For guests who don't like spice, serve the finishing chilli oil on the side.
+  - If you only have plain liquid rayu, use about 1 tsp in total instead of the crunchy kind.
+  - Optional extras are onsen eggs, shredded nori and chopped spring onion.
+  - At a potluck, keep it warm on a hot plate on the table.
+
+# The names of the ingredients are the "ja" on each line above.
+ja:
+  short_title: 焼肉うどん
+  summary: 薄切りの牛肉か豚バラをコチュジャンと食べるラー油に漬け、うどん、もやし、ニラと炒め合わせます。
+  yield: {unit: 人分, note: 持ち寄りパーティー向きの量}
+  ingredients:
+    gochujang: {group: 漬けだれ}
+    grated-garlic: {note: チューブでも可}
+    thin-sliced-beef-offcuts-or-pork-belly: {group: 肉}
+    frozen-udon: {group: 麺と野菜, note: 1パック200 g}
+    bean-sprouts: {note: 袋の大きさは不明}
+    garlic-chives: {note: 5 cmの長さに切る。束の大きさは不明}
+    sesame-oil-for-the-noodles: {text: ごま油（麺用）}
+    crunchy-chilli-oil-2: {group: 仕上げ}
+  method:
+    - name: 漬ける
+      steps:
+        - "ジッパー付き保存袋に、コチュジャン、醤油、みりん、砂糖、にんにく、漬けだれ用のごま油と食べるラー油を入れて混ぜます。"
+        - "肉を加え、全体にからむようによくもみ込みます。"
+        - "袋を閉じ、冷蔵庫で20分、または一晩置きます。"
+    - name: 焼く
+      steps:
+        - "冷凍うどんを袋の表示どおりに電子レンジで加熱します（約4分）。"
+        - "麺をほぐし、くっつかないようにごま油{1 tbsp}をからめます。"
+        - "ホットプレートか大きめのフライパンを、中火から強めの中火で熱します。"
+        - "肉を広げ、赤いところがなくなるまで約5分焼きます。必要なら数回に分けます。"
+        - "もやしとニラを加え、熱々でシャキッとした状態になるまで約1½分炒めます。"
+        - "うどんとめんつゆを加え、全体にからんで温まるまで約2分炒め合わせます。フライパンが小さい場合は2回に分けます。"
+        - "仕上げ用の食べるラー油といりごまをかけます。ホットプレートのまま、または大皿に盛って出します。"
+  notes:
+    - 計量スプーンは日本のものです。大さじ1は15 ml、小さじ1は5 mlです。
+    - 辛いものが苦手な人には、仕上げの食べるラー油を別添えにします。
+    - 具のない普通のラー油しかない場合は、食べるラー油の代わりに全部で小さじ1ほど使います。
+    - お好みで、温泉卵、刻みのり、刻みねぎを添えます。
+    - 持ち寄りパーティーでは、テーブルのホットプレートで保温します。

@@ -1,6 +1,8 @@
 // Keeps an open copy current. A Home Screen app is resumed, not reloaded, so it
 // has to ask for a new version itself. The new service worker saves the whole
 // site before it takes over, and only then is it safe to reload.
+import { words } from "./words.js";
+
 const RETRY_MS = [0, 3000, 10_000];
 const EVERY_MS = 5 * 60_000;
 
@@ -52,7 +54,7 @@ if (workers) {
 }
 
 const built = document.getElementById("built");
-built.textContent = new Date(built.dateTime).toLocaleString("en-GB", {
+built.textContent = new Date(built.dateTime).toLocaleString(document.documentElement.lang, {
   day: "numeric",
   month: "long",
   hour: "2-digit",
@@ -60,7 +62,7 @@ built.textContent = new Date(built.dateTime).toLocaleString("en-GB", {
 });
 const status = document.getElementById("update-status");
 document.getElementById("refresh").addEventListener("click", async () => {
-  status.textContent = "Checking…";
+  status.textContent = words.checking;
   asked = true;
   try {
     // The address is not saved for offline use, so this always asks the server.
@@ -70,6 +72,6 @@ document.getElementById("refresh").addEventListener("click", async () => {
     if (!registration?.installing) location.reload();
   } catch {
     asked = false;
-    status.textContent = "Can't reach the site. Check your connection.";
+    status.textContent = words.offline;
   }
 });
