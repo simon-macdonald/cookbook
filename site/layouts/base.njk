@@ -1,6 +1,6 @@
-{# Every page needs `lang`, or a recipe or occasion that has one. This sets, for all templates:
+{# Every page needs `lang`, or a dish or meal that has one. This sets, for all templates:
    `book`, the content in that language, and `t`, the site's own words from site/words/. #}
-{% set lang = lang or (recipe or occasion).lang %}
+{% set lang = lang or (dish or meal).lang %}
 {% set book = library.books[lang] %}
 {% set t = library.words[lang] %}
 {% set root = lang | home %}
@@ -28,8 +28,8 @@
 <header class="top">
   <a class="brand" href="{{ root }}">{{ book.site.name }}</a>
   <nav aria-label="{{ t.main_menu }}">
-    <a href="{{ root }}recipes/"{% if page.url.startsWith(root + "recipes/") %} aria-current="true"{% endif %}>{{ t.recipes }}</a>
-    <a href="{{ root }}occasions/"{% if page.url.startsWith(root + "occasions/") %} aria-current="true"{% endif %}>{{ t.occasions }}</a>
+    <a href="{{ root }}dishes/"{% if page.url.startsWith(root + "dishes/") %} aria-current="true"{% endif %}>{{ t.dishes }}</a>
+    <a href="{{ root }}meals/"{% if page.url.startsWith(root + "meals/") %} aria-current="true"{% endif %}>{{ t.meals }}</a>
     {% for other in library.languages %}{% if other != lang %}<a class="language" href="{{ page.url | inLanguage(other) }}" lang="{{ other }}" hreflang="{{ other }}">{{ library.words[other].language }}</a>{% endif %}{% endfor %}
   </nav>
 </header>

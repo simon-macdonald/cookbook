@@ -5,18 +5,18 @@ permalink: "{{ lang | home }}"
 {% extends "base.njk" %}
 {% block main %}
 {% import "macros.njk" as ui with context %}
-{% set occasion = book.occasions[0] %}
-{% if occasion %}
+{% set meal = book.meals[0] %}
+{% if meal %}
 <section class="next">
-  <div class="cloths" aria-hidden="true">{% for recipe in occasion.recipes %}{{ ui.cloth(recipe) }}{% endfor %}</div>
-  <h1><a href="{{ occasion.url }}">{{ occasion.title }}</a></h1>
-  <p class="lead">{{ occasion.summary }}</p>
+  <div class="cloths" aria-hidden="true">{% for dish in meal.dishes %}{{ ui.cloth(dish) }}{% endfor %}</div>
+  <h1><a href="{{ meal.url }}">{{ meal.title }}</a></h1>
+  <p class="lead">{{ meal.summary }}</p>
   <p class="buttons">
-    <a class="button" href="{{ occasion.url }}plan/">{{ t.occasion.plan }}</a>
-    <a class="button quiet" href="{{ occasion.url }}shopping/">{{ t.home.shopping }}</a>
+    <a class="button" href="{{ meal.url }}plan/">{{ t.meal.plan }}</a>
+    <a class="button quiet" href="{{ meal.url }}shopping/">{{ t.home.shopping }}</a>
   </p>
-  {% for day in occasion.plan %}
-  <section data-today="{{ day.date }}" data-day="{{ occasion.slug }}:{{ day.date }}" data-ticks="{{ occasion.slug }}:plan" hidden>
+  {% for day in meal.plan %}
+  <section data-today="{{ day.date }}" data-day="{{ meal.slug }}:{{ day.date }}" data-ticks="{{ meal.slug }}:plan" hidden>
     <h2>{{ t.home.today | fill({name: day.name}) }}</h2>
     {{ ui.checklist(day.tasks) }}
   </section>
@@ -25,7 +25,7 @@ permalink: "{{ lang | home }}"
 </section>
 {% endif %}
 <section>
-  <h2><a href="{{ root }}recipes/">{{ t.recipes }}</a></h2>
-  {{ ui.recipeCards(book.recipes) }}
+  <h2><a href="{{ root }}dishes/">{{ t.dishes }}</a></h2>
+  {{ ui.dishCards(book.dishes) }}
 </section>
 {% endblock %}

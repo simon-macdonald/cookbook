@@ -1,7 +1,7 @@
 title: Sesame oil roasties
 short_title: Roasties
 summary: Roughed-up roast potatoes finished with toasted sesame oil.
-diet: [gf, df, vegetarian, vegan, bolder]
+traits: [gf, df, vegetarian, vegan]
 yield: {n: 5, unit: servings, note: with leftovers}
 background: "#853a5f"
 

@@ -10,7 +10,7 @@ after(() => copies.forEach((dir) => rmSync(dir, { recursive: true })));
 
 /** Loads a copy of the real content with one file changed. */
 function loadWith(file, change) {
-  const dir = mkdtempSync(path.join(tmpdir(), "kitchen-book-"));
+  const dir = mkdtempSync(path.join(tmpdir(), "cookbook-"));
   copies.push(dir);
   cpSync("content", dir, { recursive: true });
   const target = path.join(dir, file);
@@ -30,51 +30,50 @@ method:
 `;
 
 test("the real content loads", () => {
-  for (const { recipes, occasions } of Object.values(loadContent())) {
-    assert.ok(recipes.length > 0);
-    assert.ok(occasions.length > 0);
+  for (const { dishes, meals } of Object.values(loadContent())) {
+    assert.ok(dishes.length > 0);
+    assert.ok(meals.length > 0);
   }
 });
 
-test("a recipe needs only a title, summary, ingredients and method", () => {
-  const { recipes } = loadWith("recipes/gochujang-rayu-yakiniku-udon.yaml", () => stew).en;
-  const recipe = recipes.find((r) => r.title === "Bean stew");
-  assert.equal(recipe.diet, undefined);
-  assert.equal(recipe.notGlutenFree, false);
+test("a dish needs only a title, summary, ingredients and method", () => {
+  const { dishes } = loadWith("dishes/gochujang-rayu-yakiniku-udon.yaml", () => stew).en;
+  const dish = dishes.find((d) => d.title === "Bean stew");
+  assert.deepEqual(dish.traits, []);
 });
 
-test("a recipe can't be tagged gluten free with an ingredient that never is", () => {
+test("a dish can't be gluten free with an ingredient that isn't", () => {
   assert.throws(
-    () => loadWith("recipes/haggis-inari.yaml", (t) => t.replace("diet: [", "diet: [gf, ")),
-    /haggis-inari\.yaml: tagged gf, but canned seasoned inari pockets never is/,
+    () => loadWith("dishes/haggis-inari.yaml", (t) => t.replace("traits: [", "traits: [gf, ")),
+    /haggis-inari\.yaml: has the trait gf, but canned seasoned inari pockets does not/,
   );
 });
 
-test("a recipe can't be tagged with an unchecked ingredient", () => {
+test("a dish can't claim a trait for an ingredient nobody has looked up", () => {
   assert.throws(
-    () => loadWith("recipes/gochujang-rayu-yakiniku-udon.yaml", () => `diet: [gf]\n${stew}`),
-    /"some beans" has not been checked/,
+    () => loadWith("dishes/gochujang-rayu-yakiniku-udon.yaml", () => `traits: [gf]\n${stew}`),
+    /"some beans" has no known traits/,
   );
 });
 
-test("a plant-based recipe has to say so", () => {
+test("a plant-based dish has to say so", () => {
   assert.throws(
-    () => loadWith("recipes/miso-clapshot.yaml", (t) => t.replace(", vegan]", "]")),
+    () => loadWith("dishes/miso-clapshot.yaml", (t) => t.replace(", vegan]", "]")),
     /every ingredient is vegan/,
   );
 });
 
-test("a recipe knows its cooking days and the other dishes on them", () => {
-  const { recipes } = loadContent().en;
-  const clapshot = recipes.find((r) => r.slug === "miso-clapshot");
+test("a dish knows its cooking days and the other dishes on them", () => {
+  const { dishes } = loadContent().en;
+  const clapshot = dishes.find((d) => d.slug === "miso-clapshot");
   assert.deepEqual(clapshot.days.map((day) => day.date), ["2026-12-24", "2026-12-25"]);
-  const puree = clapshot.days[0].dishes.find((dish) => dish.recipe.slug === "carrot-parsnip-puree");
-  assert.equal(puree.cookUrl, "/recipes/carrot-parsnip-puree/cook/#ahead-1");
+  const puree = clapshot.days[0].dishes.find((entry) => entry.dish.slug === "carrot-parsnip-puree");
+  assert.equal(puree.cookUrl, "/dishes/carrot-parsnip-puree/cook/#ahead-1");
   assert.deepEqual(puree.tasks, ["puree"]);
 });
 
-test("a job ends where another day picks the recipe up", () => {
-  const sprouts = loadContent().en.recipes.find((r) => r.slug === "umeboshi-shiso-sprouts");
+test("a job ends where another day picks the dish up", () => {
+  const sprouts = loadContent().en.dishes.find((d) => d.slug === "umeboshi-shiso-sprouts");
   assert.deepEqual(sprouts.days.map((day) => day.jobs), [
     [{ id: "trim-sprouts", last: "ahead-1" }],
     [{ id: "blanch", last: "ahead-2" }],
@@ -84,21 +83,42 @@ test("a job ends where another day picks the recipe up", () => {
 
 test("a misspelt field is named in the error", () => {
   assert.throws(
-    () => loadWith("recipes/miso-clapshot.yaml", (t) => t.replace("summary:", "sumary:")),
+    () => loadWith("dishes/miso-clapshot.yaml", (t) => t.replace("summary:", "sumary:")),
     /miso-clapshot\.yaml has a problem:[^]*sumary/,
+  );
+});
+
+test("a meal labels its dishes without changing them", () => {
+  const { dishes, meals } = loadContent().en;
+  const [gentle, bold] = meals.find((m) => m.slug === "christmas-2026").menu;
+  assert.deepEqual([gentle.label, bold.label], ["Gentle", "Bold"]);
+  for (const dish of [...gentle.dishes, ...bold.dishes]) assert.equal(dishes.find((d) => d.slug === dish.slug), dish);
+});
+
+test("a dish can be under only one label in a meal", () => {
+  assert.throws(
+    () => loadWith("meals/christmas-2026.yaml", (t) => t.replace("dishes: [haggis-inari,", "dishes: [miso-clapshot, haggis-inari,")),
+    /"miso-clapshot" is on the menu twice/,
   );
 });
 
 test("a shopping list has to cover the menu", () => {
   assert.throws(
-    () => loadWith("occasions/christmas-2026.yaml", (t) => t.replace(", uses: [swede]", "")),
+    () => loadWith("meals/christmas-2026.yaml", (t) => t.replace(", uses: [swede]", "")),
     /Miso clapshot needs "swede"/,
   );
 });
 
 test("a task can't point at a step that doesn't exist", () => {
   assert.throws(
-    () => loadWith("occasions/christmas-2026.yaml", (t) => t.replace("phase: ahead, step: 2", "phase: ahead, step: 20")),
+    () => loadWith("meals/christmas-2026.yaml", (t) => t.replace("phase: ahead, step: 2", "phase: ahead, step: 20")),
     /points at a step/,
+  );
+});
+
+test("a misspelt trait on an ingredient is named in the error", () => {
+  assert.throws(
+    () => loadWith("ingredients.yaml", (t) => t.replace("vegan]", "vegn]")),
+    /black-sesame: "vegn" is not in traits\.yaml/,
   );
 });

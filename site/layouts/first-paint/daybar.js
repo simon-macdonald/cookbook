@@ -1,7 +1,7 @@
 // Printed into the page straight after the bars, so the right one is there from the
 // first paint instead of pushing the page down when the other scripts arrive.
-// A recipe can be on more than one day and has a bar for each. This picks the day
-// you came from, or today, or the next day that needs the recipe.
+// A dish can be on more than one day and has a bar for each. This picks the day
+// you came from, or today, or the next day that needs the dish.
 (() => {
   const SCROLL = "daybar-scroll";
   const bars = [...document.querySelectorAll(".daybar")];

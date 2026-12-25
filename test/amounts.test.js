@@ -6,7 +6,7 @@ import { amount as scaled, withUnit } from "../site/assets/js/phrases.js";
 
 const { en, ja } = loadWords();
 const amount = (n, unit, whole) => scaled(n, unit, en.units, whole);
-const needed = (ids, recipes) => amountNeeded(ids, recipes).map(({ n, unit }) => withUnit(n, unit, en.units)).join(" + ");
+const needed = (ids, dishes) => amountNeeded(ids, dishes).map(({ n, unit }) => withUnit(n, unit, en.units)).join(" + ");
 
 test("scaled amounts are easy to measure", () => {
   assert.equal(amount(337.5, "ml"), "350 ml");
@@ -30,13 +30,13 @@ test("things that can't be split stay whole", () => {
   assert.equal(amount(0.2, undefined, true), "1");
 });
 
-test("a shopping line adds up every recipe that needs it", () => {
-  const recipes = [
+test("a shopping line adds up every dish that needs it", () => {
+  const dishes = [
     { ingredients: [{ id: "potatoes", qty: 1.5, unit: "kg" }, { id: "miso", qty: 1, unit: "tbsp" }] },
     { ingredients: [{ id: "potatoes", qty: 500, unit: "g" }, { id: "miso", qty: 2, unit: "tsp" }] },
     { ingredients: [{ id: "potatoes", qty: 1, unit: "small" }, { id: "salt" }] },
   ];
-  assert.equal(needed(["potatoes"], recipes), "2 kg + 1 small");
-  assert.equal(needed(["miso"], recipes), "1 tbsp + 2 tsp");
-  assert.equal(needed(["salt"], recipes), "");
+  assert.equal(needed(["potatoes"], dishes), "2 kg + 1 small");
+  assert.equal(needed(["miso"], dishes), "1 tbsp + 2 tsp");
+  assert.equal(needed(["salt"], dishes), "");
 });

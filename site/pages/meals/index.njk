@@ -1,0 +1,18 @@
+---
+pagination: { data: library.languages, size: 1, alias: lang }
+permalink: "{{ lang | home }}meals/"
+---
+{% extends "base.njk" %}
+{% block title %}{{ t.meals }} · {{ book.site.name }}{% endblock %}
+{% block main %}
+{% import "macros.njk" as ui with context %}
+<h1>{{ t.meals }}</h1>
+<ul class="meals">
+  {% for meal in book.meals %}
+  <li><a href="{{ meal.url }}">
+    <span class="cloths" aria-hidden="true">{% for dish in meal.dishes %}{{ ui.cloth(dish) }}{% endfor %}</span>
+    <strong{{ ui.textLang(meal) }}>{{ meal.title }}</strong> <span>{{ meal.date | longDate(t.locale) }}</span>
+  </a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -6,8 +6,8 @@ comma: ", "
 
 skip: Skip to content
 main_menu: Main
-recipes: Recipes
-occasions: Occasions
+dishes: Dishes
+meals: Meals
 updated: Updated
 refresh: Refresh
 timers: Timers
@@ -17,14 +17,9 @@ home:
   today: "Today: {name}"
   shopping: Shopping list
 
-recipe:
+dish:
   show_only: Show only
-  count: {one: "{n} recipe", many: "{n} recipes"}
-  gf_note: GF recipes rely on buying labelled gluten-free versions of some ingredients. Each recipe flags which labels to check.
-  diet_unknown: Diet not checked
-  diet_unknown_long: Not checked for gluten or dairy
-  not_gf: Not GF
-  not_gf_long: Not gluten free
+  count: {one: "{n} dish", many: "{n} dishes"}
   start: Start cooking
   ingredients: Ingredients and shopping list
   fewer: "Fewer {unit}"
@@ -34,7 +29,7 @@ recipe:
   clear: Clear ticks
   rounded: Amounts are rounded to easy measures. Cooking times and tin sizes are not scaled, so check for doneness.
   notes: Notes
-  on_menu: "On the menu for {occasions}."
+  on_menu: "On the menu for {meals}."
 
 cook:
   title: "Cook {title}"
@@ -46,17 +41,17 @@ cook:
   timer: "Start {n} min"
   back: Back
 
-occasion:
+meal:
   menu: Menu
   shopping: Shopping
   plan: Timetable
   leftovers: Leftovers
   checks: Check before you cook
   hide_done: Hide what I've got
-  shopping_note: Amounts are for the recipes as written. Ticks are saved on this device only.
-  recipes_use: "Recipes use {amount}"
+  shopping_note: Amounts are for the dishes as written. Ticks are saved on this device only.
+  dishes_use: "The dishes use {amount}"
   serve_at: Serve at
-  timed_note: Times are worked back from the recipe timings, so treat them as a guide and trust the thermometer.
+  timed_note: Times are worked back from the cooking times, so treat them as a guide and trust the thermometer.
   ticks_note: Ticks are saved on this device only.
   food_safety: Food safety
   eat_by: Eat by
@@ -65,10 +60,10 @@ occasion:
   dishes_for: "Dishes for {day}"
   all_done: All done
   open: Open
-  recipe: Recipe
+  dish: Dish
   cook: Cook
 
-# How an amount is written. The names are the units a recipe can use.
+# How an amount is written. The names are the units a dish can use.
 units:
   none: "{n}"
   g: "{n} g"
@@ -91,7 +86,7 @@ browser:
   awake_refused: Your phone refused to keep the screen on. Low power mode can cause this.
   awake_unsupported: Keeping the screen on needs the https:// address and an up-to-date browser.
   range: "{from} to {to}"
-  no_matches: No recipes have all of those. Untick one.
+  no_matches: No dishes have all of those. Untick one.
   left: "{n} of {total} still to get"
   all_ticked: Everything is ticked
   timer: "{label}, {n} min"

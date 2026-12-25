@@ -4,17 +4,14 @@ date: "2026-12-25"
 serve_at: "15:00"
 
 menu:
-  - name: The dinner
-    recipes: [cullen-skink-chawanmushi, miso-yuzu-turkey, dashi-gravy, miso-clapshot, carrot-parsnip-puree, kinako-cranachan]
-  - name: Bolder extras
+  - label: Gentle
+    dishes: [cullen-skink-chawanmushi, miso-yuzu-turkey, dashi-gravy, miso-clapshot, carrot-parsnip-puree, kinako-cranachan]
+  - label: Bold
     note: Stronger flavours to pile on.
-    recipes: [haggis-inari, sesame-roasties, umeboshi-shiso-sprouts, ume-red-cabbage, black-sesame-shortbread]
+    dishes: [haggis-inari, sesame-roasties, umeboshi-shiso-sprouts, ume-red-cabbage, black-sesame-shortbread]
 
 checks:
-  - {id: labels, text: "Check every label for gluten: tamari, miso, mirin, rice vinegar, umeboshi, kinako, panko, haggis, stock and oats."}
-  - {id: clean, text: "Use clean pans, boards, utensils and oil for the gluten-free dishes."}
-  - {id: inari-apart, text: "Keep the haggis inari apart. The canned pockets contain regular soy sauce, so it is the one dish that is not gluten free."}
-  - {id: ask-guests, text: "Ask your guests about allergies and anything they avoid. Oats are in the haggis and the cranachan."}
+  - {id: inari-apart, text: "Make and serve the haggis inari apart from the gluten-free dishes. The canned pockets contain regular soy sauce."}
   - {id: pockets, text: "Count the inari pockets per can. You need 16. Two cans is an estimate, so buy a third if short."}
   - {id: haggis-label, text: "Read the haggis label for the cooking time and whether it can be reheated."}
 
@@ -41,8 +38,8 @@ shopping:
   - section: Cupboard
     items:
       - {id: canned-inari, text: "Canned seasoned inari pockets, 2 cans", note: "J-Basket Inarizushi-no-moto, 270 g", uses: [canned-inari]}
-      - {id: tamari, text: Tamari, uses: [gf-tamari]}
-      - {id: miso, text: White rice miso (shiro), note: such as Clearspring or Miso Master, uses: [shiro-miso]}
+      - {id: tamari, text: Gluten-free tamari, uses: [gf-tamari]}
+      - {id: miso, text: Gluten-free white rice miso (shiro), note: such as Clearspring or Miso Master, uses: [shiro-miso]}
       - {id: mirin, text: Mirin, uses: [mirin]}
       - {id: rice-vinegar, text: Rice vinegar, uses: [rice-vinegar]}
       - {id: sake, text: Sake, uses: [sake]}
@@ -80,45 +77,44 @@ plan:
     tasks:
       - {id: shop, text: Shop, link: shopping}
       - {id: dashi, text: "Make kombu dashi. Soak 30 g kombu in 2 litres of water in the fridge overnight."}
-      - {id: chill-coconut, text: "Put both cans of coconut cream in the fridge overnight, or they won't whip.", recipe: kinako-cranachan}
-      - {id: marinate, text: "Marinate the turkey.", recipe: miso-yuzu-turkey, phase: ahead}
-      - {id: cabbage, text: "Braise the red cabbage, then cool and refrigerate it", recipe: ume-red-cabbage, phase: ahead}
-      - {id: shortbread, text: "Bake the shortbread, cool it and store in an airtight tin", recipe: black-sesame-shortbread, phase: ahead}
-      - {id: cranachan-parts, text: "Make the raspberry sauce and kuromitsu for the fridge, and toasted oats for a sealed jar", recipe: kinako-cranachan, phase: ahead, step: 2}
-      - {id: trim-sprouts, text: "Trim and halve the sprouts. Keep them dry in the fridge.", recipe: umeboshi-shiso-sprouts, phase: ahead}
+      - {id: chill-coconut, text: "Put both cans of coconut cream in the fridge overnight, or they won't whip.", dish: kinako-cranachan}
+      - {id: marinate, text: "Marinate the turkey.", dish: miso-yuzu-turkey, phase: ahead}
+      - {id: cabbage, text: "Braise the red cabbage, then cool and refrigerate it", dish: ume-red-cabbage, phase: ahead}
+      - {id: shortbread, text: "Bake the shortbread, cool it and store in an airtight tin", dish: black-sesame-shortbread, phase: ahead}
+      - {id: cranachan-parts, text: "Make the raspberry sauce and kuromitsu for the fridge, and toasted oats for a sealed jar", dish: kinako-cranachan, phase: ahead, step: 2}
+      - {id: trim-sprouts, text: "Trim and halve the sprouts. Keep them dry in the fridge.", dish: umeboshi-shiso-sprouts, phase: ahead}
   - date: "2026-12-24"
     name: Finish cooking ahead
     tasks:
       - {id: lift-kombu, text: "Lift the kombu out of the dashi. Keep 700 ml back for Christmas Day: 500 ml for gravy and 200 ml spare for loosening."}
-      - {id: puree, text: Make the purée, recipe: carrot-parsnip-puree, phase: ahead}
-      - {id: clapshot, text: Make the clapshot, recipe: miso-clapshot, phase: ahead}
-      - {id: chawanmushi, text: Make the chawanmushi, recipe: cullen-skink-chawanmushi, phase: ahead}
-      - {id: parboil, text: Parboil the potatoes, recipe: sesame-roasties, phase: ahead}
-      - {id: blanch, text: Blanch the sprouts, recipe: umeboshi-shiso-sprouts, phase: ahead, step: 2}
+      - {id: puree, text: Make the purée, dish: carrot-parsnip-puree, phase: ahead}
+      - {id: clapshot, text: Make the clapshot, dish: miso-clapshot, phase: ahead}
+      - {id: chawanmushi, text: Make the chawanmushi, dish: cullen-skink-chawanmushi, phase: ahead}
+      - {id: parboil, text: Parboil the potatoes, dish: sesame-roasties, phase: ahead}
+      - {id: blanch, text: Blanch the sprouts, dish: umeboshi-shiso-sprouts, phase: ahead, step: 2}
   - date: "2026-12-25"
     name: Christmas Day
     timed: true
     tasks:
-      - {id: turkey-in, before: 180, text: "Turkey in at 170°C fan, covered", recipe: miso-yuzu-turkey, phase: serve}
+      - {id: turkey-in, before: 180, text: "Turkey in at 170°C fan, covered", dish: miso-yuzu-turkey, phase: serve}
       - {id: turkey-uncover, before: 125, text: "Uncover a 1.5 kg turkey for its last 20 minutes. Leave a 2 kg one covered for another 30."}
       - {id: turkey-check, before: 105, text: "Start checking the turkey. It is done at 75°C in the thickest part."}
       - {id: turkey-rest, before: 75, text: "Turkey out by now. Wrap in foil and towels. Save the juices. Oven up to 200°C fan, with the oil and roasting tin inside."}
-      - {id: roasties, before: 65, text: Potatoes in, recipe: sesame-roasties, phase: serve}
-      - {id: haggis, before: 65, text: "Cook the haggis. Start earlier if its label needs longer than 35 minutes. Start the rice too.", recipe: haggis-inari, phase: serve}
+      - {id: roasties, before: 65, text: Potatoes in, dish: sesame-roasties, phase: serve}
+      - {id: haggis, before: 65, text: "Cook the haggis. Start earlier if its label needs longer than 35 minutes. Start the rice too.", dish: haggis-inari, phase: serve}
       - {id: soak-ume, before: 50, text: "Soak the umeboshi for the sprouts, if dried"}
-      - {id: clapshot-in, before: 45, text: "Clapshot in alongside the potatoes, covered", recipe: miso-clapshot, phase: serve}
-      - {id: gravy, before: 40, text: Make the gravy, recipe: dashi-gravy, phase: serve}
+      - {id: clapshot-in, before: 45, text: "Clapshot in alongside the potatoes, covered", dish: miso-clapshot, phase: serve}
+      - {id: gravy, before: 40, text: Make the gravy, dish: dashi-gravy, phase: serve}
       - {id: fill-inari, before: 30, text: "Fill the inari on a separate board, away from the gluten-free food"}
-      - {id: resteam, before: 20, text: Resteam the chawanmushi, recipe: cullen-skink-chawanmushi, phase: serve}
-      - {id: sear, before: 20, text: Sear the sprouts, recipe: umeboshi-shiso-sprouts, phase: serve}
+      - {id: resteam, before: 20, text: Resteam the chawanmushi, dish: cullen-skink-chawanmushi, phase: serve}
+      - {id: sear, before: 20, text: Sear the sprouts, dish: umeboshi-shiso-sprouts, phase: serve}
       - {id: microwave, before: 12, text: "Microwave the purée and red cabbage until piping hot. Only what you'll serve."}
       - {id: carve, before: 10, text: "Potatoes out and tossed in sesame oil. Slice the turkey."}
       - {id: serve, before: 0, text: Serve}
-      - {id: cranachan, text: "Before pudding, whip the coconut cream and assemble the cranachan", recipe: kinako-cranachan, phase: serve}
+      - {id: cranachan, text: "Before pudding, whip the coconut cream and assemble the cranachan", dish: kinako-cranachan, phase: serve}
       - {id: fridge, text: "Leftovers into the fridge within 2 hours"}
 
 leftovers:
-  note: "To keep these gluten free, use labelled gluten-free tamari, mirin, panko, udon and rice flour. Leave out the haggis inari and anything that touched it."
   use_by:
     - {what: "Made on the 23rd: red cabbage and raspberry sauce", when: "Friday 25 December, or freeze"}
     - {what: "Made on the 24th: clapshot, purée, chawanmushi", when: "Saturday 26 December"}
@@ -134,13 +130,10 @@ ja:
   title: クリスマス 2026
   summary: スコットランドと日本の味を合わせた、約5人分のクリスマスディナー。残り物の使い道もあります。
   menu:
-    - {name: ディナー}
-    - {name: しっかり味の追加メニュー, note: 濃いめの味が好きな方は、お好みでどうぞ。}
+    - {label: やさしい味}
+    - {label: しっかり味, note: 濃いめの味が好きな方は、お好みでどうぞ。}
   checks:
-    labels: "グルテンが入っていないか、すべてのラベルを確認します。たまり醤油、味噌、みりん、米酢、梅干し、きなこ、パン粉、ハギス、だし、オーツ麦。"
-    clean: "グルテンフリーの料理には、清潔な鍋、まな板、調理器具、油を使います。"
-    inari-apart: "ハギスいなりは離しておきます。缶詰のお揚げに普通の醤油が入っているため、この料理だけはグルテンフリーではありません。"
-    ask-guests: "アレルギーや避けている食べ物がないか、お客さまに確認します。ハギスとクラナカンにはオーツ麦が入っています。"
+    inari-apart: "ハギスいなりは、グルテンフリーの料理から離して作り、別に出します。缶詰のお揚げに普通の醤油が入っています。"
     pockets: "1缶に入っているお揚げの枚数を数えます。16枚必要です。2缶は見込みなので、足りなければもう1缶買います。"
     haggis-label: "ハギスのラベルで、加熱時間と、温め直しができるかを確認します。"
   shopping:
@@ -166,8 +159,8 @@ ja:
     - section: 常温品
       items:
         canned-inari: {text: "味付けいなり揚げ 2缶", note: "J-Basket Inarizushi-no-moto、270 g"}
-        tamari: {text: たまり醤油}
-        miso: {text: 米の白味噌, note: Clearspring、Miso Masterなど}
+        tamari: {text: グルテンフリーのたまり醤油}
+        miso: {text: グルテンフリーの米の白味噌, note: Clearspring、Miso Masterなど}
         mirin: {text: みりん}
         rice-vinegar: {text: 米酢}
         sake: {text: 日本酒}
@@ -237,7 +230,6 @@ ja:
         cranachan: "デザートの前に、ココナッツクリームを泡立ててクラナカンを仕上げます"
         fridge: "残り物は2時間以内に冷蔵庫へ"
   leftovers:
-    note: "グルテンフリーのままにするには、グルテンフリーと表示されたたまり醤油、みりん、パン粉、うどん、米粉を使います。ハギスいなりと、それに触れたものは使わないでください。"
     use_by:
       - {what: "23日に作ったもの：紫キャベツ、ラズベリーソース", when: "12月25日（金）まで。または冷凍"}
       - {what: "24日に作ったもの：クラップショット、ピュレ、茶碗蒸し", when: "12月26日（土）まで"}

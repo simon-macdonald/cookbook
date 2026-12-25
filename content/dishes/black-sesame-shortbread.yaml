@@ -1,7 +1,7 @@
 title: Black sesame shortbread
 short_title: Shortbread
 summary: Short, sandy rice-flour biscuits speckled with ground black sesame.
-diet: [gf, df, vegetarian, vegan, bolder]
+traits: [gf, df, vegetarian, vegan]
 yield: {n: 16, unit: pieces, note: one 20 cm square tin}
 background: "#44589c"
 

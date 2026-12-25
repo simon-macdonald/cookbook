@@ -1,0 +1,69 @@
+---
+pagination: { data: library.dishes, size: 1, alias: dish }
+permalink: "{{ dish.url }}"
+---
+{% extends "base.njk" %}
+{% block title %}{{ dish.title }} · {{ book.site.name }}{% endblock %}
+{% block description %}{{ dish.summary }}{% endblock %}
+{% block main %}
+{% import "macros.njk" as ui with context %}
+{{ ui.dayBars(dish, false) }}
+<article class="dish" data-dish="{{ dish.slug }}" data-base="{{ dish.yield.n or 1 }}">
+  {{ ui.untranslated(dish) }}
+  <div class="band">{{ ui.picture(dish) }}</div>
+  <h1{{ ui.textLang(dish) }}>{{ dish.title }}{% if dish.title_ja %} <span class="ja" lang="ja">{{ dish.title_ja }}</span>{% endif %}</h1>
+  <p class="lead"{{ ui.textLang(dish) }}>{{ dish.summary }}</p>
+  {% if dish.traits.length %}<ul class="traits">{% for trait in dish.traits %}<li>{{ trait.name }}</li>{% endfor %}</ul>{% endif %}
+  <p><a class="button" href="{{ dish.url }}cook/">{{ t.dish.start }}</a></p>
+
+  <div class="two">
+    <section class="ingredients">
+      <h2>{{ t.dish.ingredients }}</h2>
+      {% if dish.yield %}
+      <div class="servings">
+        <button type="button" data-step="-1" aria-label="{{ t.dish.fewer | fill({unit: dish.yield.unit}) }}">−</button>
+        <output><span data-servings>{{ dish.yield.n }}</span> {{ dish.yield.unit }}</output>
+        <button type="button" data-step="1" aria-label="{{ t.dish.more | fill({unit: dish.yield.unit}) }}">+</button>
+      </div>
+      {% if dish.yield.note %}<p class="note">{{ dish.yield.note }}</p>{% endif %}
+      {% endif %}
+      <div data-ticks="dish:{{ dish.slug }}">
+        <p class="shop-status"><span data-left aria-live="polite"></span> <button type="button" class="link" data-clear>{{ t.dish.clear }}</button></p>
+        <ul class="ticks">
+          {% for line in dish.ingredients %}
+          {% if line.group %}<li class="group"><h3>{{ line.group }}</h3></li>{% endif %}
+          <li class="tick">
+            {% if line.notBought %}
+            <span class="no-box">{{ ui.ingredient(line) }}</span>
+            {% else %}
+            <label>
+              <input type="checkbox" data-id="{{ line.key }}">
+              <span>
+                <span class="tick-text">{{ ui.ingredient(line) }}</span>
+                {% if line.buying %}<small>{{ line.buying }}</small>{% endif %}
+              </span>
+            </label>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <p class="note" data-scaled hidden>{{ t.dish.rounded }}</p>
+    </section>
+
+    <section class="method"{{ ui.textLang(dish) }}>
+      {% for phase in dish.method %}
+      <h2>{{ phase.name }}</h2>
+      <ol>{% for step in phase.steps %}<li>{{ step.text | withAmounts(t.units) | safe }}</li>{% endfor %}</ol>
+      {% endfor %}
+      {% if dish.notes.length %}
+      <h2>{{ t.dish.notes }}</h2>
+      {% for note in dish.notes %}<p>{{ note }}</p>{% endfor %}
+      {% endif %}
+      {% if dish.meals.length %}
+      <p class="note">{% set links %}{% for meal in dish.meals %}<a href="{{ meal.url }}">{{ meal.title }}</a>{% if not loop.last %}{{ t.comma }}{% endif %}{% endfor %}{% endset %}{{ t.dish.on_menu | fill({meals: links}) | safe }}</p>
+      {% endif %}
+    </section>
+  </div>
+</article>
+{% endblock %}

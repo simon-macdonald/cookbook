@@ -1,0 +1,21 @@
+---
+pagination: { data: library.meals, size: 1, alias: meal }
+permalink: "{{ meal.url }}shopping/"
+tab: shopping
+---
+{% extends "meal.njk" %}
+{% block tab %}
+{% import "macros.njk" as ui with context %}
+<div data-ticks="{{ meal.slug }}:shopping">
+  <p class="left" data-left aria-live="polite"></p>
+  <label class="hide-done"><input type="checkbox" data-hide-done> {{ t.meal.hide_done }}</label>
+  {% for section in meal.shopping %}
+  <section>
+    <h2>{{ section.section }}</h2>
+    {% if section.note %}<p class="note">{{ section.note }}</p>{% endif %}
+    {{ ui.checklist(section.items) }}
+  </section>
+  {% endfor %}
+</div>
+<p class="note">{{ t.meal.shopping_note }}</p>
+{% endblock %}

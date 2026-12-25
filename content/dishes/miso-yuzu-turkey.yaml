@@ -1,7 +1,7 @@
 title: Miso-yuzu turkey breast
 short_title: Turkey
 summary: A boneless breast marinated overnight, roasted covered, then rested for an hour.
-diet: [gf, df]
+traits: [gf, df]
 yield: {n: 5, unit: servings, note: with leftovers}
 background: "#5fb3b8"
 

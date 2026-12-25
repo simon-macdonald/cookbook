@@ -1,4 +1,4 @@
-// Timers are stored by end time, so they survive changing page or recipe.
+// Timers are stored by end time, so they survive changing page or dish.
 import { fill } from "./phrases.js";
 import { words } from "./words.js";
 

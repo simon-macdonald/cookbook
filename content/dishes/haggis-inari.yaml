@@ -1,7 +1,7 @@
 title: Haggis inari
 short_title: Inari
 summary: Sweet tofu pockets filled with sushi rice and hot haggis.
-diet: [df, bolder]
+traits: [df]
 yield: {n: 16, unit: pieces}
 background: "#b9a8e0"
 
@@ -20,15 +20,11 @@ method:
       - "Cook the haggis as its label says."
       - "Cook the rice in about {360 ml} water, then season with the vinegar, sugar and salt."
       - "Mix half the hot haggis into the rice."
-      - "Drain the pockets lightly. Use a separate board, bowl and utensils from the gluten-free dishes."
+      - "Drain the pockets lightly."
       - "Fill the pockets and top with the rest of the haggis."
 
-warnings:
-  - Not gluten free. The canned pockets contain regular soy sauce. Make and serve them away from gluten-free dishes, with their own utensils.
-  - Contains oats, from the haggis.
-
 notes:
-  - "To make the pockets yourself: halve 8 sheets of usuage, open them and pour boiling water over to remove oil. Simmer for 15 minutes in 300 ml dashi, 3 tbsp each gluten-free tamari and mirin, and 2 tbsp sugar. Chill in the liquid, then squeeze gently before filling."
+  - "To make the pockets yourself: halve 8 sheets of usuage, open them and pour boiling water over to remove oil. Simmer for 15 minutes in 300 ml dashi, 3 tbsp each tamari and mirin, and 2 tbsp sugar. Chill in the liquid, then squeeze gently before filling."
 
 ja:
   title: ハギスいなり
@@ -44,10 +40,7 @@ ja:
         - "ハギスをラベルの表示どおりに加熱します。"
         - "米を約{360 ml}の水で炊き、酢、砂糖、塩で味をつけます。"
         - "熱いハギスの半量をご飯に混ぜます。"
-        - "お揚げの汁気を軽く切ります。まな板、ボウル、調理器具は、グルテンフリーの料理とは別のものを使います。"
+        - "お揚げの汁気を軽く切ります。"
         - "お揚げに詰め、残りのハギスをのせます。"
-  warnings:
-    - グルテンフリーではありません。缶詰のお揚げには普通の醤油が入っています。グルテンフリーの料理から離して作り、取り分ける道具も別にしてください。
-    - ハギスにオーツ麦が入っています。
   notes:
-    - "お揚げを手作りする場合：薄揚げ8枚を半分に切って開き、熱湯をかけて油抜きします。だし300 ml、グルテンフリーのたまり醤油とみりん各大さじ3、砂糖大さじ2で15分煮ます。煮汁に漬けたまま冷やし、詰める前に軽くしぼります。"
+    - "お揚げを手作りする場合：薄揚げ8枚を半分に切って開き、熱湯をかけて油抜きします。だし300 ml、たまり醤油とみりん各大さじ3、砂糖大さじ2で15分煮ます。煮汁に漬けたまま冷やし、詰める前に軽くしぼります。"
