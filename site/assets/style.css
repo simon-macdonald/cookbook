@@ -74,8 +74,8 @@ footer time { font-weight: inherit; }
 .swatch-traits { color: var(--soft); font-size: 0.95rem; }
 
 /* Starred dishes */
-.star { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
-.badge { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--ume); color: var(--page); border: 2px solid var(--page); }
+.star { display: block; width: 1.6rem; height: 1.6rem; flex: none; }
+.badge { position: absolute; top: 0.4rem; right: 0.4rem; }
 .starred { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ume); }
 
 button, .button {
