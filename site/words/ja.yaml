@@ -18,6 +18,7 @@ home:
 
 dish:
   show_only: 絞り込み
+  starred: お気に入り
   count: "料理 {n}品"
   start: 作り始める
   ingredients: 材料・買い物リスト

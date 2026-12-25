@@ -1,4 +1,4 @@
-// The dishes page filter. A dish has to have every ticked trait.
+// The dishes page filter. A dish has to have every ticked trait. Starred counts as one here.
 import { count } from "./phrases.js";
 import { counts, words } from "./words.js";
 

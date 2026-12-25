@@ -2,6 +2,7 @@ title: Gochujang rayu yakiniku udon
 short_title: Yakiniku udon
 title_ja: コチュジャン焼肉うどん
 summary: Thin-sliced beef or pork belly in gochujang and crunchy chilli oil, tossed with udon, bean sprouts and garlic chives.
+starred: true
 yield: {n: 6, unit: servings, note: a potluck-sized batch}
 background: "#4fa3c4"
 

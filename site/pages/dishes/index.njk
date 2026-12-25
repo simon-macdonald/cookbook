@@ -9,6 +9,7 @@ permalink: "{{ lang | home }}dishes/"
 <h1>{{ t.dishes }}</h1>
 <fieldset class="filter">
   <legend>{{ t.dish.show_only }}</legend>
+  <label><input type="checkbox" value="starred"> <span>{{ t.dish.starred }}</span></label>
   {% for trait in book.traits %}<label><input type="checkbox" value="{{ trait.id }}"> <span>{{ trait.name }}</span></label>{% endfor %}
 </fieldset>
 <p class="note" id="count" aria-live="polite">{{ t.dish.count | count(book.dishes.length) }}</p>
