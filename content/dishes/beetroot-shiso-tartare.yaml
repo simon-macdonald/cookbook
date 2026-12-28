@@ -1,0 +1,54 @@
+title: Beetroot and shiso tartare on oatcakes
+short_title: Tartare
+summary: Roast beetroot chopped fine with salted red shiso, ginger and rice vinegar, piled on oatcakes.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 14, unit: pieces}
+background: "#8fcfc0"
+
+ingredients:
+  - {id: beetroot, qty: 500, unit: g, note: raw}
+  - {id: salted-shiso, qty: 10, unit: g}
+  - {id: ginger, qty: 1, unit: tsp, note: finely grated}
+  - {id: rice-vinegar, qty: 1, unit: tbsp}
+  - {id: gf-tamari, qty: 1, unit: tsp}
+  - {id: sesame-oil, qty: 1, unit: tsp}
+  - {id: gf-oatcakes, qty: 14}
+
+method:
+  - id: ahead
+    name: Make ahead
+    steps:
+      - {text: "Wrap the beetroot in foil and roast at 180°C fan for 60-75 minutes, until a knife slides in easily.", timer: [60, 75]}
+      - "Cool, rub off the skins and chop very finely by hand."
+      - "Rinse the shiso, squeeze it dry and chop it finely."
+      - "Mix the beetroot with the shiso, ginger, vinegar, tamari and sesame oil. Taste, then cover and refrigerate."
+  - id: serve
+    name: Top the oatcakes
+    steps:
+      - "Tip away any liquid from the beetroot."
+      - "Spoon it onto the oatcakes just before you serve, or they go soft."
+
+notes:
+  - "To skip the roasting, use vacuum-packed cooked beetroot, the kind without vinegar."
+
+ja:
+  title: ビーツと赤しそのタルタル オーツケーキのせ
+  short_title: タルタル
+  summary: ローストしたビーツを細かく刻み、塩漬けの赤しそ、しょうが、米酢で和えてオーツケーキにのせます。
+  yield: {unit: 個}
+  ingredients:
+    beetroot: {note: 生}
+    ginger: {note: 細かくすりおろす}
+  method:
+    - name: 作り置き
+      steps:
+        - "ビーツをホイルで包み、180°C（ファン使用）のオーブンで60〜75分、ナイフがすっと入るまで焼きます。"
+        - "冷まして皮をこすり取り、包丁でごく細かく刻みます。"
+        - "赤しそは洗って塩を落とし、水気をしぼって細かく刻みます。"
+        - "ビーツに赤しそ、しょうが、酢、たまり醤油、ごま油を混ぜます。味をみて、覆いをして冷蔵庫に入れます。"
+    - name: 盛り付け
+      steps:
+        - "ビーツから出た水気を切ります。"
+        - "出す直前にオーツケーキにのせます。早くのせると、しんなりします。"
+  notes:
+    - "オーブンで焼く手間を省くなら、酢の入っていない真空パックの加熱済みビーツを使います。"

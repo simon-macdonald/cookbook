@@ -1,0 +1,23 @@
+---
+pagination: { data: library.meals, size: 1, alias: meal }
+permalink: "{{ meal.url }}plan/"
+tab: plan
+---
+{% extends "meal.njk" %}
+{% block tab %}
+{% import "macros.njk" as ui with context %}
+{{ ui.foodSafety(book.foodSafety) }}
+<div data-ticks="{{ meal.slug }}:plan">
+  {% for day in meal.plan %}
+  <section class="day" id="day-{{ day.date }}" data-date="{{ day.date }}" data-day="{{ meal.slug }}:{{ day.date }}">
+    <h2>{{ day.date | longDate(t.locale) }} <span>{{ day.name }}</span></h2>
+    {% if day.timed %}
+    <label class="serve-at">{{ t.meal.serve_at }} <input type="time" data-serve-at="{{ meal.slug }}" value="{{ meal.serve_at }}"></label>
+    <p class="note">{{ t.meal.timed_note }}</p>
+    {% endif %}
+    {{ ui.checklist(day.tasks) }}
+  </section>
+  {% endfor %}
+</div>
+<p class="note">{{ t.meal.ticks_note }}</p>
+{% endblock %}

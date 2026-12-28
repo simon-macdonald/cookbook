@@ -1,4 +1,4 @@
-// Moving between the days of an occasion and their dishes. The bar itself is set up by
+// Moving between the days of a meal and their dishes. The bar itself is set up by
 // first-paint/daybar.js.
 const CHOSEN = "day";
 const STEPS = "steps";
@@ -14,9 +14,9 @@ function savedSteps() {
   return saved.date === todayIso() ? saved.at : {};
 }
 
-export function saveStep(recipe, stepId) {
-  const at = { ...savedSteps(), [recipe]: stepId };
-  if (!stepId) delete at[recipe];
+export function saveStep(dish, stepId) {
+  const at = { ...savedSteps(), [dish]: stepId };
+  if (!stepId) delete at[dish];
   localStorage.setItem(STEPS, JSON.stringify({ date: todayIso(), at }));
 }
 
@@ -47,8 +47,8 @@ export function endsJob(stepId) {
 
 /**
  * Ticks off the job that ends at this step and returns the timetable to open, or
- * undefined when the recipe is not on one. The day in the bar comes first, then the
- * occasion's other days, for when you opened the other half of a recipe yourself.
+ * undefined when the dish is not on one. The day in the bar comes first, then the
+ * meal's other days, for when you opened the other half of a dish yourself.
  */
 export function finishJob(stepId) {
   const bar = shownBar();

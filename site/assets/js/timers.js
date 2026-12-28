@@ -1,4 +1,7 @@
-// Timers are stored by end time, so they survive changing page or recipe.
+// Timers are stored by end time, so they survive changing page or dish.
+import { fill } from "./phrases.js";
+import { words } from "./words.js";
+
 const KEY = "timers";
 const dock = document.getElementById("timers");
 let audio;
@@ -45,7 +48,7 @@ function row(timer) {
   el.className = "timer";
   el.dataset.id = timer.id;
   const label = document.createElement("span");
-  label.textContent = `${timer.label}, ${timer.minutes} min`;
+  label.textContent = fill(words.timer, { label: timer.label, n: timer.minutes });
   const time = document.createElement("strong");
   const stop = document.createElement("button");
   stop.type = "button";
@@ -69,8 +72,8 @@ function tick() {
     const done = left <= 0;
     ringing ||= done;
     el.classList.toggle("done", done);
-    el.querySelector("strong").textContent = done ? "Time's up" : clock(left);
-    el.querySelector("button").textContent = done ? "Dismiss" : "Cancel";
+    el.querySelector("strong").textContent = done ? words.time_up : clock(left);
+    el.querySelector("button").textContent = done ? words.dismiss : words.cancel;
   }
   dock.hidden = timers.length === 0;
   if (ringing && Date.now() - lastBeep > 2500) {

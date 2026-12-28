@@ -1,0 +1,50 @@
+title: Cullen skink chawanmushi
+short_title: Chawanmushi
+summary: Smoked haddock and potato under a barely set savoury custard.
+traits: [gf, df]
+yield: {n: 6, unit: cups, note: heatproof cups of about 250 ml}
+background: "#ef9f86"
+
+ingredients:
+  - {id: smoked-haddock, qty: 250, unit: g}
+  - {id: potatoes, qty: 1, unit: small, as: potato}
+  - {id: eggs, qty: 4}
+  - {id: kombu-dashi, qty: 400, unit: ml}
+  - {id: soy-milk, qty: 200, unit: ml}
+  - {id: shiro-miso, qty: 1, unit: tbsp}
+  - {id: gf-tamari, qty: 1, unit: tsp}
+
+method:
+  - id: ahead
+    name: Make it
+    steps:
+      - "Peel and dice the potato small, then boil until very soft."
+      - "Skin and bone the haddock and cut into small pieces. Divide the fish and potato between the cups."
+      - "Whisk the miso into the dashi. Add the soy milk, tamari and eggs, then strain over the fish."
+      - "Cover each cup with foil. Set in a lidded pan with 2 cm of simmering water."
+      - {text: "Steam on very low for 15-20 minutes, until just set and the fish is cooked.", timer: [15, 20]}
+      - "If not serving now, cool quickly and refrigerate within 2 hours."
+  - id: serve
+    name: Reheat on the day
+    steps:
+      - {text: "Resteam gently for 10-15 minutes, until hot right through. Reheat once only.", timer: [10, 15]}
+
+ja:
+  title: カレンスキンク風茶碗蒸し
+  short_title: 茶碗蒸し
+  summary: 燻製ハドックとじゃがいもを、ふるふるの茶碗蒸しに。
+  yield: {unit: 個, note: 約250 mlの耐熱カップ}
+  ingredients:
+    potatoes: {as: じゃがいも}
+  method:
+    - name: 作る
+      steps:
+        - "じゃがいもの皮をむいて小さな角切りにし、とてもやわらかくなるまでゆでます。"
+        - "ハドックの皮と骨を取り、小さく切ります。魚とじゃがいもをカップに分け入れます。"
+        - "だしに味噌を溶き入れます。豆乳、たまり醤油、卵を加えて混ぜ、こしながら魚の上に注ぎます。"
+        - "カップにそれぞれホイルをかぶせます。ふた付きの鍋に2 cmほど湯を張って静かに沸かし、カップを並べます。"
+        - "ごく弱火で15〜20分、ちょうど固まって魚に火が通るまで蒸します。"
+        - "すぐに出さない場合は、手早く冷まして2時間以内に冷蔵庫に入れます。"
+    - name: 当日の温め直し
+      steps:
+        - "中まで熱くなるまで、弱火で10〜15分蒸し直します。温め直しは一度だけにしてください。"

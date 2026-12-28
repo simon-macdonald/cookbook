@@ -1,0 +1,7 @@
+# What a dish can be, in the order shown. These are also the filters on the dishes page.
+# A trait says what a dish is, never what it is not, and has to be true in any meal.
+# Labels that only make sense within one meal, such as Bold, go in that meal's menu.
+- {id: gf, name: Gluten free, short: GF, ja: {name: グルテンフリー}}
+- {id: df, name: Dairy free, short: DF, ja: {name: 乳製品不使用}}
+- {id: vegetarian, name: Vegetarian, ja: {name: ベジタリアン}}
+- {id: vegan, name: Vegan, ja: {name: ヴィーガン}}

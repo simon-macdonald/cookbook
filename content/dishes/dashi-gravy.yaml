@@ -1,0 +1,39 @@
+title: Dashi gravy
+short_title: Gravy
+summary: Roasting juices let down with kombu dashi and thickened until glossy.
+traits: [gf, df]
+yield: {n: 5, unit: servings}
+background: "#4f8a66"
+
+ingredients:
+  - {id: roasting-juices, as: "turkey roasting juices, to taste"}
+  - {id: kombu-dashi, qty: 500, unit: ml}
+  - {id: gf-tamari, qty: 1, unit: tbsp, note: only if needed}
+  - {id: mirin, qty: 1, unit: tbsp}
+  - {id: potato-starch, qty: 2, unit: tbsp, note: "or the same amount of cornflour, arrowroot or tapioca starch"}
+
+method:
+  - id: serve
+    name: Make it on the day
+    steps:
+      - "Bring the dashi and mirin to a simmer."
+      - "Add the roasting juices a little at a time, tasting as you go. The miso makes them salty."
+      - "Taste again. Add tamari only if it needs it."
+      - "Stir the starch into {3 tbsp} cold water, then whisk it in until the gravy is glossy."
+
+ja:
+  title: だしグレービー
+  short_title: グレービー
+  summary: 七面鳥の焼き汁を昆布だしでのばし、つやよくとろみをつけたソース。
+  yield: {unit: 人分}
+  ingredients:
+    roasting-juices: {as: 七面鳥の焼き汁 適量}
+    gf-tamari: {note: 必要な場合のみ}
+    potato-starch: {note: または同量のコーンスターチ、くずうこん粉（アロールート）、タピオカ粉}
+  method:
+    - name: 当日に作る
+      steps:
+        - "だしとみりんを弱く煮立てます。"
+        - "味を見ながら、焼き汁を少しずつ加えます。味噌が入っているので塩気があります。"
+        - "もう一度味を見ます。足りないときだけ、たまり醤油を加えます。"
+        - "片栗粉を冷水{3 tbsp}で溶き、つやが出るまで混ぜながら加えます。"

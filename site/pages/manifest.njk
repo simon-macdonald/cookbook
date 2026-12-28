@@ -1,10 +1,13 @@
 ---
-permalink: /manifest.webmanifest
+pagination: { data: library.languages, size: 1, alias: lang }
+permalink: "{{ lang | home }}manifest.webmanifest"
 ---
+{%- set site = library.books[lang].site -%}
 {
-  "name": {{ book.site.name | dump | safe }},
-  "short_name": {{ book.site.short_name | dump | safe }},
-  "start_url": "/",
+  "name": {{ site.name | dump | safe }},
+  "short_name": {{ site.short_name | dump | safe }},
+  "lang": "{{ lang }}",
+  "start_url": "{{ lang | home }}",
   "display": "standalone",
   "background_color": "#f4f6f5",
   "theme_color": "#1f2a4d",

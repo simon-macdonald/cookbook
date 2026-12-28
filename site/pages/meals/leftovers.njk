@@ -1,0 +1,20 @@
+---
+pagination: { data: library.meals, size: 1, alias: meal }
+tab: leftovers
+permalink: "{% if meal.leftovers %}{{ meal.url }}leftovers/{% endif %}"
+---
+{% extends "meal.njk" %}
+{% block tab %}
+{% import "macros.njk" as ui with context %}
+{{ ui.foodSafety(book.foodSafety) }}
+<section>
+  <h2>{{ t.meal.eat_by }}</h2>
+  <dl>{% for entry in meal.leftovers.use_by %}<dt>{{ entry.what }}</dt><dd>{{ entry.when }}</dd>{% endfor %}</dl>
+  <p>{{ t.meal.reheated }}</p>
+</section>
+<section>
+  <h2>{{ t.meal.ideas }}</h2>
+  <dl>{% for idea in meal.leftovers.ideas %}<dt>{{ idea.name }}</dt><dd>{{ idea.text }}</dd>{% endfor %}</dl>
+  {% if meal.leftovers.note %}<p class="note">{{ meal.leftovers.note }}</p>{% endif %}
+</section>
+{% endblock %}

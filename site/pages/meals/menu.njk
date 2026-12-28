@@ -1,0 +1,25 @@
+---
+pagination: { data: library.meals, size: 1, alias: meal }
+permalink: "{{ meal.url }}"
+tab: menu
+---
+{% extends "meal.njk" %}
+{% block title %}{{ meal.title }} · {{ book.site.name }}{% endblock %}
+{% block description %}{{ meal.summary }}{% endblock %}
+{% block tab %}
+{% import "macros.njk" as ui with context %}
+<p class="lead">{{ meal.summary }}</p>
+{% for group in meal.menu %}
+<section>
+  <h2>{{ group.label }}</h2>
+  {% if group.note %}<p class="note">{{ group.note }}</p>{% endif %}
+  {{ ui.dishCards(group.dishes) }}
+</section>
+{% endfor %}
+{% if meal.checks.length %}
+<section data-ticks="{{ meal.slug }}:checks">
+  <h2>{{ t.meal.checks }}</h2>
+  {{ ui.checklist(meal.checks) }}
+</section>
+{% endif %}
+{% endblock %}

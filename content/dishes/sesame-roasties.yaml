@@ -1,0 +1,45 @@
+title: Sesame oil roasties
+short_title: Roasties
+summary: Roughed-up roast potatoes finished with toasted sesame oil.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 5, unit: servings, note: with leftovers}
+background: "#853a5f"
+
+ingredients:
+  - {id: potatoes, qty: 1.5, unit: kg}
+  - {id: neutral-oil, qty: 4, unit: tbsp}
+  - {id: sesame-oil, qty: 2, unit: tbsp}
+  - {id: salt, as: "salt, to taste"}
+  - {id: sesame-seeds, as: "sesame seeds, to scatter"}
+
+method:
+  - id: ahead
+    name: Parboil ahead
+    steps:
+      - {text: "Peel, chop and parboil the potatoes for 8 minutes.", timer: [8]}
+      - "Drain and shake to rough up the edges. Cool and refrigerate."
+  - id: serve
+    name: Roast
+    steps:
+      - "Heat the neutral oil in a roasting tin at 200°C fan."
+      - {text: "Roast the potatoes in the hot oil for 45-55 minutes, turning twice.", timer: [45, 55]}
+      - "Toss with the sesame oil, salt and seeds."
+
+ja:
+  title: ごま油のローストポテト
+  short_title: ローストポテト
+  summary: 表面をけば立たせて焼き、香ばしいごま油で仕上げたじゃがいも。
+  yield: {unit: 人分, note: 残る分も含む}
+  ingredients:
+    salt: {as: 塩 適量}
+    sesame-seeds: {as: 仕上げ用のごま 適量}
+  method:
+    - name: 下ゆで
+      steps:
+        - "じゃがいもの皮をむいて切り、8分下ゆでします。"
+        - "湯を切り、鍋をゆすって角をけば立たせます。冷まして冷蔵庫に入れます。"
+    - name: 焼く
+      steps:
+        - "天板に植物油を入れ、200°C（ファン使用）のオーブンで熱します。"
+        - "熱い油にじゃがいもを入れ、途中で二度返しながら45〜55分焼きます。"
+        - "ごま油、塩、ごまをからめます。"

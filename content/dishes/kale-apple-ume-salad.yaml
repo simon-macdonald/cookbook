@@ -1,0 +1,49 @@
+title: Kale and apple salad with ume dressing
+short_title: Kale salad
+summary: Raw kale and crisp apple in a sour, salty plum dressing with toasted sesame.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 7, unit: servings}
+background: "#f4b860"
+
+ingredients:
+  - {group: Dressing, id: umeboshi, qty: 3, note: stoned and mashed to a paste}
+  - {id: rice-vinegar, qty: 2, unit: tbsp}
+  - {id: maple-syrup, qty: 1, unit: tbsp}
+  - {id: neutral-oil, qty: 2, unit: tbsp}
+  - {id: sesame-oil, qty: 1, unit: tbsp}
+  - {group: Salad, id: kale, qty: 300, unit: g}
+  - {id: apples, qty: 2}
+  - {id: sesame-seeds, qty: 2, unit: tbsp, note: toasted}
+
+method:
+  - id: ahead
+    name: Make the dressing ahead
+    steps:
+      - "Shake the umeboshi, vinegar, maple syrup and both oils in a jar. Refrigerate."
+  - id: serve
+    name: Toss on the day
+    steps:
+      - "Strip out the kale stalks and shred the leaves finely."
+      - {text: "Shake the dressing and rub half of it into the kale for about 2 minutes, until the leaves soften and darken.", timer: [2]}
+      - "Just before serving, cut the apples into thin sticks, leaving the skin on."
+      - "Toss with the kale and as much of the remaining dressing as it needs. Scatter with the sesame seeds."
+
+ja:
+  title: ケールとりんごの梅ドレッシングサラダ
+  short_title: ケールサラダ
+  summary: 生のケールとシャキシャキのりんごを、甘酸っぱい梅ドレッシングと炒りごまで和えます。
+  yield: {unit: 人分}
+  ingredients:
+    umeboshi: {group: ドレッシング, note: 種を取り、ペースト状につぶす}
+    kale: {group: サラダ}
+    sesame-seeds: {note: 炒ったもの}
+  method:
+    - name: ドレッシングの作り置き
+      steps:
+        - "梅干し、酢、メープルシロップ、2種類の油を瓶に入れてよく振ります。冷蔵庫に入れます。"
+    - name: 当日の仕上げ
+      steps:
+        - "ケールの茎を取り、葉を細いせん切りにします。"
+        - "ドレッシングを振り混ぜて半量をケールにかけ、葉がしんなりして色が濃くなるまで約2分もみ込みます。"
+        - "出す直前に、りんごを皮つきのまま細い棒状に切ります。"
+        - "ケールとりんごを合わせ、残りのドレッシングを加減しながら和えます。ごまを散らします。"

@@ -1,4 +1,8 @@
 // Tick lists, saved in the browser under "ticks:<list name>" as { id: true }.
+// Every language shares them.
+import { fill } from "./phrases.js";
+import { words } from "./words.js";
+
 export function setUpTicks(list) {
   const key = `ticks:${list.dataset.ticks}`;
   const boxes = [...list.querySelectorAll("input[data-id]")];
@@ -8,7 +12,7 @@ export function setUpTicks(list) {
   const read = () => JSON.parse(localStorage.getItem(key) ?? "{}");
   const render = () => {
     const todo = boxes.filter((box) => !box.checked).length;
-    if (left) left.textContent = todo ? `${todo} of ${boxes.length} still to get` : "Everything is ticked";
+    if (left) left.textContent = todo ? fill(words.left, { n: todo, total: boxes.length }) : words.all_ticked;
     if (hide) list.classList.toggle("hiding", hide.checked);
   };
   const show = () => {
