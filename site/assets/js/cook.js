@@ -26,7 +26,8 @@ function show(index, focus) {
   next.textContent = finishing ? words.finish : words.next;
   if (focus) {
     steps[at].querySelector(".step-text").focus({ preventScroll: true });
-    scrollTo(0, 0);
+    // The step sits below the dish's heading and ingredients, so the foot of the page shows it.
+    scrollTo(0, document.documentElement.scrollHeight);
   }
 }
 const fromHash = () => Math.max(0, steps.findIndex((s) => s.id === location.hash.slice(1)));
