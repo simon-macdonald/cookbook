@@ -1,6 +1,7 @@
 title: Ume braised red cabbage
 short_title: Red cabbage
 summary: Red cabbage cooked down with ginger, salted plum and rice vinegar.
+starred: true
 traits: [gf, df, vegetarian, vegan]
 yield: {n: 5, unit: servings, note: with leftovers}
 background: "#f2cd55"
