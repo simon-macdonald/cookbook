@@ -6,6 +6,17 @@
 # not_bought: true  Made or on tap, so it is left off shopping lists.
 # ja                The Japanese name, and the buying advice if there is some.
 
+apples:
+  name: apples
+  traits: [gf, df, vegetarian, vegan]
+  whole: true
+  ja: {name: りんご}
+
+beetroot:
+  name: beetroot
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ビーツ}
+
 black-sesame:
   name: black sesame seeds
   traits: [gf, df, vegetarian, vegan]
@@ -49,6 +60,12 @@ gf-haggis:
   traits: [gf, df]
   ja: {name: グルテンフリーのハギス}
 
+gf-oatcakes:
+  name: gluten-free oatcakes
+  traits: [gf, df, vegetarian, vegan]
+  whole: true
+  ja: {name: グルテンフリーのオーツケーキ}
+
 gf-oats:
   name: gluten-free oats
   traits: [gf, df, vegetarian, vegan]
@@ -64,6 +81,11 @@ ginger:
   name: fresh ginger
   traits: [gf, df, vegetarian, vegan]
   ja: {name: 生のしょうが}
+
+kale:
+  name: curly kale
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: カーリーケール}
 
 kinako:
   name: kinako
@@ -90,15 +112,30 @@ muscovado:
   traits: [gf, df, vegetarian, vegan]
   ja: {name: 黒砂糖（ダークマスコバド糖）}
 
+mushrooms:
+  name: chestnut mushrooms
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ブラウンマッシュルーム}
+
 neutral-oil:
   name: neutral oil
   traits: [gf, df, vegetarian, vegan]
   ja: {name: クセのない植物油}
 
+onions:
+  name: onions
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 玉ねぎ}
+
 parsnips:
   name: parsnips
   traits: [gf, df, vegetarian, vegan]
   ja: {name: パースニップ}
+
+peas:
+  name: frozen peas
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 冷凍グリーンピース}
 
 potato-starch:
   name: potato starch
@@ -114,6 +151,11 @@ raspberries:
   name: raspberries
   traits: [gf, df, vegetarian, vegan]
   ja: {name: ラズベリー}
+
+rayu:
+  name: rayu (chilli oil)
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: ラー油}
 
 red-cabbage:
   name: red cabbage
@@ -146,6 +188,11 @@ salt:
   traits: [gf, df, vegetarian, vegan]
   ja: {name: 塩}
 
+salted-shiso:
+  name: salted red shiso
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 赤しその塩漬け}
+
 sesame-oil:
   name: sesame oil
   traits: [gf, df, vegetarian, vegan]
@@ -172,6 +219,11 @@ soy-milk:
   traits: [gf, df, vegetarian, vegan]
   ja: {name: 無糖の豆乳}
 
+spring-onions:
+  name: spring onions
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 青ねぎ}
+
 sprouts:
   name: Brussels sprouts
   traits: [gf, df, vegetarian, vegan]
@@ -191,6 +243,11 @@ swede:
   name: swede
   traits: [gf, df, vegetarian, vegan]
   ja: {name: ルタバガ（スウェーデンかぶ）}
+
+tofu:
+  name: extra-firm tofu
+  traits: [gf, df, vegetarian, vegan]
+  ja: {name: 固めの木綿豆腐}
 
 turkey-breast:
   name: boneless turkey breast

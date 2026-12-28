@@ -1,0 +1,68 @@
+title: Crispy kinako tofu with rayu
+short_title: Kinako tofu
+summary: Marinated tofu fried in a nutty roasted soybean crust, with chilli oil spooned over.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 7, unit: servings}
+background: "#6fb1d6"
+
+ingredients:
+  - {group: Tofu, id: tofu, qty: 1.2, unit: kg}
+  - {id: gf-tamari, qty: 4, unit: tbsp}
+  - {id: mirin, qty: 2, unit: tbsp}
+  - {id: ginger, qty: 1, unit: tbsp, note: grated}
+  - {group: Crust, id: kinako, qty: 60, unit: g}
+  - {id: potato-starch, qty: 90, unit: g}
+  - {id: neutral-oil, qty: 150, unit: ml, note: for shallow frying}
+  - {group: To finish, id: rayu, qty: 4, unit: tbsp}
+  - {id: spring-onions, qty: 4, note: finely sliced}
+
+method:
+  - id: ahead
+    name: Marinate
+    steps:
+      - {text: "Wrap the tofu in a clean tea towel, put a heavy board on top and press for 30 minutes.", timer: [30]}
+      - "Cut into slabs about 2 cm thick, for three pieces each."
+      - "Mix the tamari, mirin and ginger. Turn the tofu in it, cover and refrigerate overnight."
+  - id: serve
+    name: Fry
+    steps:
+      - "Mix the kinako and potato starch in a shallow dish."
+      - "Lift the tofu out of the marinade and let it drip. Press each piece into the crust on every side while it is still damp."
+      - "Heat a thin layer of the oil in a wide frying pan over a medium heat. Kinako burns quickly, so don't go hotter."
+      - {text: "Fry in batches for 3-4 minutes each side, until crisp and deep golden. Wipe out the crumbs and add fresh oil between batches.", timer: [3, 4]}
+      - "Keep the cooked pieces warm on a rack in the oven at 120°C fan."
+      - "Spoon over the rayu and scatter with the spring onions."
+
+notes:
+  - "Good on carrot and parsnip miso purée."
+  - "For anyone who doesn't like heat, serve the rayu on the side."
+
+ja:
+  title: カリカリきなこ豆腐 ラー油がけ
+  short_title: きなこ豆腐
+  summary: 下味をつけた豆腐に香ばしいきなこの衣をつけて焼き、ラー油をかけます。
+  yield: {unit: 人分}
+  ingredients:
+    tofu: {group: 豆腐}
+    ginger: {note: すりおろす}
+    kinako: {group: 衣}
+    neutral-oil: {note: 揚げ焼き用}
+    rayu: {group: 仕上げ}
+    spring-onions: {note: 小口切り}
+  method:
+    - name: 下味をつける
+      steps:
+        - "豆腐を清潔なふきんで包み、重いまな板をのせて30分水切りします。"
+        - "1人3切れになるように、約2 cmの厚さに切ります。"
+        - "たまり醤油、みりん、しょうがを混ぜます。豆腐にからめ、覆いをして冷蔵庫で一晩置きます。"
+    - name: 焼く
+      steps:
+        - "浅い器で、きなこと片栗粉を混ぜます。"
+        - "豆腐を漬け汁から出し、汁気を軽く切ります。湿っているうちに、全面に衣を押しつけます。"
+        - "広いフライパンに油を薄くひき、中火で熱します。きなこは焦げやすいので、火を強くしないでください。"
+        - "数回に分け、片面3〜4分ずつ、濃いきつね色でカリッとするまで焼きます。1回ごとに衣のかすをふき取り、油を足します。"
+        - "焼けたものは網にのせ、120°C（ファン使用）のオーブンで保温します。"
+        - "ラー油をかけ、青ねぎを散らします。"
+  notes:
+    - "にんじんとパースニップの味噌ピュレによく合います。"
+    - "辛いものが苦手な人には、ラー油を別添えにします。"
