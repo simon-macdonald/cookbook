@@ -1,6 +1,7 @@
 title: Haggis inari
 short_title: Inari
 summary: Sweet tofu pockets filled with sushi rice and hot haggis.
+starred: true
 traits: [df]
 yield: {n: 16, unit: pieces}
 background: "#b9a8e0"
