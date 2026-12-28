@@ -1,0 +1,64 @@
+title: Skirlie yaki onigiri
+short_title: Onigiri
+summary: Grilled rice balls with salted plum inside, rolled in crisp fried oats and onion.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 14, unit: pieces}
+background: "#b7c96a"
+
+ingredients:
+  - {group: Skirlie, id: gf-oats, qty: 100, unit: g}
+  - {id: onions, qty: 1, note: very finely chopped}
+  - {id: neutral-oil, qty: 3, unit: tbsp}
+  - {id: salt, qty: 0.5, unit: tsp}
+  - {group: Rice balls, id: sushi-rice, qty: 450, unit: g}
+  - {id: umeboshi, qty: 7, note: stoned and halved}
+  - {id: gf-tamari, qty: 2, unit: tbsp}
+  - {id: mirin, qty: 1, unit: tbsp}
+  - {id: sesame-oil, qty: 1, unit: tbsp, note: for the pan}
+
+method:
+  - id: ahead
+    name: Make the skirlie ahead
+    steps:
+      - {text: "Fry the onion in the oil over a medium heat for about 10 minutes, until golden.", timer: [10]}
+      - {text: "Add the oats and salt. Stir for 8-10 minutes, until the oats are toasted and crisp.", timer: [8, 10]}
+      - "Cool, then refrigerate in a sealed tub."
+  - id: serve
+    name: Cook on the day
+    steps:
+      - {text: "Rinse the rice until the water is nearly clear. Soak it in {540 ml} water for 30 minutes.", timer: [30]}
+      - {text: "Bring to the boil in the same water, cover and cook on the lowest heat for 12 minutes.", timer: [12]}
+      - {text: "Take off the heat and leave covered for 10 minutes. Don't lift the lid.", timer: [10]}
+      - "When it is just cool enough to handle, shape with wet hands into 14 firm balls, each with half an umeboshi in the middle. Flatten them slightly."
+      - {text: "Crisp the skirlie in a dry pan for 3-4 minutes, then tip it onto a plate.", timer: [3, 4]}
+      - "Mix the tamari and mirin."
+      - {text: "Grill the rice balls in the sesame oil over a medium heat for 3-4 minutes each side, until they have a crust.", timer: [3, 4]}
+      - "Brush all over with the tamari mix, turn for a few seconds more, then roll in the skirlie while sticky."
+
+ja:
+  title: スカーリー焼きおにぎり
+  short_title: 焼きおにぎり
+  summary: 梅干し入りの焼きおにぎりに、オーツ麦と玉ねぎをカリッと炒めたスコットランドのスカーリーをまぶします。
+  yield: {unit: 個}
+  ingredients:
+    gf-oats: {group: スカーリー}
+    onions: {note: ごく細かいみじん切り}
+    sushi-rice: {group: おにぎり}
+    umeboshi: {note: 種を取って半分に切る}
+    sesame-oil: {note: 焼く用}
+  method:
+    - name: スカーリーの作り置き
+      steps:
+        - "玉ねぎを油で、中火で約10分、きつね色になるまで炒めます。"
+        - "オーツ麦と塩を加え、香ばしくカリッとするまで8〜10分、混ぜながら炒めます。"
+        - "冷まして密閉容器に入れ、冷蔵庫で保存します。"
+    - name: 当日に作る
+      steps:
+        - "米を水がほぼ澄むまで洗い、{540 ml}の水に30分浸します。"
+        - "そのまま火にかけて沸騰させ、ふたをしてごく弱火で12分炊きます。"
+        - "火を止め、ふたをしたまま10分蒸らします。途中でふたを開けないでください。"
+        - "持てる熱さになったら、ぬらした手でしっかり14個ににぎります。中に梅干しを半分ずつ入れ、少し平たくします。"
+        - "スカーリーを油なしのフライパンで3〜4分炒ってカリッとさせ、皿に広げます。"
+        - "たまり醤油とみりんを混ぜます。"
+        - "ごま油をひき、おにぎりを中火で片面3〜4分ずつ、表面が固まるまで焼きます。"
+        - "たれを全体にぬり、もう数秒ずつ焼いてから、べたつくうちにスカーリーをまぶします。"

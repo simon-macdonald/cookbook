@@ -1,0 +1,192 @@
+title: Scotland 2026
+summary: A plant-based Scottish-Japanese dinner for seven, mostly made ahead.
+date: "2026-12-30"
+serve_at: "18:00"
+
+menu:
+  - label: To start
+    dishes: [beetroot-shiso-tartare]
+  - label: The main
+    note: Serve the tofu on the purée.
+    dishes: [kinako-tofu, carrot-parsnip-puree]
+  - label: Alongside
+    dishes: [stovies-nikujaga, skirlie-yaki-onigiri, kale-apple-ume-salad]
+
+shopping:
+  - section: Left over from Christmas
+    note: Check there is enough of each.
+    items:
+      - {id: umeboshi, text: "Umeboshi, 10", note: 7 for the onigiri and 3 for the salad, uses: [umeboshi]}
+      - {id: kinako, text: "Kinako, 60 g", uses: [kinako]}
+      - {id: shiso, text: "Salted red shiso, 10 g", uses: [salted-shiso]}
+      - {id: rayu, text: "Rayu, 4 tbsp", uses: [rayu]}
+  - section: Veg and fruit
+    items:
+      - {id: potatoes, text: "Potatoes, 1.2 kg", uses: [potatoes]}
+      - {id: carrots, text: "Carrots, 700 g", uses: [carrots]}
+      - {id: parsnips, text: "Parsnips, 700 g", uses: [parsnips]}
+      - {id: beetroot, text: "Beetroot, 500 g", uses: [beetroot]}
+      - {id: onions, text: "Onions, 4", uses: [onions]}
+      - {id: mushrooms, text: "Chestnut mushrooms, 500 g", uses: [mushrooms]}
+      - {id: kale, text: "Curly kale, 300 g", uses: [kale]}
+      - {id: apples, text: "Crisp apples, 2", uses: [apples]}
+      - {id: spring-onions, text: "Spring onions, 4", uses: [spring-onions]}
+      - {id: ginger, text: Fresh ginger, uses: [ginger]}
+  - section: Chilled and frozen
+    items:
+      - {id: tofu, text: "Extra-firm tofu, 1.2 kg", uses: [tofu]}
+      - {id: peas, text: "Frozen peas, 150 g", uses: [peas]}
+  - section: Cupboard
+    note: You may have some of these from Christmas.
+    items:
+      - {id: tamari, text: "Gluten-free tamari, 160 ml", uses: [gf-tamari]}
+      - {id: mirin, text: "Mirin, 110 ml", uses: [mirin]}
+      - {id: sake, text: "Sake, 3 tbsp", uses: [sake]}
+      - {id: rice-vinegar, text: "Rice vinegar, 3 tbsp", uses: [rice-vinegar]}
+      - {id: miso, text: "Gluten-free white rice miso (shiro), 2 tbsp", uses: [shiro-miso]}
+      - {id: kombu, text: "Kombu, 15 g", uses: [kombu-dashi]}
+      - {id: sushi-rice, text: "Sushi rice, 450 g", uses: [sushi-rice]}
+      - {id: oats, text: "Gluten-free oats, 100 g", uses: [gf-oats]}
+      - {id: oatcakes, text: "Gluten-free oatcakes, 14", uses: [gf-oatcakes]}
+      - {id: potato-starch, text: "Potato starch, 90 g", uses: [potato-starch]}
+      - {id: neutral-oil, text: "Neutral oil, 300 ml", uses: [neutral-oil]}
+      - {id: sesame-oil, text: Sesame oil, uses: [sesame-oil]}
+      - {id: sesame, text: "Sesame seeds, 2 tbsp", uses: [sesame-seeds]}
+      - {id: maple, text: "Maple syrup, 1 tbsp", uses: [maple-syrup]}
+      - {id: sugar, text: "Caster sugar, 1 tbsp", uses: [sugar]}
+      - {id: salt, text: Salt, uses: [salt]}
+
+plan:
+  - date: "2026-12-28"
+    name: Shop and make a start
+    tasks:
+      - {id: shop, text: Shop, link: shopping}
+      - {id: dashi, text: "Make kombu dashi. Soak 15 g kombu in 1 litre of water in the fridge overnight."}
+      - {id: skirlie, text: Make the skirlie, dish: skirlie-yaki-onigiri, phase: ahead}
+      - {id: dressing, text: Make the ume dressing, dish: kale-apple-ume-salad, phase: ahead}
+  - date: "2026-12-29"
+    name: Cook ahead
+    tasks:
+      - {id: lift-kombu, text: "Lift the kombu out of the dashi. The stovies need 500 ml and the purée 200 ml. Keep the rest for loosening the purée."}
+      - {id: beetroot, text: Roast the beetroot and make the tartare, dish: beetroot-shiso-tartare, phase: ahead}
+      - {id: press-tofu, text: "Press the tofu, then marinate it overnight", dish: kinako-tofu, phase: ahead}
+      - {id: stovies, text: Make the stovies, dish: stovies-nikujaga, phase: ahead}
+      - {id: puree, text: "Make the purée. One full batch serves seven, with little left over.", dish: carrot-parsnip-puree, phase: ahead}
+  - date: "2026-12-30"
+    name: The day
+    timed: true
+    tasks:
+      - {id: soak-rice, before: 140, text: Rinse and soak the rice, dish: skirlie-yaki-onigiri, phase: serve}
+      - {id: cook-rice, before: 110, text: Cook the rice, dish: skirlie-yaki-onigiri, phase: serve, step: 2}
+      - {id: dress-kale, before: 85, text: Shred and dress the kale, dish: kale-apple-ume-salad, phase: serve}
+      - {id: shape, before: 75, text: Shape the onigiri, dish: skirlie-yaki-onigiri, phase: serve, step: 4}
+      - {id: oven, before: 65, text: "Oven on at 120°C fan, to keep things warm"}
+      - {id: grill, before: 60, text: "Grill the onigiri, roll them in skirlie and keep warm in the oven", dish: skirlie-yaki-onigiri, phase: serve, step: 5}
+      - {id: stovies-on, before: 42, text: Start warming the stovies, dish: stovies-nikujaga, phase: serve}
+      - {id: oatcakes, before: 40, text: "Top the oatcakes and put them out to eat while you fry", dish: beetroot-shiso-tartare, phase: serve}
+      - {id: fry, before: 35, text: "Coat and fry the tofu, keeping each batch warm in the oven", dish: kinako-tofu, phase: serve}
+      - {id: peas-in, before: 8, text: Add the peas to the stovies, dish: stovies-nikujaga, phase: serve, step: 2}
+      - {id: puree-hot, before: 8, text: "Reheat the purée until piping hot", dish: carrot-parsnip-puree, phase: serve, step: 2}
+      - {id: toss, before: 4, text: Cut the apples and toss the salad, dish: kale-apple-ume-salad, phase: serve, step: 3}
+      - {id: serve, before: 0, text: "Serve the tofu on the purée, with rayu and spring onions on top"}
+      - {id: fridge, text: "Leftovers into the fridge within 2 hours"}
+
+leftovers:
+  use_by:
+    - {what: "Onigiri", when: "Thursday 31 December, within 24 hours"}
+    - {what: "Made on the 29th: tartare, stovies, purée", when: "Thursday 31 December. Don't reheat what has been reheated once."}
+    - {what: "Tofu and salad from the 30th", when: "Friday 1 January"}
+  ideas:
+    - {name: Tofu donburi, text: "Hot kinako tofu over freshly cooked rice, with rayu and spring onion."}
+    - {name: Purée soup, text: "Use purée you kept cold. Thin with dashi and heat until piping hot."}
+    - {name: Pink salad, text: "Toss leftover beetroot tartare through the dressed kale."}
+
+ja:
+  title: スコットランド 2026
+  summary: スコットランドと日本の味を合わせた、7人分の植物性ディナー。ほとんどを作り置きできます。
+  menu:
+    - {label: 前菜}
+    - {label: メイン, note: 豆腐はピュレの上に盛ります。}
+    - {label: 付け合わせ}
+  shopping:
+    - section: クリスマスの残り
+      note: それぞれ足りるか確認します。
+      items:
+        umeboshi: {text: "梅干し 10個", note: おにぎりに7個、サラダに3個}
+        kinako: {text: "きなこ 60 g"}
+        shiso: {text: "赤しその塩漬け 10 g"}
+        rayu: {text: "ラー油 大さじ4"}
+    - section: 野菜と果物
+      items:
+        potatoes: {text: "じゃがいも 1.2 kg"}
+        carrots: {text: "にんじん 700 g"}
+        parsnips: {text: "パースニップ 700 g"}
+        beetroot: {text: "ビーツ 500 g"}
+        onions: {text: "玉ねぎ 4個"}
+        mushrooms: {text: "ブラウンマッシュルーム（chestnut mushrooms） 500 g"}
+        kale: {text: "カーリーケール 300 g"}
+        apples: {text: "シャキッとしたりんご 2個"}
+        spring-onions: {text: "青ねぎ（spring onion） 4本"}
+        ginger: {text: 生のしょうが}
+    - section: 冷蔵・冷凍
+      items:
+        tofu: {text: "固めの木綿豆腐（extra-firm tofu） 1.2 kg"}
+        peas: {text: "冷凍グリーンピース 150 g"}
+    - section: 常温品
+      note: クリスマスの残りがあるかもしれません。
+      items:
+        tamari: {text: "グルテンフリーのたまり醤油 160 ml"}
+        mirin: {text: "みりん 110 ml"}
+        sake: {text: "日本酒 大さじ3"}
+        rice-vinegar: {text: "米酢 大さじ3"}
+        miso: {text: "グルテンフリーの米の白味噌 大さじ2"}
+        kombu: {text: "昆布 15 g"}
+        sushi-rice: {text: "寿司用の米 450 g"}
+        oats: {text: "グルテンフリーのオーツ麦 100 g"}
+        oatcakes: {text: "グルテンフリーのオーツケーキ 14枚"}
+        potato-starch: {text: "片栗粉（potato starch） 90 g"}
+        neutral-oil: {text: "クセのない植物油 300 ml"}
+        sesame-oil: {text: ごま油}
+        sesame: {text: "ごま 大さじ2"}
+        maple: {text: "メープルシロップ 大さじ1"}
+        sugar: {text: "細粒グラニュー糖（caster sugar） 大さじ1"}
+        salt: {text: 塩}
+  plan:
+    - name: 買い物と仕込み開始
+      tasks:
+        shop: 買い物
+        dashi: "昆布だしを仕込みます。昆布15 gを水1リットルにつけ、冷蔵庫で一晩置きます。"
+        skirlie: スカーリーを作ります
+        dressing: 梅ドレッシングを作ります
+    - name: 作り置き
+      tasks:
+        lift-kombu: "だしから昆布を引き上げます。ストービーズに500 ml、ピュレに200 ml使います。残りはピュレをのばす用に取っておきます。"
+        beetroot: ビーツを焼き、タルタルを作ります
+        press-tofu: 豆腐を水切りし、一晩漬けます
+        stovies: ストービーズを作ります
+        puree: "ピュレを作ります。全量でちょうど7人分ほどで、あまり残りません。"
+    - name: 当日
+      tasks:
+        soak-rice: 米を洗って浸水させます
+        cook-rice: ご飯を炊きます
+        dress-kale: ケールを切ってドレッシングをもみ込みます
+        shape: おにぎりをにぎります
+        oven: "保温用に、オーブンを120°C（ファン使用）に温めます"
+        grill: おにぎりを焼いてスカーリーをまぶし、オーブンで保温します
+        stovies-on: ストービーズを温め始めます
+        oatcakes: オーツケーキにタルタルをのせ、豆腐を焼く間につまめるように出します
+        fry: 豆腐に衣をつけて焼き、焼けた分からオーブンで保温します
+        peas-in: ストービーズにグリーンピースを加えます
+        puree-hot: ピュレを中まで熱々に温め直します
+        toss: りんごを切り、サラダを和えます
+        serve: 豆腐をピュレに盛り、ラー油と青ねぎをかけて食卓へ
+        fridge: "残り物は2時間以内に冷蔵庫へ"
+  leftovers:
+    use_by:
+      - {what: おにぎり, when: "12月31日（木）、24時間以内"}
+      - {what: "29日に作ったもの：タルタル、ストービーズ、ピュレ", when: "12月31日（木）まで。一度温め直したものは、再度温め直さないでください。"}
+      - {what: "30日の豆腐とサラダ", when: "1月1日（金）まで"}
+    ideas:
+      - {name: 豆腐丼, text: "炊きたてのご飯に熱々のきなこ豆腐をのせ、ラー油と青ねぎをかけます。"}
+      - {name: ピュレのスープ, text: "冷たいまま保存したピュレを使います。だしでのばし、中まで熱々に温めます。"}
+      - {name: ピンクのサラダ, text: "残ったビーツのタルタルを、和えたケールに混ぜます。"}

@@ -1,0 +1,56 @@
+title: Stovies nikujaga
+short_title: Stovies
+summary: Scottish stovies cooked like Japanese nikujaga, with potatoes, onions and browned mushrooms in dashi and tamari.
+traits: [gf, df, vegetarian, vegan]
+yield: {n: 7, unit: servings}
+background: "#e8a0a8"
+
+ingredients:
+  - {id: potatoes, qty: 1.2, unit: kg}
+  - {id: onions, qty: 3, note: thickly sliced}
+  - {id: mushrooms, qty: 500, unit: g, note: halved}
+  - {id: neutral-oil, qty: 2, unit: tbsp}
+  - {id: kombu-dashi, qty: 500, unit: ml}
+  - {id: gf-tamari, qty: 4, unit: tbsp}
+  - {id: mirin, qty: 4, unit: tbsp}
+  - {id: sake, qty: 3, unit: tbsp}
+  - {id: sugar, qty: 1, unit: tbsp}
+  - {id: peas, qty: 150, unit: g}
+
+method:
+  - id: ahead
+    name: Make ahead
+    steps:
+      - "Peel the potatoes and cut into 4 cm chunks. Smaller ones break up when you reheat them."
+      - {text: "Brown the mushrooms in half the oil in a large, wide pot over a high heat, about 8 minutes. Lift them out.", timer: [8]}
+      - {text: "Turn down to medium. Soften the onions in the rest of the oil for about 10 minutes, until golden at the edges.", timer: [10]}
+      - "Add the potatoes, mushrooms, dashi, tamari, mirin, sake and sugar. Bring to a simmer."
+      - {text: "Cover with the lid ajar and simmer for 20-25 minutes, until the potatoes are just tender. Turn them gently once.", timer: [20, 25]}
+      - "Cool in the liquid, spread out in a wide dish to speed it up. Refrigerate within 2 hours."
+  - id: serve
+    name: Reheat on the day
+    steps:
+      - {text: "Warm gently in a covered pot for about 20 minutes, until piping hot all the way through. Shake the pot now and then, but don't stir.", timer: [20]}
+      - {text: "Add the frozen peas for the last 3 minutes.", timer: [3]}
+
+ja:
+  title: ストービーズ風肉なし肉じゃが
+  short_title: ストービーズ
+  summary: スコットランドの家庭料理ストービーズを肉じゃが風に。じゃがいも、玉ねぎ、焼いたマッシュルームをだしとたまり醤油で煮ます。
+  yield: {unit: 人分}
+  ingredients:
+    onions: {note: 厚めの薄切り}
+    mushrooms: {note: 半分に切る}
+  method:
+    - name: 作り置き
+      steps:
+        - "じゃがいもの皮をむき、4 cm大に切ります。小さいと、温め直すときに煮くずれます。"
+        - "大きくて広い鍋に油の半量を熱し、強火でマッシュルームを約8分、焼き色がつくまで炒めて取り出します。"
+        - "中火にし、残りの油で玉ねぎを約10分、端が色づくまで炒めます。"
+        - "じゃがいも、マッシュルーム、だし、たまり醤油、みりん、日本酒、砂糖を加え、煮立てます。"
+        - "ふたを少しずらしてのせ、じゃがいもがちょうどやわらかくなるまで弱火で20〜25分煮ます。途中で一度、そっと返します。"
+        - "煮汁に入れたまま、広い器に広げて手早く冷まします。2時間以内に冷蔵庫に入れます。"
+    - name: 当日の温め直し
+      steps:
+        - "鍋にふたをし、中まで熱々になるまで弱火で約20分温めます。ときどき鍋をゆすり、かき混ぜないでください。"
+        - "最後の3分で、冷凍のグリーンピースを加えます。"

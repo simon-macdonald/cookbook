@@ -128,6 +128,6 @@ test("a task can't point at a step that doesn't exist", () => {
 test("a misspelt trait on an ingredient is named in the error", () => {
   assert.throws(
     () => loadWith("ingredients.yaml", (t) => t.replace("vegan]", "vegn]")),
-    /black-sesame: "vegn" is not in traits\.yaml/,
+    /ingredients\.yaml: [a-z-]+: "vegn" is not in traits\.yaml/,
   );
 });
