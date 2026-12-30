@@ -35,6 +35,9 @@ method:
       - {text: "Grill the rice balls in the sesame oil over a medium heat for 3-4 minutes each side, until they have a crust.", timer: [3, 4]}
       - "Brush all over with the tamari mix, turn for a few seconds more, then roll in the skirlie while sticky."
 
+notes:
+  - "To keep them warm for up to 30 minutes, cover loosely with foil in the oven at 90°C fan. Brush with the tamari mix and roll in the skirlie just before serving."
+
 ja:
   title: スカーリー焼きおにぎり
   short_title: 焼きおにぎり
@@ -62,3 +65,5 @@ ja:
         - "たまり醤油とみりんを混ぜます。"
         - "ごま油をひき、おにぎりを中火で片面3〜4分ずつ、表面が固まるまで焼きます。"
         - "たれを全体にぬり、もう数秒ずつ焼いてから、べたつくうちにスカーリーをまぶします。"
+  notes:
+    - "30分までなら、ホイルをふんわりかけて90°C（ファン使用）のオーブンで保温できます。出す直前にたれをぬり、スカーリーをまぶします。"

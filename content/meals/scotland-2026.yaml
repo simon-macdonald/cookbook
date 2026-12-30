@@ -76,19 +76,24 @@ plan:
     name: The day
     timed: true
     tasks:
-      - {id: soak-rice, before: 140, text: Rinse and soak the rice, dish: skirlie-yaki-onigiri, phase: serve}
-      - {id: cook-rice, before: 110, text: Cook the rice, dish: skirlie-yaki-onigiri, phase: serve, step: 2}
-      - {id: dress-kale, before: 85, text: Shred and dress the kale, dish: kale-apple-ume-salad, phase: serve}
-      - {id: shape, before: 75, text: Shape the onigiri, dish: skirlie-yaki-onigiri, phase: serve, step: 4}
-      - {id: oven, before: 65, text: "Oven on at 120°C fan, to keep things warm"}
-      - {id: grill, before: 60, text: "Grill the onigiri, roll them in skirlie and keep warm in the oven", dish: skirlie-yaki-onigiri, phase: serve, step: 5}
-      - {id: stovies-on, before: 42, text: Start warming the stovies, dish: stovies-nikujaga, phase: serve}
-      - {id: oatcakes, before: 40, text: "Top the oatcakes and put them out to eat while you fry", dish: beetroot-shiso-tartare, phase: serve}
-      - {id: fry, before: 35, text: "Coat and fry the tofu, keeping each batch warm in the oven", dish: kinako-tofu, phase: serve}
-      - {id: peas-in, before: 8, text: Add the peas to the stovies, dish: stovies-nikujaga, phase: serve, step: 2}
-      - {id: puree-hot, before: 8, text: "Reheat the purée until piping hot", dish: carrot-parsnip-puree, phase: serve, step: 2}
-      - {id: toss, before: 4, text: Cut the apples and toss the salad, dish: kale-apple-ume-salad, phase: serve, step: 3}
-      - {id: serve, before: 0, text: "Serve the tofu on the purée, with rayu and spring onions on top"}
+      - {id: soak-rice, before: 125, text: "Rinse and soak the rice", dish: skirlie-yaki-onigiri, phase: serve}
+      - {id: cook-rice, before: 95, text: "Cook the rice", dish: skirlie-yaki-onigiri, phase: serve, step: 2}
+      - {id: dress-kale, before: 85, text: "Shred and dress the kale", dish: kale-apple-ume-salad, phase: serve}
+      - {id: oven-reheat, before: 80, text: "Oven 1 on at 160°C fan, for reheating"}
+      - {id: stovies-on, before: 70, text: "Stovies into oven 1 with a splash of dashi, tightly covered", dish: stovies-nikujaga, phase: serve}
+      - {id: shape, before: 65, text: "Shape the onigiri", dish: skirlie-yaki-onigiri, phase: serve, step: 4}
+      - {id: oven, before: 60, text: "Oven 2 on at 90°C fan, for keeping things warm. Put the plates in too, if they are ovenproof."}
+      - {id: marinate-mushrooms, before: 55, text: "Marinate the roasted portobello mushrooms for 10-15 minutes, then pat them and the celeriac dry"}
+      - {id: grill, before: 50, text: "Grill the onigiri. Keep them in oven 2, loosely covered with foil. Leave the skirlie off for now.", dish: skirlie-yaki-onigiri, phase: serve, step: 5}
+      - {id: puree-hot, before: 45, text: "Purée into oven 1 in a shallow covered dish, dotted with oil. Stir the stovies gently.", dish: carrot-parsnip-puree, phase: serve, step: 2}
+      - {id: oatcakes, before: 38, text: "Top the oatcakes and put them out to eat while you fry", dish: beetroot-shiso-tartare, phase: serve}
+      - {id: fry-veg, before: 35, text: "Coat and fry the celeriac and mushrooms first, in clean oil. Keep them in oven 2 on a tray of their own, uncovered."}
+      - {id: fry, before: 27, text: "Coat and fry the tofu. Keep it in oven 2 on a rack over a tray, uncovered.", dish: kinako-tofu, phase: serve}
+      - {id: stir-puree, before: 25, text: "Stir the purée"}
+      - {id: peas-in, before: 10, text: "Stir the peas into the stovies and put them back in oven 1", dish: stovies-nikujaga, phase: serve, step: 2}
+      - {id: toss, before: 8, text: "Cut the apples and toss the salad", dish: kale-apple-ume-salad, phase: serve, step: 3}
+      - {id: roll, before: 5, text: "Brush the onigiri with the tamari mix and roll them in the skirlie", dish: skirlie-yaki-onigiri, phase: serve, step: 8}
+      - {id: serve, before: 0, text: "Check the stovies and purée are steaming hot in the middle, and salt the stovies to taste. Serve the tofu on the purée with spring onions on top, and the rayu at the table."}
       - {id: fridge, text: "Leftovers into the fridge within 2 hours"}
 
 leftovers:
@@ -167,19 +172,24 @@ ja:
         puree: "ピュレを作ります。全量でちょうど7人分ほどで、あまり残りません。"
     - name: 当日
       tasks:
-        soak-rice: 米を洗って浸水させます
-        cook-rice: ご飯を炊きます
-        dress-kale: ケールを切ってドレッシングをもみ込みます
-        shape: おにぎりをにぎります
-        oven: "保温用に、オーブンを120°C（ファン使用）に温めます"
-        grill: おにぎりを焼いてスカーリーをまぶし、オーブンで保温します
-        stovies-on: ストービーズを温め始めます
-        oatcakes: オーツケーキにタルタルをのせ、豆腐を焼く間につまめるように出します
-        fry: 豆腐に衣をつけて焼き、焼けた分からオーブンで保温します
-        peas-in: ストービーズにグリーンピースを加えます
-        puree-hot: ピュレを中まで熱々に温め直します
-        toss: りんごを切り、サラダを和えます
-        serve: 豆腐をピュレに盛り、ラー油と青ねぎをかけて食卓へ
+        soak-rice: "米を洗って浸水させます"
+        cook-rice: "ご飯を炊きます"
+        dress-kale: "ケールを切ってドレッシングをもみ込みます"
+        oven-reheat: "オーブン1を160°C（ファン使用）に温めます。温め直し用です"
+        stovies-on: "ストービーズにだしを少し加え、しっかり覆ってオーブン1へ"
+        shape: "おにぎりをにぎります"
+        oven: "オーブン2を90°C（ファン使用）に温めます。保温用です。耐熱の皿なら一緒に入れます"
+        marinate-mushrooms: "焼いておいたポートベローマッシュルームを10〜15分漬け、セロリアックと一緒に水気をふき取ります"
+        grill: "おにぎりを焼き、ホイルをふんわりかけてオーブン2で保温します。スカーリーはまだまぶしません"
+        puree-hot: "ピュレを浅い器に入れて油を少したらし、覆いをしてオーブン1へ。ストービーズをそっと混ぜます"
+        oatcakes: "オーツケーキにタルタルをのせ、揚げ焼きの間につまめるように出します"
+        fry-veg: "セロリアックとマッシュルームに衣をつけ、きれいな油で先に焼きます。専用の天板にのせ、覆いをせずにオーブン2で保温します"
+        fry: "豆腐に衣をつけて焼きます。天板に網を重ねてのせ、覆いをせずにオーブン2で保温します"
+        stir-puree: "ピュレを混ぜます"
+        peas-in: "ストービーズにグリーンピースを混ぜ、オーブン1に戻します"
+        toss: "りんごを切り、サラダを和えます"
+        roll: "おにぎりにたれをぬり、スカーリーをまぶします"
+        serve: "ストービーズとピュレが中まで熱々か確かめ、ストービーズの塩味を調えます。豆腐をピュレに盛って青ねぎを散らし、ラー油は食卓でかけます"
         fridge: "残り物は2時間以内に冷蔵庫へ"
   leftovers:
     use_by:

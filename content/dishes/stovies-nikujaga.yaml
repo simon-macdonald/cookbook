@@ -31,7 +31,10 @@ method:
     name: Reheat on the day
     steps:
       - {text: "Warm gently in a covered pot for about 20 minutes, until piping hot all the way through. Shake the pot now and then, but don't stir.", timer: [20]}
-      - {text: "Add the frozen peas for the last 3 minutes.", timer: [3]}
+      - {text: "Add the frozen peas for the last 3 minutes, or 10 minutes in the oven.", timer: [3, 10]}
+
+notes:
+  - "To reheat in the oven, add a splash of dashi, cover tightly and give it 45-60 minutes at 160°C fan. Stir gently halfway."
 
 ja:
   title: ストービーズ風肉なし肉じゃが
@@ -53,4 +56,6 @@ ja:
     - name: 当日の温め直し
       steps:
         - "鍋にふたをし、中まで熱々になるまで弱火で約20分温めます。ときどき鍋をゆすり、かき混ぜないでください。"
-        - "最後の3分で、冷凍のグリーンピースを加えます。"
+        - "最後の3分（オーブンの場合は10分）で、冷凍のグリーンピースを加えます。"
+  notes:
+    - "オーブンで温め直す場合は、だしを少し加えてしっかり覆い、160°C（ファン使用）で45〜60分温めます。途中で一度、そっと混ぜます。"

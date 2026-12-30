@@ -30,7 +30,7 @@ method:
       - "Lift the tofu out of the marinade and let it drip. Press each piece into the crust on every side while it is still damp."
       - "Heat a thin layer of the oil in a wide frying pan over a medium heat. Kinako burns quickly, so don't go hotter."
       - {text: "Fry in batches for 3-4 minutes each side, until crisp and deep golden. Wipe out the crumbs and add fresh oil between batches.", timer: [3, 4]}
-      - "Keep the cooked pieces warm on a rack in the oven at 120°C fan."
+      - "Keep the cooked pieces warm on a rack in the oven at 90°C fan, for up to 30 minutes."
       - "Spoon over the rayu and scatter with the spring onions."
 
 notes:
@@ -61,7 +61,7 @@ ja:
         - "豆腐を漬け汁から出し、汁気を軽く切ります。湿っているうちに、全面に衣を押しつけます。"
         - "広いフライパンに油を薄くひき、中火で熱します。きなこは焦げやすいので、火を強くしないでください。"
         - "数回に分け、片面3〜4分ずつ、濃いきつね色でカリッとするまで焼きます。1回ごとに衣のかすをふき取り、油を足します。"
-        - "焼けたものは網にのせ、120°C（ファン使用）のオーブンで保温します。"
+        - "焼けたものは網にのせ、90°C（ファン使用）のオーブンで、30分を限度に保温します。"
         - "ラー油をかけ、青ねぎを散らします。"
   notes:
     - "にんじんとパースニップの味噌ピュレによく合います。"

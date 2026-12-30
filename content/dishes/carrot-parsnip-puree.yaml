@@ -26,6 +26,9 @@ method:
       - "Take out only what you will serve and keep the rest cold for soup."
       - "Reheat with a splash of dashi until piping hot."
 
+notes:
+  - "To reheat in the oven, spread it in a shallow dish, dot with oil, cover and give it 30-40 minutes at 160°C fan. Stir halfway."
+
 ja:
   title: にんじんとパースニップの味噌ピュレ
   short_title: ピュレ
@@ -43,3 +46,5 @@ ja:
       steps:
         - "出す分だけを取り分け、残りはスープ用に冷蔵庫に入れたままにします。"
         - "だしを少し加え、中まで熱々になるまで温め直します。"
+  notes:
+    - "オーブンで温め直す場合は、浅い器に広げて油を少したらし、覆いをして160°C（ファン使用）で30〜40分温めます。途中で一度混ぜます。"
