@@ -10,11 +10,16 @@ let lastBeep = 0;
 const load = () => JSON.parse(localStorage.getItem(KEY) ?? "[]");
 const save = (timers) => localStorage.setItem(KEY, JSON.stringify(timers));
 
-// Browsers only allow sound after a tap, so get ready on the first one.
-addEventListener("pointerdown", () => {
+// Browsers only allow sound after a tap, so get ready on one. An iPhone can stop other
+// apps' music as soon as a page has sound ready, so wait for a timer, and ask to mix with it.
+function getSoundReady() {
+  if (load().length === 0) return;
+  if (navigator.audioSession) navigator.audioSession.type = "ambient";
   audio ??= new AudioContext();
   audio.resume();
-});
+}
+// The tap that starts a timer counts, as click comes after the timer is saved.
+for (const tap of ["pointerup", "click"]) addEventListener(tap, getSoundReady);
 
 export function startTimer(minutes, label) {
   const end = Date.now() + minutes * 60_000;
