@@ -159,4 +159,6 @@ It asks search engines not to list it. To change that, set `search_engines: true
 - Ticks, servings and timers are saved in each browser and never leave it. Both languages share them.
 - A service worker saves the whole site for offline use. Open copies check for a new
   version when reopened and every 5 minutes, but not during a timer or in cooking mode.
+- Timer beeps play over other apps' music and never stop it. Nothing touches sound until
+  a timer starts. On an iPhone, silent mode silences the beep.
 - The font is Atkinson Hyperlegible Next. Its licence is beside it in `site/assets/fonts/`.
